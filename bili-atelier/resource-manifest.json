@@ -1,13 +1,13 @@
 {
-  "version": "0.13.3",
+  "version": "0.13.4",
   "baseUrl": "https://dukenashor.github.io/bili-atelier",
   "script": {
     "file": "bili-toolkit.user.js",
-    "sha256": "54e91f040ae1eaaf30aa04743950802d82bf3db50dc6be365aacc7749763713b"
+    "sha256": "3d1b2d4f28d251408c3bbe214d71af5870d9b9d63acbf7431e8319438079235f"
   },
   "metadata": {
     "file": "bili-toolkit.meta.js",
-    "sha256": "25f787a81451cd9e2bb3ef9da114db8542ba1d3cd0abe38fa75ad8b2e2b0c775"
+    "sha256": "ce3d932991f6bc0d42de87ffb8cb1307ed6d7a38a90fabdfd53a0af21f73e4bc"
   },
   "resources": [
     {

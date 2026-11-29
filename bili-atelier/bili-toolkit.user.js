@@ -2,7 +2,7 @@
 // @name         Bili Atelier
 // @name:zh-CN   Bili Atelier - B站精修工作台
 // @namespace    https://github.com/dukeNashor/bili-atelier
-// @version      0.13.3
+// @version      0.13.4
 // @description  一体化 B 站工具箱：已看标记、屏蔽增强、评论区 IP 属地显示。
 // @author       dukeNashor
 // @match        https://www.bilibili.com/*
@@ -2362,7 +2362,8 @@
     if (relayed.has(name) || typeof GM_addValueChangeListener !== "function") return;
     relayed.add(name);
     GM_addValueChangeListener(name, (_name, _old, _value, remote) => {
-      if (remote) window.dispatchEvent(new Event(event));
+      if (!remote) return;
+      window.dispatchEvent(typeof CustomEvent === "function" ? new CustomEvent(event, { detail: { remote: true } }) : new Event(event));
     });
   }
   function interfaceCss(prefs = readInterfacePrefs()) {
@@ -5826,9 +5827,12 @@ ${unzoomedScope}{zoom:${back}}`;
     window.dispatchEvent(new Event(appearanceChanged));
   }
   var relayUiPreferences = () => relayRemoteChanges(key3, appearanceChanged);
-  var switching = null;
   function pageIsDark() {
-    if (switching) return switching.dark;
+    if (/(?:^|;\s*)DedeUserID=\d+/.test(document.cookie)) {
+      const cookieTheme = document.cookie.match(/(?:^|;\s*)theme_style=(dark|light)(?:;|$)/)?.[1];
+      if (cookieTheme === "dark") return true;
+      if (cookieTheme === "light") return false;
+    }
     for (const node4 of [document.documentElement, document.body]) {
       if (!node4) continue;
       const theme2 = `${node4.className} ${node4.getAttribute("data-theme") || ""} ${node4.getAttribute("theme") || ""}`;
@@ -5861,6 +5865,8 @@ ${unzoomedScope}{zoom:${back}}`;
     };
   }
   var started2 = false;
+  var appearanceRender = Promise.resolve();
+  var waitForAppearanceReady = () => appearanceRender;
   function ensureAppearance() {
     if (started2) return;
     started2 = true;
@@ -5928,8 +5934,9 @@ ${zoomedScope}{${drawn.vars}${drawnImages && ";" + drawnImages}}
 ${unzoomedScope}{${font.vars};--atelier-zoom:1${images2 && ";" + images2}}
 ${zoomCss(zoom)}` : "");
       theme2.textContent = sheet();
-      void Promise.all([driver2.imageVars(activeScheme, dark, dpr), scale2 ? driver2.imageVars(activeScheme, dark, scale2) : ""]).then(([images2, drawnImages]) => {
+      appearanceRender = Promise.all([driver2.imageVars(activeScheme, dark, dpr), scale2 ? driver2.imageVars(activeScheme, dark, scale2) : ""]).then(([images2, drawnImages]) => {
         if (current4 === key6 && (images2 || drawnImages)) theme2.textContent = sheet(images2, drawnImages);
+      }).catch(() => {
       });
       watchScale(dpr);
       syncZoom();
@@ -5949,21 +5956,7 @@ ${zoomCss(zoom)}` : "");
     window.addEventListener(appearanceChanged, update);
     window.addEventListener(pixelScaleChanged, update);
     window.matchMedia?.("(prefers-color-scheme: dark)").addEventListener("change", update);
-    document.addEventListener("biliThemeChange", (event) => {
-      const theme3 = event.detail?.theme;
-      if (theme3 !== "light" && theme3 !== "dark") return;
-      const mine = switching = { dark: theme3 === "dark" };
-      update();
-      const settle = () => {
-        if (switching !== mine) return;
-        switching = null;
-        update();
-      };
-      const sheet = document.getElementById("__css-map__");
-      sheet?.addEventListener("load", settle, { once: true });
-      sheet?.addEventListener("error", settle, { once: true });
-      window.setTimeout(settle, 3e3);
-    });
+    document.addEventListener("biliThemeChange", update);
     update();
   }
 
@@ -6977,6 +6970,11 @@ body:has(.bpx-player-container[data-screen=web])>#atelier-launcher{display:none!
 .atelier-dialog[open]{display:flex}
 .atelier-dialog::backdrop{background:transparent}
 .atelier-dialog-body{padding:12px 12px 6px;overflow:auto;min-height:0}.atelier-dialog p{white-space:pre-wrap;margin:0 0 10px;overflow-wrap:anywhere}
+.atelier-blocking-dialog{width:min(340px,calc(100vw - 32px));cursor:wait;user-select:none}
+.atelier-blocking-dialog::backdrop{background:rgba(0,0,0,0.32);cursor:wait}
+.atelier-blocking-dialog .atelier-dialog-body{display:flex;flex-direction:column;gap:10px;padding:12px 14px 14px}
+.atelier-blocking-dialog p{margin:0}
+.atelier-blocking-progress{width:100%}
 .atelier-dialog :is(input,textarea){width:100%}
 .atelier-dialog textarea{height:220px;resize:vertical}
 .atelier-dialog-actions{display:flex;justify-content:center;gap:6px;padding:6px 12px 12px}.atelier-dialog-actions .atelier-control{min-width:75px}
@@ -7200,6 +7198,89 @@ body:has(.bpx-player-container[data-screen=web])>#atelier-launcher{display:none!
   }
   function atelierPrompt(message, value2 = "", readOnly = false) {
     return atelierDialog({ title: readOnly ? "\u5BFC\u51FA\u6570\u636E" : "\u5BFC\u5165\u6570\u636E", message, input: value2, multiline: true, readOnly });
+  }
+  function openBlockingModal(options) {
+    ensureLunaTheme();
+    const before = document.activeElement;
+    const dialog = document.createElement("dialog");
+    dialog.className = "atelier-dialog atelier-blocking-dialog xp-window";
+    dialog.setAttribute("data-bili-blocker-ui", "");
+    dialog.setAttribute("role", "alertdialog");
+    dialog.setAttribute("aria-modal", "true");
+    dialog.setAttribute("aria-busy", "true");
+    dialog.tabIndex = -1;
+    const caption2 = document.createElement("header");
+    caption2.className = "xp-caption";
+    const heading = document.createElement("h2");
+    heading.id = `atelier-blocking-title-${Math.random().toString(36).slice(2, 8)}`;
+    heading.textContent = options.title;
+    caption2.append(heading);
+    dialog.setAttribute("aria-labelledby", heading.id);
+    const body2 = document.createElement("div");
+    body2.className = "atelier-dialog-body";
+    const message = document.createElement("p");
+    message.textContent = options.message;
+    const progress2 = document.createElement("div");
+    progress2.className = "xp-progress atelier-blocking-progress";
+    progress2.setAttribute("data-marquee", "");
+    progress2.setAttribute("role", "progressbar");
+    progress2.setAttribute("aria-label", options.title);
+    progress2.append(document.createElement("i"));
+    body2.append(message, progress2);
+    dialog.append(caption2, body2);
+    const blockCancel = (event) => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    };
+    const blockKey = (event) => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    };
+    const blockPointer = (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+    };
+    dialog.addEventListener("cancel", blockCancel);
+    dialog.addEventListener("keydown", blockKey);
+    dialog.addEventListener("pointerdown", blockPointer);
+    dialog.addEventListener("click", blockPointer);
+    window.addEventListener("keydown", blockKey, true);
+    const cleanupPixels = observeCrispText(dialog);
+    (document.body || document.documentElement).append(dialog);
+    if (typeof dialog.showModal === "function") {
+      try {
+        dialog.showModal();
+      } catch {
+        dialog.setAttribute("open", "");
+      }
+    } else {
+      dialog.setAttribute("open", "");
+    }
+    dialog.focus?.();
+    let closed = false;
+    return {
+      update(nextMessage) {
+        if (!closed) message.textContent = nextMessage;
+      },
+      close() {
+        if (closed) return;
+        closed = true;
+        window.removeEventListener("keydown", blockKey, true);
+        dialog.removeEventListener("cancel", blockCancel);
+        dialog.removeEventListener("keydown", blockKey);
+        dialog.removeEventListener("pointerdown", blockPointer);
+        dialog.removeEventListener("click", blockPointer);
+        cleanupPixels();
+        if (typeof dialog.close === "function" && dialog.open) {
+          try {
+            dialog.close();
+          } catch {
+          }
+        }
+        dialog.remove();
+        if (before?.isConnected) before.focus();
+      }
+    };
   }
 
   // src/ui/navigation.ts
@@ -11272,8 +11353,8 @@ html[data-atelier-skin=aero][data-atelier-dpi-mode=fractional] .xp-shell-32{back
     };
     const enterZoom = () => {
       if (zoomed) return true;
-      const width = isSized() ? view.clientWidth : picture.clientWidth;
-      const height = isSized() ? view.clientHeight : picture.clientHeight;
+      const width = isSized() ? view.clientWidth : Math.max(view.clientWidth, picture.clientWidth);
+      const height = isSized() ? view.clientHeight : Math.max(view.clientHeight, picture.clientHeight);
       if (!width || !height || !picture.naturalWidth || !picture.naturalHeight) return false;
       boxW = width;
       boxH = height;
@@ -11726,13 +11807,13 @@ html[data-atelier-skin=aero][data-atelier-dpi-mode=fractional] .xp-shell-32{back
 .vl-image-window .vl-caption-icon{flex:none;display:inline-flex;width:16px;height:16px}
 .vl-image-window[data-minimized]{height:auto!important;min-width:220px}
 /* The picture at its own size, the whole window at most 90 % of the viewport. */
-.vl-image-view{position:relative;line-height:0;background:#000;user-select:none;touch-action:none}
-.vl-image-view>img{display:block;max-width:calc(90vw - 8px);max-height:calc(90vh - 64px);width:auto;height:auto;transform-origin:0 0;image-rendering:auto!important}
+.vl-image-view{position:relative;width:100%;min-width:100%;display:flex;align-items:center;justify-content:center;line-height:0;background:#000;user-select:none;touch-action:none}
+.vl-image-view>img{display:block;flex:0 0 auto;max-width:calc(90vw - 8px);max-height:calc(90vh - 64px);width:auto;height:auto;transform-origin:0 0;image-rendering:auto!important}
 .vl-image-window[data-sized] .vl-image-view{flex:1 1 0;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .vl-image-window[data-sized] .vl-image-view:not(.vl-image-actual)>img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
 .vl-image-window[data-sized] .vl-image-view.vl-image-actual{display:block}
 .vl-image-view[data-zoom=in]>img{cursor:zoom-in}.vl-image-view[data-zoom=out]>img{cursor:zoom-out}
-.vl-image-view.vl-image-actual{overflow:hidden}.vl-image-view.vl-image-actual>img{max-width:none;max-height:none;object-fit:fill}
+.vl-image-view.vl-image-actual{display:block;overflow:hidden}.vl-image-view.vl-image-actual>img{max-width:none;max-height:none;object-fit:fill}
 .vl-image-view.vl-image-pannable>img{cursor:grab}.vl-image-view.vl-image-panning>img{cursor:grabbing}
 .vl-image-status{display:flex;align-items:center;gap:2px}
 .vl-image-status>.vl-status-spring{flex:1 1 auto}
@@ -14921,20 +15002,121 @@ ${p} .afp-tile[aria-selected=true] .afp-name{background:var(--xp-highlight);colo
 `;
 
   // src/ui/bili-theme.ts
+  var guestNightHint = "\u672A\u767B\u5F55\u65F6 B \u7AD9\u539F\u751F\u754C\u9762\u5237\u65B0\u540E\u4E0D\u4FDD\u7559\u591C\u95F4\u6A21\u5F0F";
+  var themeCssPattern = /\/(?:light|dark)((?:_[^/?#]*)?\.css(?:\?[^#]*)?)$/;
+  var fallbackMapId = "atelier-bili-theme-map";
+  var defaultMinModalMs = 250;
+  var defaultTimeoutMs = 4e3;
+  var dispatchingThemeChange = 0;
+  var inFlight = null;
+  var syncStarted = false;
   function biliTheme() {
-    return /(?:^|;\s*)theme_style=dark(?:;|$)/.test(document.cookie) ? "dark" : "light";
+    return document.cookie.match(/(?:^|;\s*)theme_style=(dark|light)(?:;|$)/)?.[1] === "dark" ? "dark" : "light";
   }
   var biliLoggedIn = () => /(?:^|;\s*)DedeUserID=\d+/.test(document.cookie);
-  function setBiliTheme(theme2) {
-    document.cookie = "theme_style=; path=/; max-age=0";
-    document.cookie = `theme_style=${theme2}; domain=.bilibili.com; path=/; max-age=${365 * 86400}`;
-    let map = document.getElementById("__css-map__");
-    if (map) map.href = map.href.replace(/\/(?:light|dark)(_all)?\.css/, (_, all = "") => `/${theme2}${all}.css`);
-    else {
-      map = Object.assign(document.createElement("link"), { id: "__css-map__", rel: "stylesheet", href: `//s1.hdslb.com/bfs/seed/jinkela/short/bili-theme/${theme2}_all.css` });
-      const head = document.head || document.documentElement;
-      head.insertBefore(map, head.firstChild);
+  var isNightMode = () => appearanceState().dark;
+  function delay(ms) {
+    if (ms <= 0) return Promise.resolve();
+    return new Promise((resolve) => {
+      window.setTimeout(resolve, ms);
+    });
+  }
+  function withTimeout(work, ms) {
+    if (ms <= 0) return work;
+    return new Promise((resolve) => {
+      let settled = false;
+      const finish = (value2) => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timer);
+        resolve(value2);
+      };
+      const timer = window.setTimeout(() => finish(), ms);
+      work.then((value2) => finish(value2), () => finish());
+    });
+  }
+  function nextPaint() {
+    const raf = typeof requestAnimationFrame === "function" ? requestAnimationFrame : (fn) => window.setTimeout(fn, 0);
+    return new Promise((resolve) => {
+      raf(() => {
+        raf(() => resolve());
+      });
+    });
+  }
+  function waitStylesheet(link3, apply, timeoutMs) {
+    return new Promise((resolve) => {
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        window.clearTimeout(timer);
+        link3.removeEventListener("load", finish);
+        link3.removeEventListener("error", finish);
+        resolve();
+      };
+      link3.addEventListener("load", finish, { once: true });
+      link3.addEventListener("error", finish, { once: true });
+      const timer = window.setTimeout(finish, timeoutMs);
+      apply();
+    });
+  }
+  function syncStylesheet(theme2, timeoutMs) {
+    const fallbackHref = `//s1.hdslb.com/bfs/seed/jinkela/short/bili-theme/${theme2}_all.css`;
+    const head = document.head || document.documentElement;
+    const existing = document.getElementById("__css-map__");
+    if (existing && existing.tagName === "LINK") {
+      const link3 = existing;
+      const currentHref = link3.getAttribute("href") || link3.href || "";
+      if (themeCssPattern.test(currentHref)) {
+        document.getElementById(fallbackMapId)?.remove();
+        const nextHref = currentHref.replace(themeCssPattern, (_, suffix) => `/${theme2}${suffix}`);
+        if (nextHref === currentHref) return Promise.resolve();
+        return waitStylesheet(link3, () => {
+          link3.href = nextHref;
+        }, timeoutMs);
+      }
+      let extra = document.getElementById(fallbackMapId);
+      if (extra && extra.tagName === "LINK") {
+        const currentExtra = extra.getAttribute("href") || extra.href || "";
+        if (currentExtra.endsWith(`/${theme2}_all.css`)) return Promise.resolve();
+        return waitStylesheet(extra, () => {
+          extra.href = fallbackHref;
+        }, timeoutMs);
+      }
+      extra = Object.assign(document.createElement("link"), { id: fallbackMapId, rel: "stylesheet" });
+      return waitStylesheet(extra, () => {
+        extra.href = fallbackHref;
+        head.append(extra);
+      }, timeoutMs);
     }
+    if (existing) {
+      let extra = document.getElementById(fallbackMapId);
+      if (extra && extra.tagName === "LINK") {
+        const currentExtra = extra.getAttribute("href") || extra.href || "";
+        if (currentExtra.endsWith(`/${theme2}_all.css`)) return Promise.resolve();
+        return waitStylesheet(extra, () => {
+          extra.href = fallbackHref;
+        }, timeoutMs);
+      }
+      extra = Object.assign(document.createElement("link"), { id: fallbackMapId, rel: "stylesheet" });
+      return waitStylesheet(extra, () => {
+        extra.href = fallbackHref;
+        head.append(extra);
+      }, timeoutMs);
+    }
+    const map = Object.assign(document.createElement("link"), { id: "__css-map__", rel: "stylesheet" });
+    return waitStylesheet(map, () => {
+      map.href = fallbackHref;
+      head.insertBefore(map, head.firstChild);
+    }, timeoutMs);
+  }
+  function setBiliTheme(theme2, timeoutMs = defaultTimeoutMs) {
+    document.cookie = "theme_style=; path=/; max-age=0";
+    if (typeof location !== "undefined" && location.pathname && location.pathname !== "/") {
+      document.cookie = `theme_style=; path=${location.pathname}; max-age=0`;
+    }
+    document.cookie = `theme_style=${theme2}; domain=.bilibili.com; path=/; max-age=${365 * 86400}`;
+    const sheetReady = syncStylesheet(theme2, timeoutMs);
     const filter = document.getElementById("__css-map-filter__");
     if (filter) {
       const text4 = (filter.textContent ?? "").trim(), bare = text4.replace(/^[/*]+|[*/]+$/g, "");
@@ -14946,12 +15128,99 @@ ${p} .afp-tile[aria-selected=true] .afp-name{background:var(--xp-highlight);colo
     } catch {
     }
     document.documentElement.classList.toggle("bili_dark", theme2 === "dark");
-    document.dispatchEvent(new CustomEvent("biliThemeChange", { detail: { theme: theme2 }, bubbles: true, cancelable: true }));
+    if (document.documentElement.hasAttribute("data-theme")) document.documentElement.setAttribute("data-theme", theme2);
+    if (document.body?.hasAttribute("data-theme")) document.body.setAttribute("data-theme", theme2);
+    dispatchingThemeChange++;
+    try {
+      document.dispatchEvent(new CustomEvent("biliThemeChange", { detail: { theme: theme2 }, bubbles: true, cancelable: true }));
+    } finally {
+      dispatchingThemeChange--;
+    }
+    return sheetReady;
   }
-  function toggleBiliNight() {
+  function switchNightMode(theme2, options = {}) {
+    if (inFlight) return inFlight;
+    const showModal = options.modal !== false;
+    const minDurationMs = options.minDurationMs ?? defaultMinModalMs;
+    const timeoutMs = options.timeoutMs ?? defaultTimeoutMs;
+    const task = (async () => {
+      const modal2 = showModal ? openBlockingModal({
+        title: "\u6B63\u5728\u5207\u6362\u5916\u89C2",
+        message: theme2 === "dark" ? "\u6B63\u5728\u5207\u6362\u81F3\u591C\u95F4\u6A21\u5F0F\uFF0C\u8BF7\u7A0D\u5019\u2026" : "\u6B63\u5728\u5207\u6362\u81F3\u6D45\u8272\u6A21\u5F0F\uFF0C\u8BF7\u7A0D\u5019\u2026"
+      }) : null;
+      try {
+        saveUiPreferences({ theme: theme2 });
+        const sheetReady = setBiliTheme(theme2, timeoutMs);
+        if (modal2) {
+          await withTimeout(
+            Promise.all([sheetReady, waitForAppearanceReady(), nextPaint(), delay(minDurationMs)]),
+            timeoutMs
+          );
+        } else {
+          await withTimeout(sheetReady, timeoutMs);
+        }
+      } finally {
+        if (inFlight === task) inFlight = null;
+        modal2?.close();
+      }
+    })();
+    inFlight = task;
+    return task;
+  }
+  function toggleBiliNight(options = {}) {
     const next = appearanceState().dark ? "light" : "dark";
-    if (readUiPreferences().theme !== "page") saveUiPreferences({ theme: "page" });
-    setBiliTheme(next);
+    return switchNightMode(next, { modal: true, ...options });
+  }
+  function nativeMatches(theme2) {
+    const dark = theme2 === "dark";
+    if (document.documentElement.classList.contains("bili_dark") !== dark) return false;
+    if (biliLoggedIn() && biliTheme() !== theme2) return false;
+    if (!biliLoggedIn() && !dark && biliTheme() === "dark") return false;
+    const map = document.getElementById("__css-map__");
+    const targetPattern = new RegExp(`/${theme2}(?:_[^/?#]*)?\\.css(?:\\?[^#]*)?$`);
+    if (map && map.tagName === "LINK") {
+      const href = map.getAttribute("href") || map.href || "";
+      if (themeCssPattern.test(href)) {
+        if (!targetPattern.test(href)) return false;
+      } else {
+        const extra = document.getElementById(fallbackMapId);
+        const extraHref = extra?.getAttribute("href") || extra?.href || "";
+        if (dark && !targetPattern.test(extraHref)) return false;
+        if (!dark && extra && !targetPattern.test(extraHref)) return false;
+      }
+    } else {
+      const extra = document.getElementById(fallbackMapId);
+      const extraHref = extra?.getAttribute("href") || extra?.href || "";
+      if (dark && !targetPattern.test(extraHref)) return false;
+      if (!dark && extra && !targetPattern.test(extraHref)) return false;
+    }
+    return true;
+  }
+  function syncExplicitNativeTheme() {
+    if (inFlight) return;
+    const pref = readUiPreferences().theme;
+    if (pref !== "light" && pref !== "dark") return;
+    if (!nativeMatches(pref)) void setBiliTheme(pref);
+  }
+  function startBiliThemeSync() {
+    if (syncStarted || typeof document === "undefined" || typeof window === "undefined") return;
+    syncStarted = true;
+    syncExplicitNativeTheme();
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", syncExplicitNativeTheme, { once: true });
+    }
+    window.addEventListener(appearanceChanged, (event) => {
+      if (event?.detail?.remote) syncExplicitNativeTheme();
+    });
+    document.addEventListener("biliThemeChange", (event) => {
+      if (dispatchingThemeChange > 0 || inFlight) return;
+      const external = event?.detail?.theme;
+      if (external !== "light" && external !== "dark") return;
+      const pref = readUiPreferences().theme;
+      if ((pref === "light" || pref === "dark") && pref !== external) {
+        saveUiPreferences({ theme: external });
+      }
+    });
   }
   function pageThemeSwitch(theme2) {
     const app = document.getElementById("app")?.__vue__;
@@ -15024,15 +15293,11 @@ ${p} .afp-tile[aria-selected=true] .afp-name{background:var(--xp-highlight);colo
       const card4 = current4();
       if (card4) window.scrollTo({ top: card4.getBoundingClientRect().top + window.scrollY - stickyTop() * zoomOf(document.body), behavior: "instant" });
     });
-    const paintNight = () => night.setAttribute("aria-pressed", String(options.loggedIn && biliTheme() === "dark"));
-    if (options.loggedIn) night.addEventListener("click", () => {
-      toggleBiliNight();
-      paintNight();
+    const paintNight = () => night.setAttribute("aria-pressed", String(isNightMode()));
+    night.addEventListener("click", () => {
+      void toggleBiliNight();
     });
-    else {
-      night.disabled = true;
-      night.title = "\u767B\u5F55\u540E\u53EF\u7528";
-    }
+    if (!options.loggedIn) night.title = guestNightHint;
     paintNight();
     let frame2 = 0;
     const update = () => {
@@ -15045,6 +15310,7 @@ ${p} .afp-tile[aria-selected=true] .afp-name{background:var(--xp-highlight);colo
     };
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
+    window.addEventListener(appearanceChanged, paintNight);
     document.addEventListener("biliThemeChange", paintNight);
     const resize = typeof ResizeObserver === "function" ? new ResizeObserver(schedule) : null;
     resize?.observe(options.feedWindow);
@@ -15059,6 +15325,7 @@ ${p} .afp-tile[aria-selected=true] .afp-name{background:var(--xp-highlight);colo
         resize?.disconnect();
         window.removeEventListener("scroll", schedule);
         window.removeEventListener("resize", schedule);
+        window.removeEventListener(appearanceChanged, paintNight);
         document.removeEventListener("biliThemeChange", paintNight);
         window.removeEventListener(skinDriverChanged, syncFold);
         window.removeEventListener(appearanceChanged, syncFold);
@@ -15475,7 +15742,9 @@ ${p} .afp-tile[aria-selected=true] .afp-name{background:var(--xp-highlight);colo
       const mode2 = currentPageMode(), wide2 = document.documentElement.getAttribute("data-atelier-screen") === "wide";
       const skinLabel = currentSkinId() === "aero" ? "Aero" : "Luna";
       return [
-        { label: "\u591C\u95F4\u6A21\u5F0F", checked: loggedIn && biliTheme() === "dark", disabled: !loggedIn, title: loggedIn ? "" : "\u767B\u5F55\u540E\u53EF\u7528", action: toggleBiliNight },
+        { label: "\u591C\u95F4\u6A21\u5F0F", checked: isNightMode(), title: loggedIn ? "" : guestNightHint, action: () => {
+          void toggleBiliNight();
+        } },
         ...mode2 ? [{ label: mode2.native() ? `${skinLabel} \u9875\u9762` : "\u539F\u751F\u9875\u9762", action: () => mode2.setNative(!mode2.native()) }] : [],
         ...options.page === "video" ? ["-", { label: "\u5BBD\u5C4F", checked: wide2, action: () => document.querySelector(".bpx-player-ctrl-wide")?.click() }] : []
       ];
@@ -16081,7 +16350,7 @@ html[data-atelier-skin=aero][data-atelier-dpi-mode=integer] .lh-toolbar>.lh-tool
         element2.style.setProperty("top", `calc(var(${headerHeightVar}, 64px) + 8px)`, "important");
       }
     };
-    for (const delay of [500, 2e3, 6e3]) window.setTimeout(fix, delay);
+    for (const delay2 of [500, 2e3, 6e3]) window.setTimeout(fix, delay2);
   }
 
   // src/modules/local-following/feed-columns.ts
@@ -21072,14 +21341,10 @@ ${id} details{margin-bottom:5px}${id} summary{cursor:pointer;padding:3px}
     pageTop.prepend(iconImg3(atelierIcons.up));
     body2.append(pageTop);
     const night = xpButton("\u591C\u95F4\u6A21\u5F0F", () => {
-      toggleBiliNight();
-      paintNight();
+      void toggleBiliNight();
     }, "as-tools-btn");
-    const paintNight = () => night.setAttribute("aria-pressed", String(loggedIn && biliTheme() === "dark"));
-    if (!loggedIn) {
-      night.disabled = true;
-      night.title = "\u767B\u5F55\u540E\u53EF\u7528";
-    }
+    const paintNight = () => night.setAttribute("aria-pressed", String(isNightMode()));
+    if (!loggedIn) night.title = guestNightHint;
     paintNight();
     body2.append(night);
     const updateScroll = () => {
@@ -21087,11 +21352,13 @@ ${id} details{margin-bottom:5px}${id} summary{cursor:pointer;padding:3px}
     };
     updateScroll();
     window.addEventListener("scroll", updateScroll, { passive: true });
+    window.addEventListener(appearanceChanged, paintNight);
     document.addEventListener("biliThemeChange", paintNight);
     return {
       root: win.root,
       dispose: () => {
         window.removeEventListener("scroll", updateScroll);
+        window.removeEventListener(appearanceChanged, paintNight);
         document.removeEventListener("biliThemeChange", paintNight);
       }
     };
@@ -29537,7 +29804,10 @@ ${w} .ahp-progress{flex:0 0 120px;padding:0 2px}
       const extra = prefs.skin === "aero" ? [aeroGlassRow(prefs.aeroGlass), element("p", "luna-hint", "\u4EC5\u9876\u5C42\u6D6E\u52A8\u7A97\u53E3\u4E0E\u9876\u680F\u542F\u7528\u5B9E\u65F6\u6BDB\u73BB\u7483\uFF0C\u5173\u95ED\u540E\u6539\u4E3A\u4E0D\u900F\u660E\u7740\u8272\u73BB\u7483\u4EE5\u964D\u4F4E\u663E\u5361\u5F00\u9500\u3002")] : [pixelScaleRow(choice), element("p", "luna-hint", "\u6574\u6570\u500D\u65F6\uFF0CXP \u7684\u6BCF\u4E2A\u50CF\u7D20\u90FD\u753B\u6210\u540C\u6837\u5927\u5C0F\u7684\u65B9\u5757\u3002")];
       controls.replaceChildren(
         row("\u8272\u5F69\u65B9\u6848(C):", choice(schemeOptions, schemeValue, (value2) => saveUiPreferences(prefs.skin === "aero" ? { aeroScheme: value2 } : { scheme: value2 }))),
-        row("\u660E\u6697(D):", choice([["page", "\u8DDF\u968F\u7F51\u9875"], ["light", "\u6D45\u8272"], ["dark", "\u6DF1\u8272"]], prefs.theme, (value2) => saveUiPreferences({ theme: value2 }))),
+        row("\u660E\u6697(D):", choice([["page", "\u8DDF\u968F\u7F51\u9875"], ["light", "\u6D45\u8272"], ["dark", "\u6DF1\u8272"]], prefs.theme, (value2) => {
+          if (value2 === "light" || value2 === "dark") void switchNightMode(value2, { modal: true });
+          else saveUiPreferences({ theme: value2 });
+        })),
         ...extra
       );
     };
@@ -30109,6 +30379,7 @@ ${w} .ahp-progress{flex:0 0 120px;padding:0 2px}
       return;
     }
     ensureLunaTheme();
+    startBiliThemeSync();
     const host = document.createElement("div");
     host.id = "atelier-launcher";
     host.setAttribute("data-bili-blocker-ui", "");
@@ -30177,8 +30448,7 @@ ${w} .ahp-progress{flex:0 0 120px;padding:0 2px}
     const night = checkItem("\u591C\u95F4\u6A21\u5F0F");
     night.item.addEventListener("click", () => {
       toggle(false);
-      toggleBiliNight();
-      updatePageItems();
+      void toggleBiliNight();
     });
     const skinSwitch = document.createElement("button");
     skinSwitch.type = "button";
@@ -30216,9 +30486,9 @@ ${w} .ahp-progress{flex:0 0 120px;padding:0 2px}
       });
     });
     function updatePageItems() {
-      const loggedIn = biliLoggedIn(), dark = loggedIn && biliTheme() === "dark";
-      night.item.disabled = !loggedIn;
-      night.item.title = loggedIn ? "" : "\u767B\u5F55\u540E\u53EF\u7528";
+      const loggedIn = biliLoggedIn(), dark = isNightMode();
+      night.item.disabled = false;
+      night.item.title = loggedIn ? "" : guestNightHint;
       night.item.setAttribute("aria-checked", String(dark));
       night.mark.classList.toggle("checked", dark);
       const skin2 = readUiPreferences().skin;
@@ -30417,7 +30687,10 @@ ${w} .ahp-progress{flex:0 0 120px;padding:0 2px}
       mountWatchHistory();
     }, recover: showNativeHistory },
     { name: "Luna UP \u7A7A\u95F4", phase: "page", gm: {}, start: startSpaceLuna, recover: showNativeSpace },
-    { name: "\u7535\u89C6\u5165\u53E3", phase: "page", gm: {}, start: startAtelierLauncher },
+    { name: "\u7535\u89C6\u5165\u53E3", phase: "page", gm: {}, start() {
+      startBiliThemeSync();
+      startAtelierLauncher();
+    } },
     { name: "\u672C\u5730\u5173\u6CE8", phase: "page", gm: {}, start: () => whenHeadExists("\u672C\u5730\u5173\u6CE8", startLocalFollowing) },
     { name: "\u5DF2\u770B\u6A21\u5757", phase: "page", gm: { missing: "\u5DF2\u770B\u6A21\u5757\u9700\u8981 GM_* \u5B58\u50A8\u6743\u9650\uFF0C\u5F53\u524D\u73AF\u5883\u4E0D\u53EF\u7528\u3002" }, enabled: config.viewedMarker.enabled, start: () => whenHeadExists("\u5DF2\u770B\u6A21\u5757", startViewedMarker) },
     { name: "\u5C4F\u853D\u6A21\u5757", phase: "page", gm: { missing: "\u5C4F\u853D\u6A21\u5757\u9700\u8981 GM_* \u5B58\u50A8\u6743\u9650\uFF0C\u5F53\u524D\u73AF\u5883\u4E0D\u53EF\u7528\u3002" }, enabled: config.blocker.enabled, start: startBlocker }
