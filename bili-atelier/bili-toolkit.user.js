@@ -2,7 +2,7 @@
 // @name         Bili Atelier
 // @name:zh-CN   Bili Atelier - B站精修工作台
 // @namespace    https://github.com/dukeNashor/bili-atelier
-// @version      0.13.4
+// @version      0.13.5
 // @description  一体化 B 站工具箱：已看标记、屏蔽增强、评论区 IP 属地显示。
 // @author       dukeNashor
 // @match        https://www.bilibili.com/*
@@ -5523,14 +5523,18 @@ ${aeroButtonCss(".atelier-control", true)}
   ].join(",");
   var whole = `html[${pageZoomAttribute}]`;
   var notWhole = `html:not([${pageZoomAttribute}])`;
-  var zoomedScope = `${whole},${notWhole} :is(${zoomedParts})`;
   var fullScreen = "[data-atelier-screen=web],[data-atelier-screen=full]";
-  var unzoomedScope = `${whole}[data-atelier-video=luna]:not(${fullScreen}) #bilibili-player .bpx-player-video-area,${whole}:is(${fullScreen}) #bilibili-player`;
+  var pageZoomed = `${whole}:not(${fullScreen})`;
+  var partRoots = [notWhole, `${whole}[data-atelier-screen=web]`, `${whole}[data-atelier-screen=full]`];
+  var zoomedScope = [pageZoomed, ...partRoots.map((root) => `${root} :is(${zoomedParts})`)].join(",");
+  var unzoomedScope = `${pageZoomed}[data-atelier-video=luna] #bilibili-player .bpx-player-video-area`;
+  var fullScreenPlayerScope = `${whole}:is(${fullScreen}) #bilibili-player`;
   function zoomCss(zoom) {
     if (zoom === 1) return "";
     const z = +zoom.toFixed(8), back = +(1 / zoom).toFixed(8);
-    return `${whole}>body{zoom:${z}}
-${notWhole} :is(${zoomedParts}):not(:is(${zoomedParts}) *){zoom:${z}}
+    const parts2 = partRoots.map((root) => `${root} :is(${zoomedParts}):not(:is(${zoomedParts}) *)`).join(",");
+    return `${pageZoomed}>body{zoom:${z}}
+${parts2}{zoom:${z}}
 ${unzoomedScope}{zoom:${back}}`;
   }
   var wholePage = false;
@@ -5681,9 +5685,12 @@ ${unzoomedScope}{zoom:${back}}`;
       }
     };
     const targets2 = () => !selector ? [root] : [...root instanceof Element && root.matches(selector) ? [root] : [], ...root.querySelectorAll(selector)];
+    const fullScreenVisibleHost = "#bilibili-player,#bili-atelier-blocker-panel,.atelier-dialog,.vl-menu-host,.vl-dialog,.vl-image-window,.vl-wmp-tip,.xp-tooltip,#bili-atelier-info-log";
     const snap = () => {
       snapping = 0;
-      if (disposed || !active3) return;
+      if (disposed || !active3 || !document?.documentElement || document.hidden) return;
+      const screen = document.documentElement.getAttribute("data-atelier-screen");
+      if ((screen === "web" || screen === "full") && host instanceof Element && !host.closest(fullScreenVisibleHost)) return;
       watchAncestors();
       const dpr = window.devicePixelRatio || 1;
       const spans = targets2().flatMap((target) => [...target.querySelectorAll(".xp-text")]);
@@ -5735,6 +5742,9 @@ ${unzoomedScope}{zoom:${back}}`;
         delete span.dataset.snapY;
       }
     };
+    const onVisible = () => {
+      if (document && !document.hidden) resnap();
+    };
     const activate = () => {
       if (active3 || disposed) return;
       active3 = true;
@@ -5742,6 +5752,8 @@ ${unzoomedScope}{zoom:${back}}`;
       observer.observe(root, { childList: true, subtree: true, characterData: true });
       watchAncestors();
       window.addEventListener("resize", resnap);
+      window.addEventListener("atelier-screen-changed", resnap);
+      document.addEventListener("visibilitychange", onVisible);
       document.fonts?.addEventListener?.("loadingdone", resnap);
       scan();
     };
@@ -5757,6 +5769,8 @@ ${unzoomedScope}{zoom:${back}}`;
       sizes?.disconnect();
       watched.clear();
       window.removeEventListener("resize", resnap);
+      window.removeEventListener("atelier-screen-changed", resnap);
+      document.removeEventListener("visibilitychange", onVisible);
       document.fonts?.removeEventListener?.("loadingdone", resnap);
       clearSnap();
     };
@@ -5930,7 +5944,8 @@ ${driver2.controlCss}`);
       };
       const base = `${Object.entries(tokens).map(([name, value2]) => `--xp-${name.replace(/[A-Z]/g, (letter) => "-" + letter.toLowerCase())}:${value2}`).join(";")};${Object.entries(aliases2).map(([name, value2]) => `--atelier-${name}:${value2}`).join(";")};${font.vars};--atelier-zoom:${+zoom.toFixed(6)};color-scheme:${dark ? "dark" : "light"}`;
       const sheet = (images2 = "", drawnImages = "") => `:root{${base}${images2 && ";" + images2}}` + (drawn ? `
-${zoomedScope}{${drawn.vars}${drawnImages && ";" + drawnImages}}
+${fullScreenPlayerScope}{--atelier-zoom:1}
+${zoomedScope}{${drawn.vars};--atelier-zoom:${+zoom.toFixed(6)}${drawnImages && ";" + drawnImages}}
 ${unzoomedScope}{${font.vars};--atelier-zoom:1${images2 && ";" + images2}}
 ${zoomCss(zoom)}` : "");
       theme2.textContent = sheet();
@@ -6959,7 +6974,7 @@ ${id}[data-maximized=true]{inset:0;width:auto;height:auto;box-shadow:none}
 ${id}[data-maximized=true] .luna-rules-content{display:flex;flex-direction:column}${id}[data-maximized=true] .luna-rules-content>*{flex-shrink:0}${id}[data-maximized=true] .luna-editor-host{flex:1 0 auto;display:flex;flex-direction:column}${id}[data-maximized=true] .luna-editor{flex:1 0 auto;resize:none}
 ${id}[data-minimized=true]{inset:auto 12px 12px auto;width:min(300px,calc(100vw - 24px));height:auto;margin:0}${id}[data-minimized=true] :is(.luna-layout,.xp-status){display:none}
 #atelier-launcher{position:fixed;z-index:2147483500;width:44px;height:44px;isolation:isolate;color:var(--xp-ink);${xpFont}}
-body:has(.bpx-player-container[data-screen=web])>#atelier-launcher{display:none!important}
+body:has(.bpx-player-container[data-screen=web])>#atelier-launcher,html:is([data-atelier-screen=web],[data-atelier-screen=full]) #atelier-launcher{display:none!important}
 #atelier-launcher [hidden]{display:none!important}#atelier-launcher .atelier-launcher-button{width:44px;height:44px;min-width:0;padding:4px;touch-action:none;box-shadow:1px 2px 4px #0004}
 #atelier-launcher img{width:16px;height:16px;object-fit:contain}#atelier-launcher img[data-atelier-fixed-skin=aero]{image-rendering:auto}#atelier-launcher .atelier-launcher-button img{width:32px;height:32px}
 #atelier-launcher .atelier-menu-check{width:16px;height:16px;flex-shrink:0;display:grid;place-items:center}#atelier-launcher .atelier-menu-check.checked::after{content:"\u2713"}
@@ -16155,6 +16170,7 @@ ${on} :is(#biliMainHeader,#bili-header-container) .bili-header{visibility:hidden
 .lh[data-folded]{visibility:hidden}
 .lh[data-folded]>:is(.lh-toolbar,.lh-address),.lh[data-folded] .lh-autocomplete{display:none!important}
 .lh[data-folded] .lh-fold{visibility:visible;background-image:var(--xp-arrow-4)}.lh[data-folded] .lh-fold:hover{background-image:var(--xp-arrow-5)}.lh[data-folded] .lh-fold:active{background-image:var(--xp-arrow-6)}
+html:is([data-atelier-screen=web],[data-atelier-screen=full]) .lh{visibility:hidden!important;pointer-events:none!important}
 html:is([data-atelier-screen=web],[data-atelier-screen=full]) .lh[data-folded] .lh-fold{visibility:hidden}
 /* Menus opened from the compact bar show though the folded header does not. */
 .lh[data-folded] .lh-pop{visibility:visible}
@@ -16752,6 +16768,10 @@ ${on3} :is(.left-container>.ad-report,.video-pod-above-modules__inner>:not(#danm
   }
   function placeColumn(kind) {
     let column = null, width = -1, height = -1, hold = null, lastY = scrollY;
+    const inFullScreen = () => {
+      const screen = document?.documentElement?.getAttribute("data-atelier-screen");
+      return screen === "web" || screen === "full";
+    };
     const set = (top) => {
       hold = top;
       const host = column?.parentElement;
@@ -16759,7 +16779,7 @@ ${on3} :is(.left-container>.ad-report,.video-pod-above-modules__inner>:not(#danm
       else host?.style.setProperty("--vl-hold-top", `${top / zoomOf(host)}px`);
     };
     const place3 = () => {
-      if (!column?.parentElement) return;
+      if (!column?.parentElement || !document || document.hidden || inFullScreen()) return;
       const header = document.getElementById("biliMainHeader")?.clientHeight || headerHeight();
       const gap = document.documentElement.hasAttribute("data-vl-info-right") ? 0 : bottomGaps[kind];
       column.parentElement.style.setProperty("--vl-stick", `${Math.min(header, innerHeight / zoomOf(column) - column.offsetHeight - gap)}px`);
@@ -16772,6 +16792,7 @@ ${on3} :is(.left-container>.ad-report,.video-pod-above-modules__inner>:not(#danm
       return top;
     };
     const sizes = typeof ResizeObserver === "function" ? new ResizeObserver((entries) => {
+      if (!document || document.hidden || inFullScreen()) return;
       const rect = entries[entries.length - 1].contentRect, resized = rect.width !== width;
       if (!column || !resized && rect.height === height) return;
       width = rect.width;
@@ -16792,6 +16813,7 @@ ${on3} :is(.left-container>.ad-report,.video-pod-above-modules__inner>:not(#danm
     };
     watch();
     window.addEventListener("scroll", () => {
+      if (inFullScreen()) return;
       const dy = scrollY - lastY;
       lastY = scrollY;
       watch();
@@ -16800,12 +16822,20 @@ ${on3} :is(.left-container>.ad-report,.video-pod-above-modules__inner>:not(#danm
       if (next === null || next !== at) set(next);
     }, { passive: true });
     window.addEventListener("resize", () => {
+      if (!document || document.hidden || inFullScreen()) return;
       set(null);
       place3();
     });
     window.addEventListener(infoRightChanged, () => {
       set(null);
       place3();
+    });
+    window.addEventListener("atelier-screen-changed", () => {
+      if (!inFullScreen()) {
+        lastY = scrollY;
+        set(null);
+        place3();
+      }
     });
   }
   function setSizePageWorld(attribute2) {
@@ -16944,6 +16974,8 @@ ${on4} [style*="--vl-stick:"]>:is(${stickyColumns.video},${stickyColumns.list}).
       }
     }
     function measureColumns() {
+      if (!document || document.hidden || mode2() === "web" || mode2() === "full") return;
+      markViewport();
       columns3 = native2();
       paint2();
     }
@@ -17150,6 +17182,7 @@ ${on4} [style*="--vl-stick:"]>:is(${stickyColumns.video},${stickyColumns.list}).
       window.dispatchEvent(new Event("resize"));
     });
     function markViewport() {
+      if (mode2() === "web" || mode2() === "full") return;
       const width = innerWidth / zoom(), marks = [1680, 2221, 2560].filter((at) => width >= at).map((at) => `w${at}`).join(" ");
       if (root.getAttribute("data-vl-viewport") !== marks) root.setAttribute("data-vl-viewport", marks);
     }
@@ -18154,6 +18187,10 @@ ${w2} .xp-status{flex:none}
     }
     resized?.observe(element2);
     window.addEventListener("resize", () => draw());
+    window.addEventListener("atelier-screen-changed", () => {
+      drawn = "";
+      draw();
+    });
     window.addEventListener(skinDriverChanged, () => {
       drawn = "";
       draw();
@@ -18355,8 +18392,8 @@ ${on7}[data-vl-wmp]:not([data-atelier-screen=web],[data-atelier-screen=full],[da
    caret (one blinked on in the header left of the pin). */
 ${full} .vl-wmp-fs{display:block;position:absolute;inset:0;z-index:70;pointer-events:none;${xpFont};color:var(--xp-ink);user-select:none}
 .vl-wmp-fs *{box-sizing:border-box}
-.vl-wmp-fs-top,.vl-wmp-fs-bottom{position:absolute;left:0;right:0;pointer-events:auto;transition:opacity .2s}
-.bpx-player-container[data-ctrl-hidden=true] .vl-wmp-fs:not([data-pinned]) :is(.vl-wmp-fs-top,.vl-wmp-fs-bottom){opacity:0;pointer-events:none}
+.vl-wmp-fs-top,.vl-wmp-fs-bottom{position:absolute;left:0;right:0;pointer-events:auto;visibility:visible;transition:opacity .2s,visibility 0s}
+.bpx-player-container[data-ctrl-hidden=true] .vl-wmp-fs:not([data-pinned]) :is(.vl-wmp-fs-top,.vl-wmp-fs-bottom){opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility 0s linear .2s}
 /* Media Player's top bar is 32 rows of its 43: its pin hangs in a round
    socket into the 11 black rows under it, over the picture. Here the header
    is the bar alone: the left of its art (the Windows logo) without the
@@ -18406,7 +18443,14 @@ ${sides} .vl-side-send{width:22px;height:22px;padding:0;background:var(--vl-icon
 @container (max-height:480px){${sides} .vl-wmp-plate{left:auto;right:4px;top:44px;width:max-content;max-width:100%;height:13px;line-height:13px}}
 html:has(${sides} [data-menu-open]) .vl-menu{min-width:96px}
 .bpx-player-container[data-ctrl-hidden=true] ${sides}:not([data-pinned],[data-composing]) :is(.vl-wmp-fs-top,.vl-wmp-fs-bottom){visibility:hidden}
-.bpx-player-container[data-ctrl-hidden=true] ${sides}[data-composing] :is(.vl-wmp-fs-top,.vl-wmp-fs-bottom){opacity:1}
+.bpx-player-container[data-ctrl-hidden=true] ${sides}[data-composing] :is(.vl-wmp-fs-top,.vl-wmp-fs-bottom){opacity:1;visibility:visible;pointer-events:auto}
+/* Web fullscreen occlusion: keep the page behind the fixed player dark and
+   un-painted (visibility:hidden preserves layout and scroll geometry) so GPU
+   video-surface transitions after tab switches can never bleed page chrome through. */
+${on7} .bpx-player-video-area{background-color:#000!important}
+${on7}[data-atelier-screen=web],${on7}[data-atelier-screen=web] :is(body,#app,#__next,.bpx-player-container[data-screen=web],.bpx-player-primary-area,.bpx-player-video-area){background-color:#000!important;background-image:none!important}
+${on7}[data-atelier-screen=web] :is(.vl-player-window,.vl-player-status,.vl-window:not(.vl-image-window):not(.vl-dialog),#danmukuBox,#bilibili-player-placeholder,#biliMainHeader,#bili-header-container){visibility:hidden!important}
+${on7}[data-atelier-screen=web] .vl-wmp:not(.vl-wmp-fs .vl-wmp){visibility:hidden!important}
 ${sidePlayer} .bpx-player-control-bottom-center{display:none!important}
 ${sidePlayer}:has(.vl-wmp-fs[data-composing]) .bpx-player-control-bottom-center{display:flex!important;left:auto!important;right:36px!important;bottom:34px!important;transform:none!important;width:min(284px,calc(100% - 42px))!important;height:auto!important;padding:0!important}
 ${sidePlayer} .bpx-player-sending-bar{display:grid!important;grid-template-columns:auto auto 1fr;align-items:center;justify-items:start;width:100%!important;min-width:0!important;height:auto!important;padding:4px!important}
@@ -18436,7 +18480,7 @@ ${on7}[data-vl-info-right] :is(.vl-rec-window,.vl-season-rec-window) .vl-next .v
 
 /* In-page mini-player (\u753B\u4E2D\u753B, data-screen="mini") XP Luna window frame */
 .vl-mini-caption{display:none}
-${on7}[data-atelier-screen=mini] .bpx-player-container[data-screen=mini]{overflow:visible!important;border-radius:0!important;box-sizing:content-box!important;box-shadow:2px 3px 10px #0006!important;border:0 solid var(--xp-caption)!important;border-width:0 var(--xp-frame-r,4px) var(--xp-frame-b,4px) var(--xp-frame-l,4px)!important;border-image-source:var(--xp-frame-0)!important;border-image-slice:var(--xp-frame-slice)!important;border-image-width:0 var(--xp-frame-r,4px) var(--xp-frame-b,4px) var(--xp-frame-l,4px)!important;border-image-repeat:stretch!important;image-rendering:pixelated}
+${on7}[data-atelier-screen=mini] .bpx-player-container[data-screen=mini]{overflow:visible!important;border-radius:0!important;box-sizing:content-box!important;background-color:#000!important;box-shadow:2px 3px 10px #0006!important;border:0 solid var(--xp-caption)!important;border-width:0 var(--xp-frame-r,4px) var(--xp-frame-b,4px) var(--xp-frame-l,4px)!important;border-image-source:var(--xp-frame-0)!important;border-image-slice:var(--xp-frame-slice)!important;border-image-width:0 var(--xp-frame-r,4px) var(--xp-frame-b,4px) var(--xp-frame-l,4px)!important;border-image-repeat:stretch!important;image-rendering:pixelated}
 ${on7}[data-atelier-screen=mini] .bpx-player-container[data-screen=mini]>.vl-mini-caption{display:flex;position:absolute;bottom:100%;left:calc(-1 * var(--xp-frame-l,4px));right:calc(-1 * var(--xp-frame-r,4px));z-index:20;margin:0;pointer-events:auto}
 ${on7}[data-atelier-screen=mini] .bpx-player-container[data-screen=mini] :is(.bpx-player-primary-area,.bpx-player-video-area,.bpx-player-mini-warp){border-radius:0!important}
 ${on7}[data-atelier-screen=mini] .bpx-player-container[data-screen=mini] .bpx-player-mini-close{opacity:0!important;pointer-events:none!important}
@@ -19014,7 +19058,7 @@ ${on7}[data-atelier-skin=aero] #danmukuBox .bpx-player-adv-danmaku-dialog .bui-d
 ${on7}[data-atelier-skin=aero] #danmukuBox .bpx-player-adv-danmaku-dialog .bui-dialog-close{inset:0 6px auto auto!important;width:var(--xp-dwm-close-solo-w,49px)!important;height:var(--xp-dwm-close-solo-h,20px)!important;border:0!important;border-radius:0!important;background:var(--xp-dwm-close-solo-0,${aeroGlyphClose}) center/100% 100% no-repeat!important;image-rendering:auto}
 ${on7}[data-atelier-skin=aero] #danmukuBox .bpx-player-adv-danmaku-dialog .bui-dialog-close:hover{background-image:var(--xp-dwm-close-solo-1,${aeroGlyphClose})!important}
 /* In-page mini-player (\u753B\u4E2D\u753B) in Aero glass clothes */
-${on7}[data-atelier-skin=aero][data-atelier-screen=mini] .bpx-player-container[data-screen=mini]{border:5px solid var(--xp-aero-glass)!important;border-top-width:0!important;border-image:none!important;border-radius:0 0 6px 6px!important;box-shadow:0 6px 20px rgba(0,0,0,0.35),0 0 0 1px var(--xp-aero-glass-border)!important;image-rendering:auto}
+${on7}[data-atelier-skin=aero][data-atelier-screen=mini] .bpx-player-container[data-screen=mini]{background-color:#000!important;background-clip:padding-box!important;border:5px solid var(--xp-aero-glass)!important;border-top-width:0!important;border-image:none!important;border-radius:0 0 6px 6px!important;box-shadow:0 6px 20px rgba(0,0,0,0.35),0 0 0 1px var(--xp-aero-glass-border)!important;image-rendering:auto}
 ${on7}[data-atelier-skin=aero][data-atelier-screen=mini] .bpx-player-container[data-screen=mini]>.vl-mini-caption{left:-6px;right:-6px;margin:0;padding:0 6px 1px 8px;border:1px solid var(--xp-aero-glass-border);border-bottom:0;border-radius:7px 7px 0 0;background:var(--xp-dwm-reflect-0,none) 0 0/802px 604px repeat fixed,linear-gradient(180deg,rgba(255,255,255,0.22) 0%,rgba(255,255,255,0.04) 12px,transparent 20px),var(--xp-aero-glass);box-shadow:inset 0 1px 0 var(--xp-aero-glass-inner)}
 `;
 
@@ -26891,8 +26935,11 @@ ${message}` : ""}`;
     };
     if (typeof ResizeObserver === "function") new ResizeObserver(fit).observe(seek);
     window.setInterval(() => {
-      if (root.isConnected) paint2();
+      if (document && !document.hidden && root.isConnected) paint2();
     }, 1e3);
+    document.addEventListener("visibilitychange", () => {
+      if (document && !document.hidden && root.isConnected) paint2();
+    });
     return {
       element: root,
       seek,
@@ -27032,13 +27079,16 @@ ${message}` : ""}`;
       x = event.clientX;
       y = event.clientY;
     });
-    window.setInterval(() => {
+    const syncControls = () => {
+      if (!document || document.hidden) return;
       const area = root.parentElement, screen = root.closest(".bpx-player-container")?.getAttribute("data-screen");
       const menu = !!document.querySelector(".vl-menu-host");
       if ((pinned || over || menu || root.hasAttribute("data-composing")) && area && (screen === "web" || screen === "full")) area.dispatchEvent(new MouseEvent("mousemove", { bubbles: true, clientX: x, clientY: y }));
       const count2 = area?.querySelector(".bpx-player-control-bottom-center .bpx-player-video-info-online") ? null : document.querySelector(".bpx-player-video-info-online");
       online.textContent = (count2?.textContent ?? "").trim();
-    }, 1e3);
+    };
+    window.setInterval(syncControls, 1e3);
+    document.addEventListener("visibilitychange", syncControls);
     return {
       element: root,
       setScreen(mode2) {
@@ -27965,7 +28015,10 @@ ${message}` : ""}`;
       const chrome = parseFloat(page?.style.height ?? "") - parseFloat(list2?.style.height ?? "");
       return chrome > 0 && chrome < 200 ? chrome : 71;
     };
+    const root = document.documentElement;
+    const isFullScreen = (mode2 = root.getAttribute("data-atelier-screen") || "normal") => mode2 === "web" || mode2 === "full";
     const fitDanmaku = () => {
+      if (!document || document.hidden || isFullScreen()) return;
       const box2 = document.getElementById("danmukuBox");
       const wrap = box2?.querySelector(".bui-collapse-wrap");
       const page = box2?.querySelector(".bpx-player-wraplist");
@@ -28000,6 +28053,7 @@ ${message}` : ""}`;
     };
     const fitRightInfo = () => {
       fitInfoFrame = 0;
+      if (!document || document.hidden || isFullScreen()) return;
       fitDanmaku();
       const scroll = info.element.querySelector(".vl-info");
       if (!scroll) return;
@@ -28027,6 +28081,7 @@ ${message}` : ""}`;
       if (scroll.style.maxHeight !== px3) scroll.style.maxHeight = px3;
     };
     const scheduleFitRightInfo = () => {
+      if (!document || document.hidden || isFullScreen()) return;
       if (!fitInfoFrame) fitInfoFrame = requestAnimationFrame(fitRightInfo);
     };
     window.addEventListener("scroll", scheduleFitRightInfo, { passive: true });
@@ -28158,20 +28213,36 @@ ${message}` : ""}`;
       }
     };
     window.setInterval(() => {
-      watchColumns();
+      if (!document || document.hidden) return;
       trackPlayer();
+      if (isFullScreen()) {
+        if (latest) place3();
+        return;
+      }
+      watchColumns();
       dmFold();
       dmCount();
       dmScrollbars.scan();
       if (latest) place3();
     }, 1e3);
+    document.addEventListener("visibilitychange", () => {
+      if (!document || document.hidden) return;
+      trackPlayer();
+      if (!isFullScreen()) {
+        watchColumns();
+        dmFold();
+        dmCount();
+        dmScrollbars.scan();
+        if (latest) place3();
+        scheduleFitRightInfo();
+      }
+    });
     watchColumns();
-    const root = document.documentElement;
     const sizes = typeof ResizeObserver === "function" ? new ResizeObserver(measure) : null;
     let watchedPlayer = null, watchedContainer = null;
     let lastPicture;
     function refreshDanmakuOrigin() {
-      if (root.dataset.atelierVideo !== "luna") return;
+      if (!document || root.dataset.atelierVideo !== "luna" || document.hidden || isFullScreen()) return;
       const area = document.querySelector("#bilibili-player .bpx-player-video-area");
       if (!area) return;
       const rect = area.getBoundingClientRect(), x = Math.round(rect.left + window.scrollX), y = Math.round(rect.top + window.scrollY);
@@ -28205,15 +28276,41 @@ ${message}` : ""}`;
         if (column.style.paddingTop !== padding) column.style.setProperty("padding-top", padding, padding ? "important" : "");
       }
     }
+    let savedFullscreenScroll = null;
     function paintScreen() {
+      const prev = root.getAttribute("data-atelier-screen") || "normal";
       const mode2 = document.querySelector(".bpx-player-container")?.getAttribute("data-screen") || "normal";
+      const enteringFull = !isFullScreen(prev) && isFullScreen(mode2);
+      const leavingFull = isFullScreen(prev) && !isFullScreen(mode2);
+      if (enteringFull) savedFullscreenScroll = { x: window.scrollX, y: window.scrollY };
       if (root.getAttribute("data-atelier-screen") !== mode2) root.setAttribute("data-atelier-screen", mode2);
       fullscreen?.setScreen(mode2);
       miniFrame.place();
       miniFrame.setScreen(mode2);
       player.setWebFull(mode2 === "web");
-      measure();
-      layout2.measure();
+      if (!isFullScreen(mode2)) {
+        measure();
+        layout2.measure();
+      }
+      if (leavingFull) {
+        const target = savedFullscreenScroll;
+        savedFullscreenScroll = null;
+        if (target) {
+          window.scrollTo?.(target.x, target.y);
+          requestAnimationFrame(() => {
+            if (isFullScreen()) return;
+            if (Math.abs(window.scrollX - target.x) > 1 || Math.abs(window.scrollY - target.y) > 1) {
+              window.scrollTo?.(target.x, target.y);
+            }
+            fitRightInfo();
+          });
+        } else {
+          scheduleFitRightInfo();
+        }
+        window.dispatchEvent(new Event("atelier-screen-changed"));
+      } else if (enteringFull) {
+        window.dispatchEvent(new Event("atelier-screen-changed"));
+      }
     }
     function trackPlayer() {
       syncDanmakuFont();
