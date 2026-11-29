@@ -2,7 +2,7 @@
 // @name         Bili Atelier
 // @name:zh-CN   Bili Atelier - B站精修工作台
 // @namespace    https://github.com/dukeNashor/bili-atelier
-// @version      0.13.5
+// @version      0.13.6
 // @description  一体化 B 站工具箱：已看标记、屏蔽增强、评论区 IP 属地显示。
 // @author       dukeNashor
 // @match        https://www.bilibili.com/*
@@ -16170,7 +16170,7 @@ ${on} :is(#biliMainHeader,#bili-header-container) .bili-header{visibility:hidden
 .lh[data-folded]{visibility:hidden}
 .lh[data-folded]>:is(.lh-toolbar,.lh-address),.lh[data-folded] .lh-autocomplete{display:none!important}
 .lh[data-folded] .lh-fold{visibility:visible;background-image:var(--xp-arrow-4)}.lh[data-folded] .lh-fold:hover{background-image:var(--xp-arrow-5)}.lh[data-folded] .lh-fold:active{background-image:var(--xp-arrow-6)}
-html:is([data-atelier-screen=web],[data-atelier-screen=full]) .lh{visibility:hidden!important;pointer-events:none!important}
+html:is([data-atelier-screen=web],[data-atelier-screen=full]) .lh{visibility:hidden!important;pointer-events:none!important;--xp-crisp:none}
 html:is([data-atelier-screen=web],[data-atelier-screen=full]) .lh[data-folded] .lh-fold{visibility:hidden}
 /* Menus opened from the compact bar show though the folded header does not. */
 .lh[data-folded] .lh-pop{visibility:visible}
@@ -18446,11 +18446,16 @@ html:has(${sides} [data-menu-open]) .vl-menu{min-width:96px}
 .bpx-player-container[data-ctrl-hidden=true] ${sides}[data-composing] :is(.vl-wmp-fs-top,.vl-wmp-fs-bottom){opacity:1;visibility:visible;pointer-events:auto}
 /* Web fullscreen occlusion: keep the page behind the fixed player dark and
    un-painted (visibility:hidden preserves layout and scroll geometry) so GPU
-   video-surface transitions after tab switches can never bleed page chrome through. */
+   video-surface transitions after tab switches can never bleed page chrome through.
+   Also clear --xp-crisp on hidden background containers in web/full screen:
+   visibility:hidden does not suppress SVG url(#atelier-xp-crisp) filter passes,
+   and hidden SVG filters behind the fixed <video> cause Chromium's compositor
+   to clear the video rect to transparent RGBA(0,0,0,0) (white screen) on tab resume. */
 ${on7} .bpx-player-video-area{background-color:#000!important}
 ${on7}[data-atelier-screen=web],${on7}[data-atelier-screen=web] :is(body,#app,#__next,.bpx-player-container[data-screen=web],.bpx-player-primary-area,.bpx-player-video-area){background-color:#000!important;background-image:none!important}
-${on7}[data-atelier-screen=web] :is(.vl-player-window,.vl-player-status,.vl-window:not(.vl-image-window):not(.vl-dialog),#danmukuBox,#bilibili-player-placeholder,#biliMainHeader,#bili-header-container){visibility:hidden!important}
+${on7}[data-atelier-screen=web] :is(.vl-player-window,.vl-player-status,.vl-window:not(.vl-image-window):not(.vl-dialog),#danmukuBox,#bilibili-player-placeholder,#biliMainHeader,#bili-header-container,.left-container-under-player,.right-container,.playlist-container--right,.plp-r,.video-info-container){visibility:hidden!important}
 ${on7}[data-atelier-screen=web] .vl-wmp:not(.vl-wmp-fs .vl-wmp){visibility:hidden!important}
+${on7}:is([data-atelier-screen=web],[data-atelier-screen=full]) :is(.vl-player-window,.vl-player-status,.vl-window:not(.vl-image-window):not(.vl-dialog),#danmukuBox,#bilibili-player-placeholder,#biliMainHeader,#bili-header-container,.left-container-under-player,.right-container,.playlist-container--right,.plp-r,.video-info-container),${on7}:is([data-atelier-screen=web],[data-atelier-screen=full]) .vl-wmp:not(.vl-wmp-fs .vl-wmp){--xp-crisp:none}
 ${sidePlayer} .bpx-player-control-bottom-center{display:none!important}
 ${sidePlayer}:has(.vl-wmp-fs[data-composing]) .bpx-player-control-bottom-center{display:flex!important;left:auto!important;right:36px!important;bottom:34px!important;transform:none!important;width:min(284px,calc(100% - 42px))!important;height:auto!important;padding:0!important}
 ${sidePlayer} .bpx-player-sending-bar{display:grid!important;grid-template-columns:auto auto 1fr;align-items:center;justify-items:start;width:100%!important;min-width:0!important;height:auto!important;padding:4px!important}
