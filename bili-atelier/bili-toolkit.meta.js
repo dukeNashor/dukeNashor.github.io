@@ -2,7 +2,7 @@
 // @name         Bili Atelier
 // @name:zh-CN   Bili Atelier - B站精修工作台
 // @namespace    https://github.com/dukeNashor/bili-atelier
-// @version      0.13.6
+// @version      0.14.0
 // @description  一体化 B 站工具箱：已看标记、屏蔽增强、评论区 IP 属地显示。
 // @author       dukeNashor
 // @match        https://www.bilibili.com/*
@@ -44,8 +44,11 @@
 // @resource     atelier_xp_simsun_18_bold_woff https://dukenashor.github.io/bili-atelier/resources/xp-simsun-18-bold.a85cebd488807914f31075269da1da93a6c63d48bacdfcedf7b2f0cb42d50ec7.woff#sha256=a85cebd488807914f31075269da1da93a6c63d48bacdfcedf7b2f0cb42d50ec7
 // @resource     atelier_xp_simsun_18_woff https://dukenashor.github.io/bili-atelier/resources/xp-simsun-18.fd3d9b68af0e4c88a7102ed1ad3501447dbf91179bca72fd53727396ecfa88d3.woff#sha256=fd3d9b68af0e4c88a7102ed1ad3501447dbf91179bca72fd53727396ecfa88d3
 // @resource     atelier_blue_png https://dukenashor.github.io/bili-atelier/resources/blue.c0acc29a2d8e4655d952713b5732a69aa8db50462f1ab43a90b3ae40f3667bd8.png#sha256=c0acc29a2d8e4655d952713b5732a69aa8db50462f1ab43a90b3ae40f3667bd8
+// @resource     atelier_luna_blue_theme_json https://dukenashor.github.io/bili-atelier/resources/luna-blue-theme.7bfe2c2e4462c3b5cb59038879acf25484636a72b9fa0dbc2d1707601187db31.json#sha256=7bfe2c2e4462c3b5cb59038879acf25484636a72b9fa0dbc2d1707601187db31
 // @resource     atelier_olive_png https://dukenashor.github.io/bili-atelier/resources/olive.c69dc259aad8740762850846a09a39b16ce5a29804150846031cdbc155c80f56.png#sha256=c69dc259aad8740762850846a09a39b16ce5a29804150846031cdbc155c80f56
+// @resource     atelier_luna_olive_theme_json https://dukenashor.github.io/bili-atelier/resources/luna-olive-theme.24acafc809803948788dce72a6b61c7dd1377a8267849c380da2968f3d2f6e2e.json#sha256=24acafc809803948788dce72a6b61c7dd1377a8267849c380da2968f3d2f6e2e
 // @resource     atelier_silver_png https://dukenashor.github.io/bili-atelier/resources/silver.ff5811615f16d9b326dd2aa3ad1f8ca7f8e62795428b38fd5dda47beb53fa739.png#sha256=ff5811615f16d9b326dd2aa3ad1f8ca7f8e62795428b38fd5dda47beb53fa739
+// @resource     atelier_luna_silver_theme_json https://dukenashor.github.io/bili-atelier/resources/luna-silver-theme.e6a70673cc607dc0153135f1a9ee1b310d922d76441705450ea1564b4d20e8f4.json#sha256=e6a70673cc607dc0153135f1a9ee1b310d922d76441705450ea1564b4d20e8f4
 // @resource     atelier_wmp12_png https://dukenashor.github.io/bili-atelier/resources/wmp12.57454d8ca40c7a350df667f4140fafb6790f846c65b5b630485bd06341e032c7.png#sha256=57454d8ca40c7a350df667f4140fafb6790f846c65b5b630485bd06341e032c7
 // @resource     atelier_atelier_icon_png https://dukenashor.github.io/bili-atelier/resources/atelier-icon.ccd5f55ad48331ba0f53cdc3badba82c6b2b221127182f25bafa0a92e917e3ae.png#sha256=ccd5f55ad48331ba0f53cdc3badba82c6b2b221127182f25bafa0a92e917e3ae
 // @resource     atelier_shell32_16_png https://dukenashor.github.io/bili-atelier/resources/shell32-16.0fc14f2323592711fd45f5e0e98cc446b48313c492a11900e78edca3b297156b.png#sha256=0fc14f2323592711fd45f5e0e98cc446b48313c492a11900e78edca3b297156b
@@ -56,6 +59,18 @@
 // @resource     atelier_xpstart_wav https://dukenashor.github.io/bili-atelier/resources/xpstart.d5712a8963eb3e1e181b25649ecff3080ede89c96350eb07e7d7cad429e959ea.wav#sha256=d5712a8963eb3e1e181b25649ecff3080ede89c96350eb07e7d7cad429e959ea
 // @resource     atelier_bliss_night_jpg https://dukenashor.github.io/bili-atelier/resources/bliss-night.14889633de9fbdeb5d8e638edc8e96d4e6657507a5173d85d5edfdf108a8cca7.jpg#sha256=14889633de9fbdeb5d8e638edc8e96d4e6657507a5173d85d5edfdf108a8cca7
 // @resource     atelier_bliss_jpg https://dukenashor.github.io/bili-atelier/resources/bliss.aecf72dc2cb3efd15575f081af8907ff5138d5c342d76b23d3bdb5e4db567720.jpg#sha256=aecf72dc2cb3efd15575f081af8907ff5138d5c342d76b23d3bdb5e4db567720
+// @resource     atelier_mod_atelier_window https://dukenashor.github.io/bili-atelier/modules/atelier-window.5808713c217a120bef3dc72897e48d033e78f1a6f415db51e193646047027af2.js#sha256=5808713c217a120bef3dc72897e48d033e78f1a6f415db51e193646047027af2
+// @resource     atelier_mod_luna_header https://dukenashor.github.io/bili-atelier/modules/luna-header.f74571ad3aef03c92ab7f30f4fd50e5db856ee2f2a0d5c1367ff556d5e7f5fc6.js#sha256=f74571ad3aef03c92ab7f30f4fd50e5db856ee2f2a0d5c1367ff556d5e7f5fc6
+// @resource     atelier_mod_luna_shared https://dukenashor.github.io/bili-atelier/modules/luna-shared.a29ba0b4fdb78fd98885322535fce278908706cf3992c815b6085a82cc9c2be0.js#sha256=a29ba0b4fdb78fd98885322535fce278908706cf3992c815b6085a82cc9c2be0
+// @resource     atelier_mod_page_feed https://dukenashor.github.io/bili-atelier/modules/page-feed.24f9446b25c7759319b9f7fb35efcbe38cbedd91410ab020fbb32bc584a1f240.js#sha256=24f9446b25c7759319b9f7fb35efcbe38cbedd91410ab020fbb32bc584a1f240
+// @resource     atelier_mod_page_history https://dukenashor.github.io/bili-atelier/modules/page-history.6b7a8aad83828ab861a04ce0aa12428bdbef4cd3eaf25f78af24f0c75ccba462.js#sha256=6b7a8aad83828ab861a04ce0aa12428bdbef4cd3eaf25f78af24f0c75ccba462
+// @resource     atelier_mod_page_space https://dukenashor.github.io/bili-atelier/modules/page-space.8ffdd40a765af76e277cd87051565a23d6cd763e23a82ae3625774421dbbd6e2.js#sha256=8ffdd40a765af76e277cd87051565a23d6cd763e23a82ae3625774421dbbd6e2
+// @resource     atelier_mod_page_video https://dukenashor.github.io/bili-atelier/modules/page-video.df11813e17fe6dd75f93723a7a9fb9917d6991812314d47df844892e81dfee83.js#sha256=df11813e17fe6dd75f93723a7a9fb9917d6991812314d47df844892e81dfee83
+// @resource     atelier_mod_shared_dynamic_list https://dukenashor.github.io/bili-atelier/modules/shared-dynamic-list.3eb9908f122ff9593aac7c74c0dc3fa970114a33ef61b4f63610689d6e3e3ce1.js#sha256=3eb9908f122ff9593aac7c74c0dc3fa970114a33ef61b4f63610689d6e3e3ce1
+// @resource     atelier_mod_shared_groups https://dukenashor.github.io/bili-atelier/modules/shared-groups.5840f36ea04b2a835170e4579a27a913ef8ad92d9da99feea3bf081c7a188850.js#sha256=5840f36ea04b2a835170e4579a27a913ef8ad92d9da99feea3bf081c7a188850
+// @resource     atelier_mod_shared_ip_location https://dukenashor.github.io/bili-atelier/modules/shared-ip-location.230b4f276c10c248bf7055163fae166238e75cdf7e7ec1191d3524d632068f27.js#sha256=230b4f276c10c248bf7055163fae166238e75cdf7e7ec1191d3524d632068f27
+// @resource     atelier_mod_shared_layout https://dukenashor.github.io/bili-atelier/modules/shared-layout.6b5d73642ce72a925ebce4971c1017f254ac46b94cb7205f9e9d53ce0d44d729.js#sha256=6b5d73642ce72a925ebce4971c1017f254ac46b94cb7205f9e9d53ce0d44d729
+// @resource     atelier_mod_shared_shell_icon https://dukenashor.github.io/bili-atelier/modules/shared-shell-icon.b7e06e37e167a34b838292f3b32ca6bd6e6e655d63935242102241a84e8cf52d.js#sha256=b7e06e37e167a34b838292f3b32ca6bd6e6e655d63935242102241a84e8cf52d
 // @downloadURL  https://dukenashor.github.io/bili-atelier/bili-toolkit.user.js
 // @updateURL    https://dukenashor.github.io/bili-atelier/bili-toolkit.meta.js
 // ==/UserScript==
