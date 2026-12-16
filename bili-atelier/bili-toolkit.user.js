@@ -2,7 +2,7 @@
 // @name         Bili Atelier
 // @name:zh-CN   Bili Atelier - B站精修工作台
 // @namespace    https://github.com/dukeNashor/bili-atelier
-// @version      0.14.2
+// @version      0.14.3
 // @description  一体化 B 站工具箱：已看标记、屏蔽增强、评论区 IP 属地显示。
 // @author       dukeNashor
 // @match        https://www.bilibili.com/*
@@ -61,12 +61,12 @@
 // @resource     atelier_bliss_jpg https://dukenashor.github.io/bili-atelier/resources/bliss.aecf72dc2cb3efd15575f081af8907ff5138d5c342d76b23d3bdb5e4db567720.jpg#sha256=aecf72dc2cb3efd15575f081af8907ff5138d5c342d76b23d3bdb5e4db567720
 // @resource     atelier_mod_atelier_window https://dukenashor.github.io/bili-atelier/modules/atelier-window.bad8b11ea5cb39d1543f811ddb68625281a4912524ab64426099b4c5ab1491a2.js#sha256=bad8b11ea5cb39d1543f811ddb68625281a4912524ab64426099b4c5ab1491a2
 // @resource     atelier_mod_luna_header https://dukenashor.github.io/bili-atelier/modules/luna-header.e49d44b029105bb58f1cbe12edc566823ae811fcf31775761fe5737bcdb25a76.js#sha256=e49d44b029105bb58f1cbe12edc566823ae811fcf31775761fe5737bcdb25a76
-// @resource     atelier_mod_luna_shared https://dukenashor.github.io/bili-atelier/modules/luna-shared.6a6fbff8f94247724310bf23e51b344c973aff3e3b2cbb1eb215cb9db2083b7e.js#sha256=6a6fbff8f94247724310bf23e51b344c973aff3e3b2cbb1eb215cb9db2083b7e
-// @resource     atelier_mod_page_feed https://dukenashor.github.io/bili-atelier/modules/page-feed.087efb97c204499e5012933769307b2607c571c39287b45f19945067db63ae19.js#sha256=087efb97c204499e5012933769307b2607c571c39287b45f19945067db63ae19
+// @resource     atelier_mod_luna_shared https://dukenashor.github.io/bili-atelier/modules/luna-shared.c17dc5c9a89731726fb21124a6891d10c60955c273837ebf55dfd8e01970b16f.js#sha256=c17dc5c9a89731726fb21124a6891d10c60955c273837ebf55dfd8e01970b16f
+// @resource     atelier_mod_page_feed https://dukenashor.github.io/bili-atelier/modules/page-feed.8485ca8d8970c9102465ba5d8604a64226be04620f07d4e424e0cca9d0c48112.js#sha256=8485ca8d8970c9102465ba5d8604a64226be04620f07d4e424e0cca9d0c48112
 // @resource     atelier_mod_page_history https://dukenashor.github.io/bili-atelier/modules/page-history.fea0ad8c361a1c8f5882c9488f56833de301f7654e400e818046d829e115ec01.js#sha256=fea0ad8c361a1c8f5882c9488f56833de301f7654e400e818046d829e115ec01
-// @resource     atelier_mod_page_space https://dukenashor.github.io/bili-atelier/modules/page-space.7e8b0560f1a6dcb533d359dec71f8deacf338910fddfa68879cf7084e335efec.js#sha256=7e8b0560f1a6dcb533d359dec71f8deacf338910fddfa68879cf7084e335efec
-// @resource     atelier_mod_page_video https://dukenashor.github.io/bili-atelier/modules/page-video.8cbc7a635259312b6e2fdaf61b353518ed27384a2ddfc60c583fe709958cadee.js#sha256=8cbc7a635259312b6e2fdaf61b353518ed27384a2ddfc60c583fe709958cadee
-// @resource     atelier_mod_shared_dynamic_list https://dukenashor.github.io/bili-atelier/modules/shared-dynamic-list.e39a02351448c25c04a69bcee97d4bf14b041d6c4691c90912897c9ad96d62d4.js#sha256=e39a02351448c25c04a69bcee97d4bf14b041d6c4691c90912897c9ad96d62d4
+// @resource     atelier_mod_page_space https://dukenashor.github.io/bili-atelier/modules/page-space.11b87d4d98f17769dae043961f1edf7626b9dd902c7314bfeebed2907f22e480.js#sha256=11b87d4d98f17769dae043961f1edf7626b9dd902c7314bfeebed2907f22e480
+// @resource     atelier_mod_page_video https://dukenashor.github.io/bili-atelier/modules/page-video.72e17c119ac5a61d623ccd5f85be2440e6998eb264749ee0a360abc99d774fd5.js#sha256=72e17c119ac5a61d623ccd5f85be2440e6998eb264749ee0a360abc99d774fd5
+// @resource     atelier_mod_shared_dynamic_list https://dukenashor.github.io/bili-atelier/modules/shared-dynamic-list.ff6755f49f94f6c73ef8fbef9c62b0193677b5881df6e0890e26ee8f69ecee71.js#sha256=ff6755f49f94f6c73ef8fbef9c62b0193677b5881df6e0890e26ee8f69ecee71
 // @resource     atelier_mod_shared_groups https://dukenashor.github.io/bili-atelier/modules/shared-groups.9d982e6e7d8db131b9e0939bc9471d9a883f29a5f300aa7354585db72ba6898a.js#sha256=9d982e6e7d8db131b9e0939bc9471d9a883f29a5f300aa7354585db72ba6898a
 // @resource     atelier_mod_shared_ip_location https://dukenashor.github.io/bili-atelier/modules/shared-ip-location.dc650a4783c1b31bc7e7c2f7295764314855959f40946029a5c1488031684445.js#sha256=dc650a4783c1b31bc7e7c2f7295764314855959f40946029a5c1488031684445
 // @resource     atelier_mod_shared_layout https://dukenashor.github.io/bili-atelier/modules/shared-layout.6b5d73642ce72a925ebce4971c1017f254ac46b94cb7205f9e9d53ce0d44d729.js#sha256=6b5d73642ce72a925ebce4971c1017f254ac46b94cb7205f9e9d53ce0d44d729
@@ -136,7 +136,7 @@ var import_chunk_LSOGWO6W = require("./core-video-luna-prefs.js");
 var import_chunk_BI3CZ4HK = require("./core-viewed-marker.js");
 var import_chunk_2UIM6LGA = require("./core-watch-history-prefs.js");
 var import_chunk_GQPCNH6B = require("./core-space-luna-prefs.js");
-var import_chunk_GGKYCISQ = require("./core-blocker-actions.js");
+var import_chunk_D5MW7JGK = require("./core-blocker-actions.js");
 var import_chunk_4YYETFDB = require("./core-blocker-content-editor.js");
 var import_chunk_W5TJ3B2H = require("./core-core-config.js");
 var import_chunk_MLX2O5QV = require("./core-core-bili-endpoints.js");
@@ -428,10 +428,10 @@ function parseRoomId(url) {
   return url?.match(/live\.bilibili\.com\/(?:blanc\/)?(\d+)/i)?.[1] || void 0;
 }
 function getSpaceOwner(root) {
-  if (!(0, import_chunk_GGKYCISQ.isSpacePageLocation)()) {
+  if (!(0, import_chunk_D5MW7JGK.isSpacePageLocation)()) {
     return { uid: void 0, name: void 0 };
   }
-  const uid = (0, import_chunk_GGKYCISQ.parseSpaceProfileUid)();
+  const uid = (0, import_chunk_D5MW7JGK.parseSpaceProfileUid)();
   const name = text(first(root, [
     "#h-name",
     ".h-name",
@@ -474,7 +474,7 @@ function getOwner(root) {
   ]);
   const href = attr(ownerLink, "href");
   const name = text(ownerLink?.querySelector?.(".bili-video-card__info--author")) || text(ownerLink?.querySelector?.(".bili-live-card__info--uname")) || text(ownerLink?.querySelector?.(".name")) || text(ownerLink);
-  const uid = (0, import_chunk_GGKYCISQ.parseUid)(href) ?? (0, import_chunk_GGKYCISQ.parseUid)(attr(ownerLink, "data-usercard-mid")) ?? (0, import_chunk_GGKYCISQ.parseUid)(attr(ownerLink, "data-user-id"));
+  const uid = (0, import_chunk_D5MW7JGK.parseUid)(href) ?? (0, import_chunk_D5MW7JGK.parseUid)(attr(ownerLink, "data-usercard-mid")) ?? (0, import_chunk_D5MW7JGK.parseUid)(attr(ownerLink, "data-user-id"));
   return { uid, name: name || void 0 };
 }
 function readCollectionVideoItem(row) {
@@ -565,7 +565,7 @@ function collectDynamicItems(root = document) {
       el: card,
       insertionEl: card,
       name: text(author) || owner.name,
-      uid: (0, import_chunk_GGKYCISQ.parseUid)(author?.getAttribute("href")) ?? owner.uid,
+      uid: (0, import_chunk_D5MW7JGK.parseUid)(author?.getAttribute("href")) ?? owner.uid,
       parts,
       title: parts.find((p) => p.title)?.title,
       content: parts.find((p) => p.body)?.body
@@ -600,7 +600,7 @@ function collectCommentItems(root = document) {
     ]);
     const content = text(contentEl);
     const href = attr(userLink, "href") || attr(userLink, "data-usercard-mid") || attr(userLink, "data-user-id") || candidate.outerHTML.slice(0, 500);
-    const uid = (0, import_chunk_GGKYCISQ.parseUid)(href);
+    const uid = (0, import_chunk_D5MW7JGK.parseUid)(href);
     const name = text(userLink) || void 0;
     if (!content && uid === void 0 && !name) {
       continue;
@@ -674,9 +674,9 @@ function ensureRuntimeStyle() {
   const style = document.createElement("style");
   style.id = "bili-atelier-blocker-style";
   style.textContent = `
-${import_chunk_GGKYCISQ.actionsCss}
+${import_chunk_D5MW7JGK.actionsCss}
 ${import_chunk_W5TJ3B2H.concealCss}
-${import_chunk_GGKYCISQ.foldCss}
+${import_chunk_D5MW7JGK.foldCss}
 `;
   document.head.appendChild(style);
 }
@@ -685,7 +685,7 @@ function isAdBlockPlaceholderText(value) {
   return /该内容被.*(?:AdGuard|AdBlock).*插件屏蔽/i.test(compactText2) || /插件屏蔽.*恢复正常内容展示/.test(compactText2);
 }
 function removeHomeAdBlockPlaceholders() {
-  if (!(0, import_chunk_GGKYCISQ.isHomePageLocation)()) {
+  if (!(0, import_chunk_D5MW7JGK.isHomePageLocation)()) {
     return;
   }
   const candidates = Array.from(document.querySelectorAll(homeFeedCardSelectors.join(",")));
@@ -756,37 +756,37 @@ function isDiscoveryCard(item) {
   if (item.kind === "video" && !item.el.matches(discoveryVideoSelector)) return false;
   if (item.collection || item.el.closest(".history-record,.action-list-container,.video-pod,.playlist-container--left")) return false;
   const { hostname, pathname } = location;
-  if ((0, import_chunk_GGKYCISQ.isSpacePageLocation)()) return !/\/(favlist|favorite|history|watchlater)(?:\/|$)/.test(pathname);
+  if ((0, import_chunk_D5MW7JGK.isSpacePageLocation)()) return !/\/(favlist|favorite|history|watchlater)(?:\/|$)/.test(pathname);
   if (hostname === "t.bilibili.com") return pathname === "/";
   if (hostname === "search.bilibili.com") return true;
   if (hostname !== "www.bilibili.com") return false;
   if (pathname.startsWith("/list/")) return !!item.el.closest(".recommend-list-container,.recommend-list-v1");
-  return (0, import_chunk_GGKYCISQ.isHomePageLocation)() || /^\/(?:video|v|bangumi\/play)\//.test(pathname);
+  return (0, import_chunk_D5MW7JGK.isHomePageLocation)() || /^\/(?:video|v|bangumi\/play)\//.test(pathname);
 }
 function startBlocker() {
   let observer = null;
   const observedShadowRoots = /* @__PURE__ */ new WeakSet();
-  const scanComments = (root = document, rules = (0, import_chunk_GGKYCISQ.readRuleSnapshotWithHistoryAliases)()) => {
+  const scanComments = (root = document, rules = (0, import_chunk_D5MW7JGK.readRuleSnapshotWithHistoryAliases)()) => {
     if (observer) {
       observeOpenShadowRoots(root, observer, observedShadowRoots);
     }
     for (const item of collectCommentItems(root)) {
-      const decision = (0, import_chunk_GGKYCISQ.decideBlockableItem)(item, rules);
+      const decision = (0, import_chunk_D5MW7JGK.decideBlockableItem)(item, rules);
       if (decision) {
         (0, import_chunk_W5TJ3B2H.hideElement)(item, decision);
       } else {
         (0, import_chunk_W5TJ3B2H.restoreElement)(item);
-        (0, import_chunk_GGKYCISQ.ensureActionButton)(item, scan);
+        (0, import_chunk_D5MW7JGK.ensureActionButton)(item, scan);
       }
     }
-    (0, import_chunk_GGKYCISQ.paintNativeHiddenNotes)();
+    (0, import_chunk_D5MW7JGK.paintNativeHiddenNotes)();
   };
   const scan = () => {
     (0, import_chunk_W5TJ3B2H.forgetDetached)();
     if (observer) {
       observeOpenShadowRoots(document, observer, observedShadowRoots);
     }
-    const rules = (0, import_chunk_GGKYCISQ.readRuleSnapshotWithHistoryAliases)();
+    const rules = (0, import_chunk_D5MW7JGK.readRuleSnapshotWithHistoryAliases)();
     removeHomeAdBlockPlaceholders();
     const items = [
       ...collectDynamicItems(document),
@@ -795,28 +795,28 @@ function startBlocker() {
     ];
     for (const item of items) {
       if (item.el.closest("[data-bili-blocker-ui]")) continue;
-      const decision = (0, import_chunk_GGKYCISQ.decideBlockableItem)(item, rules);
+      const decision = (0, import_chunk_D5MW7JGK.decideBlockableItem)(item, rules);
       if ((item.kind === "video" || item.kind === "dynamic") && isDiscoveryCard(item)) {
         const seed = item.kind === "dynamic" ? item.content || item.title : item.title || item.content;
-        (0, import_chunk_GGKYCISQ.cardRuleMenu)(item.el, item.kind, seed || "", item.url, item.uid);
+        (0, import_chunk_D5MW7JGK.cardRuleMenu)(item.el, item.kind, seed || "", item.url, item.uid);
         const identity = item.bv || item.el.getAttribute("data-did") || [item.uid, item.title, item.content].join("|");
         if (decision?.fold && !item.el.querySelector(":scope > .atelier-rule-toggle")) (0, import_chunk_MLX2O5QV.recordBlockHistory)(item, decision);
-        (0, import_chunk_GGKYCISQ.foldContent)(item.el, identity, !!decision?.fold);
-      } else if (item.kind === "video") (0, import_chunk_GGKYCISQ.foldContent)(item.el, "", false);
+        (0, import_chunk_D5MW7JGK.foldContent)(item.el, identity, !!decision?.fold);
+      } else if (item.kind === "video") (0, import_chunk_D5MW7JGK.foldContent)(item.el, "", false);
       if (decision && !decision.fold) {
         (0, import_chunk_W5TJ3B2H.hideElement)(item, decision);
       } else {
         (0, import_chunk_W5TJ3B2H.restoreElement)(item);
-        if (item.kind !== "dynamic") (0, import_chunk_GGKYCISQ.ensureActionButton)(item, scan);
+        if (item.kind !== "dynamic") (0, import_chunk_D5MW7JGK.ensureActionButton)(item, scan);
       }
     }
     scanComments(document, rules);
-    (0, import_chunk_GGKYCISQ.ensureProfileBlockButtons)(scan);
-    (0, import_chunk_GGKYCISQ.ensureSpaceProfileBlockButton)(scan);
+    (0, import_chunk_D5MW7JGK.ensureProfileBlockButtons)(scan);
+    (0, import_chunk_D5MW7JGK.ensureSpaceProfileBlockButton)(scan);
   };
   const scheduleScan = debounce(scan, 300);
   window.addEventListener(import_chunk_W5TJ3B2H.blockedVisibilityChangedEvent, scan);
-  (0, import_chunk_GGKYCISQ.onLocalHiddenNoteChange)(import_chunk_GGKYCISQ.paintNativeHiddenNotes);
+  (0, import_chunk_D5MW7JGK.onLocalHiddenNoteChange)(import_chunk_D5MW7JGK.paintNativeHiddenNotes);
   window.addEventListener("atelier-sync-applied", scheduleScan);
   const start = () => {
     ensureRuntimeStyle();
@@ -7570,7 +7570,6 @@ var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: tru
 var stdin_exports = {};
 __export(stdin_exports, {
   actionsCss: () => actionsCss,
-  blockCommentUser: () => blockCommentUser,
   cardRuleMenu: () => cardRuleMenu,
   createCommentUserBlockButton: () => createCommentUserBlockButton,
   createUpBlockButton: () => createUpBlockButton,
@@ -7990,9 +7989,6 @@ function commentUserButton(item, rescan, className, options = {}) {
 }
 function createCommentUserBlockButton(item, rescan, className) {
   return commentUserButton(item, rescan, className, { hideCurrent: false });
-}
-function blockCommentUser(item, rescan) {
-  blockWith(item, rescan, getUserBlockChoices(item), "\u624B\u52A8\u5C4F\u853D\u8BC4\u8BBA\u533A\u7528\u6237", "\u5F53\u524D\u8BC4\u8BBA\u6CA1\u6709\u53EF\u63D0\u53D6\u7684\u7528\u6237\u5B57\u6BB5", { hideCurrent: false });
 }
 var insertAfterLinkOrAppend = (target, button) => {
   if (target.tagName === "A") target.insertAdjacentElement("afterend", button);
