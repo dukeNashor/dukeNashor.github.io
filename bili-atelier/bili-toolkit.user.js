@@ -2,7 +2,7 @@
 // @name         Bili Atelier
 // @name:zh-CN   Bili Atelier - B站精修工作台
 // @namespace    https://github.com/dukeNashor/bili-atelier
-// @version      0.14.5
+// @version      0.14.6
 // @description  一体化 B 站工具箱：已看标记、屏蔽增强、评论区 IP 属地显示。
 // @author       dukeNashor
 // @match        https://www.bilibili.com/*
@@ -59,18 +59,18 @@
 // @resource     atelier_xpstart_wav https://dukenashor.github.io/bili-atelier/resources/xpstart.d5712a8963eb3e1e181b25649ecff3080ede89c96350eb07e7d7cad429e959ea.wav#sha256=d5712a8963eb3e1e181b25649ecff3080ede89c96350eb07e7d7cad429e959ea
 // @resource     atelier_bliss_night_jpg https://dukenashor.github.io/bili-atelier/resources/bliss-night.14889633de9fbdeb5d8e638edc8e96d4e6657507a5173d85d5edfdf108a8cca7.jpg#sha256=14889633de9fbdeb5d8e638edc8e96d4e6657507a5173d85d5edfdf108a8cca7
 // @resource     atelier_bliss_jpg https://dukenashor.github.io/bili-atelier/resources/bliss.aecf72dc2cb3efd15575f081af8907ff5138d5c342d76b23d3bdb5e4db567720.jpg#sha256=aecf72dc2cb3efd15575f081af8907ff5138d5c342d76b23d3bdb5e4db567720
-// @resource     atelier_mod_atelier_window https://dukenashor.github.io/bili-atelier/modules/atelier-window.bac225c52a282b7602ee149b941be868e80e5d3811fa0790f47ac39f6f7882ad.js#sha256=bac225c52a282b7602ee149b941be868e80e5d3811fa0790f47ac39f6f7882ad
-// @resource     atelier_mod_luna_header https://dukenashor.github.io/bili-atelier/modules/luna-header.23aa4455d52d37e113ed95282808ad4948b0af725ecb341fdd24f7a685a72a9d.js#sha256=23aa4455d52d37e113ed95282808ad4948b0af725ecb341fdd24f7a685a72a9d
-// @resource     atelier_mod_luna_shared https://dukenashor.github.io/bili-atelier/modules/luna-shared.966c94d2289c9b348dce2fcde18b9e373b57b25a7973fb75d5ace989371c386f.js#sha256=966c94d2289c9b348dce2fcde18b9e373b57b25a7973fb75d5ace989371c386f
-// @resource     atelier_mod_page_feed https://dukenashor.github.io/bili-atelier/modules/page-feed.1e4e3fa1f08714ffc69fe5ba24790b8a76f827e357cb913179e4dda290063960.js#sha256=1e4e3fa1f08714ffc69fe5ba24790b8a76f827e357cb913179e4dda290063960
-// @resource     atelier_mod_page_history https://dukenashor.github.io/bili-atelier/modules/page-history.758132428f45291c63b993a93238cad78fca32c4fcfc50ce53d816defad5ec99.js#sha256=758132428f45291c63b993a93238cad78fca32c4fcfc50ce53d816defad5ec99
-// @resource     atelier_mod_page_space https://dukenashor.github.io/bili-atelier/modules/page-space.0ada1e576a4c3a748ddc17fc94ab1dd8962047ad0eef50c351183fd81a7d4f3c.js#sha256=0ada1e576a4c3a748ddc17fc94ab1dd8962047ad0eef50c351183fd81a7d4f3c
-// @resource     atelier_mod_page_video https://dukenashor.github.io/bili-atelier/modules/page-video.0f3318dc698b315227e41670cedc74fa99fece1f0e04867df50e68bde2ee0dd6.js#sha256=0f3318dc698b315227e41670cedc74fa99fece1f0e04867df50e68bde2ee0dd6
-// @resource     atelier_mod_shared_dynamic_list https://dukenashor.github.io/bili-atelier/modules/shared-dynamic-list.55a6d0762d9339a9a26f46ae4f4277d5d2429319f1a16b61041c88ebd34443d6.js#sha256=55a6d0762d9339a9a26f46ae4f4277d5d2429319f1a16b61041c88ebd34443d6
-// @resource     atelier_mod_shared_groups https://dukenashor.github.io/bili-atelier/modules/shared-groups.4a5bb6e5cdca02f6b840d84b3f60483cc59b3980e7893a8668842ec7c9c044c3.js#sha256=4a5bb6e5cdca02f6b840d84b3f60483cc59b3980e7893a8668842ec7c9c044c3
-// @resource     atelier_mod_shared_ip_location https://dukenashor.github.io/bili-atelier/modules/shared-ip-location.63c67b516d8cd096b47a2ff5797f87147ae32aee1afa584be15bc44efad0897d.js#sha256=63c67b516d8cd096b47a2ff5797f87147ae32aee1afa584be15bc44efad0897d
+// @resource     atelier_mod_atelier_window https://dukenashor.github.io/bili-atelier/modules/atelier-window.5edb42013f2c216341ea193d61dd004fb404fa32b9471529b94b34e8d3f3b0a3.js#sha256=5edb42013f2c216341ea193d61dd004fb404fa32b9471529b94b34e8d3f3b0a3
+// @resource     atelier_mod_luna_header https://dukenashor.github.io/bili-atelier/modules/luna-header.b5ab691c0cba109310b6e3cf768b5ce63f87808ada0e91011aa49d8078a6bab6.js#sha256=b5ab691c0cba109310b6e3cf768b5ce63f87808ada0e91011aa49d8078a6bab6
+// @resource     atelier_mod_luna_shared https://dukenashor.github.io/bili-atelier/modules/luna-shared.c36bbd4d1b3b211e9abcfa96bcbd3e2f6aaf4881c72dd17e5bdc34e21422f752.js#sha256=c36bbd4d1b3b211e9abcfa96bcbd3e2f6aaf4881c72dd17e5bdc34e21422f752
+// @resource     atelier_mod_page_feed https://dukenashor.github.io/bili-atelier/modules/page-feed.264eef4021d7d9ec65538e8d76a3059d076da28b78ecb1a81272d18aba6403c8.js#sha256=264eef4021d7d9ec65538e8d76a3059d076da28b78ecb1a81272d18aba6403c8
+// @resource     atelier_mod_page_history https://dukenashor.github.io/bili-atelier/modules/page-history.1807ecb6fe35e13dae816f873ac25abf6d4755a8c33c94c0d3116723e0ae676a.js#sha256=1807ecb6fe35e13dae816f873ac25abf6d4755a8c33c94c0d3116723e0ae676a
+// @resource     atelier_mod_page_space https://dukenashor.github.io/bili-atelier/modules/page-space.57fd1a24398c6c40784d16c3685a4bd94d1eada05c4ac262a0a73405ad3cfab3.js#sha256=57fd1a24398c6c40784d16c3685a4bd94d1eada05c4ac262a0a73405ad3cfab3
+// @resource     atelier_mod_page_video https://dukenashor.github.io/bili-atelier/modules/page-video.0323dfbf97ccf40f8c481d3740ce57c1e46a8824aa4b1e2d9fc6cbb3bd3ce41f.js#sha256=0323dfbf97ccf40f8c481d3740ce57c1e46a8824aa4b1e2d9fc6cbb3bd3ce41f
+// @resource     atelier_mod_shared_dynamic_list https://dukenashor.github.io/bili-atelier/modules/shared-dynamic-list.1224a28386d4ab2dd967ee94639c45be353ced11940ceb18094e84ab7ec447bc.js#sha256=1224a28386d4ab2dd967ee94639c45be353ced11940ceb18094e84ab7ec447bc
+// @resource     atelier_mod_shared_groups https://dukenashor.github.io/bili-atelier/modules/shared-groups.b52b35f55a64b5bf5fd3cd607d51c14615610ff5ff1741ed57f38cc33a4ee81d.js#sha256=b52b35f55a64b5bf5fd3cd607d51c14615610ff5ff1741ed57f38cc33a4ee81d
+// @resource     atelier_mod_shared_ip_location https://dukenashor.github.io/bili-atelier/modules/shared-ip-location.c5e08987091609e2aa0525aa2ce1fac03d5a17726aaadc098cc12533f4225593.js#sha256=c5e08987091609e2aa0525aa2ce1fac03d5a17726aaadc098cc12533f4225593
 // @resource     atelier_mod_shared_layout https://dukenashor.github.io/bili-atelier/modules/shared-layout.6b5d73642ce72a925ebce4971c1017f254ac46b94cb7205f9e9d53ce0d44d729.js#sha256=6b5d73642ce72a925ebce4971c1017f254ac46b94cb7205f9e9d53ce0d44d729
-// @resource     atelier_mod_shared_shell_icon https://dukenashor.github.io/bili-atelier/modules/shared-shell-icon.c70f85807789ba494d775351582520dd919eb870e80fc8508ac6c9e028db4700.js#sha256=c70f85807789ba494d775351582520dd919eb870e80fc8508ac6c9e028db4700
+// @resource     atelier_mod_shared_shell_icon https://dukenashor.github.io/bili-atelier/modules/shared-shell-icon.18ade3580088cb58fca2abec8704df45c0874b848fad3659b32b643f66a020f6.js#sha256=18ade3580088cb58fca2abec8704df45c0874b848fad3659b32b643f66a020f6
 // @downloadURL  https://dukenashor.github.io/bili-atelier/bili-toolkit.user.js
 // @updateURL    https://dukenashor.github.io/bili-atelier/bili-toolkit.meta.js
 // ==/UserScript==
@@ -130,16 +130,16 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
   mod
 ));
-var import_chunk_RUSWYXQG = require("./core-core-data-package.js");
-var import_chunk_K5IUMPBW = require("./core-local-following-concurrent.js");
-var import_chunk_6O6GX5Y7 = require("./core-video-luna-prefs.js");
-var import_chunk_47ZGED4A = require("./core-viewed-marker.js");
-var import_chunk_25IULE5Z = require("./core-watch-history-prefs.js");
-var import_chunk_ZGN7MO47 = require("./core-space-luna-prefs.js");
-var import_chunk_BDBARIVS = require("./core-blocker-actions.js");
-var import_chunk_QAZO2G6P = require("./core-blocker-content-editor.js");
-var import_chunk_T2TRTINY = require("./core-core-config.js");
-var import_chunk_CV4VLZ3Z = require("./core-core-bili-endpoints.js");
+var import_chunk_HITCWYY2 = require("./core-core-data-package.js");
+var import_chunk_EPMUOVI7 = require("./core-local-following-concurrent.js");
+var import_chunk_IQEZRQ3N = require("./core-video-luna-prefs.js");
+var import_chunk_7LZRXQYZ = require("./core-viewed-marker.js");
+var import_chunk_UVWC2GNZ = require("./core-watch-history-prefs.js");
+var import_chunk_535I2I5R = require("./core-space-luna-prefs.js");
+var import_chunk_4LOGV7MF = require("./core-blocker-actions.js");
+var import_chunk_XNB6TDTM = require("./core-blocker-content-editor.js");
+var import_chunk_GXQB555T = require("./core-core-config.js");
+var import_chunk_2DEKNVLQ = require("./core-core-bili-endpoints.js");
 function runAfterVideoPageReady(callback) {
   if (location.hostname !== "www.bilibili.com" || !/^\/(?:video|list|bangumi\/play)\//i.test(location.pathname)) {
     callback();
@@ -383,14 +383,45 @@ function first(root, selectors) {
   }
   return null;
 }
+function isHiddenNativeApp(node) {
+  if (typeof document === "undefined" || !document?.documentElement) return false;
+  const root = document.documentElement;
+  if (root.getAttribute("data-atelier-history") !== "drawn" && root.getAttribute("data-atelier-space") !== "drawn") return false;
+  const el = typeof Element !== "undefined" && node instanceof Element ? node : typeof ShadowRoot !== "undefined" && node instanceof ShadowRoot ? node.host : node?.parentElement;
+  return Boolean(el?.closest?.("#app"));
+}
+function isSkippedDeepElement(node) {
+  const ownUi = typeof node.hasAttribute === "function" ? node.hasAttribute("data-bili-blocker-ui") : node.getAttribute?.("data-bili-blocker-ui") != null;
+  return ownUi || node.id === "danmukuBox" || isHiddenNativeApp(node);
+}
 function queryAllDeep(root, selector) {
   const results = [];
   const visit = (node) => {
-    if (typeof Element !== "undefined" && node instanceof Element && node.matches(selector)) {
-      results.push(node);
+    if (typeof Element !== "undefined" && node instanceof Element) {
+      if (isSkippedDeepElement(node)) return;
+      if (node.matches(selector)) {
+        results.push(node);
+      }
+      if (node.shadowRoot) {
+        visit(node.shadowRoot);
+      }
     }
-    if (typeof Element !== "undefined" && node instanceof Element && node.shadowRoot) {
-      visit(node.shadowRoot);
+    if (typeof document !== "undefined" && typeof document.createTreeWalker === "function" && typeof Node !== "undefined" && node instanceof Node) {
+      const walker = document.createTreeWalker(node, NodeFilter.SHOW_ELEMENT, {
+        acceptNode(candidate) {
+          return isSkippedDeepElement(candidate) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      while (walker.nextNode()) {
+        const el = walker.currentNode;
+        if (el.matches(selector)) {
+          results.push(el);
+        }
+        if (el.shadowRoot) {
+          visit(el.shadowRoot);
+        }
+      }
+      return;
     }
     results.push(...Array.from(node.querySelectorAll(selector)));
     for (const el of Array.from(node.querySelectorAll("*"))) {
@@ -428,10 +459,10 @@ function parseRoomId(url) {
   return url?.match(/live\.bilibili\.com\/(?:blanc\/)?(\d+)/i)?.[1] || void 0;
 }
 function getSpaceOwner(root) {
-  if (!(0, import_chunk_BDBARIVS.isSpacePageLocation)()) {
+  if (!(0, import_chunk_4LOGV7MF.isSpacePageLocation)()) {
     return { uid: void 0, name: void 0 };
   }
-  const uid = (0, import_chunk_BDBARIVS.parseSpaceProfileUid)();
+  const uid = (0, import_chunk_4LOGV7MF.parseSpaceProfileUid)();
   const name = text(first(root, [
     "#h-name",
     ".h-name",
@@ -474,7 +505,7 @@ function getOwner(root) {
   ]);
   const href = attr(ownerLink, "href");
   const name = text(ownerLink?.querySelector?.(".bili-video-card__info--author")) || text(ownerLink?.querySelector?.(".bili-live-card__info--uname")) || text(ownerLink?.querySelector?.(".name")) || text(ownerLink);
-  const uid = (0, import_chunk_BDBARIVS.parseUid)(href) ?? (0, import_chunk_BDBARIVS.parseUid)(attr(ownerLink, "data-usercard-mid")) ?? (0, import_chunk_BDBARIVS.parseUid)(attr(ownerLink, "data-user-id"));
+  const uid = (0, import_chunk_4LOGV7MF.parseUid)(href) ?? (0, import_chunk_4LOGV7MF.parseUid)(attr(ownerLink, "data-usercard-mid")) ?? (0, import_chunk_4LOGV7MF.parseUid)(attr(ownerLink, "data-user-id"));
   return { uid, name: name || void 0 };
 }
 function readCollectionVideoItem(row) {
@@ -504,7 +535,7 @@ function collectVideoItems(root = document) {
   const items = [];
   const collectionSelector = ".pod-item,.video-episode-card,.multip .video-pod__item,.multip.grid .page";
   for (const row of Array.from(root.querySelectorAll(collectionSelector))) {
-    if (row.closest("[data-bili-blocker-ui]")) continue;
+    if (row.closest("[data-bili-blocker-ui]") || isHiddenNativeApp(row)) continue;
     if (row.parentElement?.closest(collectionSelector)) continue;
     const item = readCollectionVideoItem(row);
     if (!item) continue;
@@ -512,7 +543,7 @@ function collectVideoItems(root = document) {
     seen.add(row);
   }
   for (const anchor of anchors) {
-    if (anchor.closest(collectionSelector) || anchor.closest(".bili-dyn-item,.vl-window,.lh,[data-bili-blocker-ui]")) continue;
+    if (anchor.closest(collectionSelector) || anchor.closest(".bili-dyn-item,.vl-window,.lh,[data-bili-blocker-ui]") || isHiddenNativeApp(anchor)) continue;
     const card = closestAny(anchor, [...videoCardSelectors, "li", "div"]);
     if (!card || seen.has(card)) {
       continue;
@@ -547,7 +578,7 @@ function collectVideoItems(root = document) {
 function collectDynamicItems(root = document) {
   const items = [];
   for (const card of root.querySelectorAll(".bili-dyn-item")) {
-    if (card.parentElement?.closest(".bili-dyn-item,[data-bili-blocker-ui]")) continue;
+    if (card.parentElement?.closest(".bili-dyn-item,[data-bili-blocker-ui]") || isHiddenNativeApp(card)) continue;
     const parts = [];
     for (const link of card.querySelectorAll(".bili-dyn-card-video,.bili-dyn-card-pgc,.bili-dyn-card-ugc-season")) {
       parts.push({ video: true, title: text(link.querySelector('[class*="__title"]')), body: text(link.querySelector('[class*="__desc"]')) });
@@ -565,7 +596,7 @@ function collectDynamicItems(root = document) {
       el: card,
       insertionEl: card,
       name: text(author) || owner.name,
-      uid: (0, import_chunk_BDBARIVS.parseUid)(author?.getAttribute("href")) ?? owner.uid,
+      uid: (0, import_chunk_4LOGV7MF.parseUid)(author?.getAttribute("href")) ?? owner.uid,
       parts,
       title: parts.find((p) => p.title)?.title,
       content: parts.find((p) => p.body)?.body
@@ -600,7 +631,7 @@ function collectCommentItems(root = document) {
     ]);
     const content = text(contentEl);
     const href = attr(userLink, "href") || attr(userLink, "data-usercard-mid") || attr(userLink, "data-user-id") || candidate.outerHTML.slice(0, 500);
-    const uid = (0, import_chunk_BDBARIVS.parseUid)(href);
+    const uid = (0, import_chunk_4LOGV7MF.parseUid)(href);
     const name = text(userLink) || void 0;
     if (!content && uid === void 0 && !name) {
       continue;
@@ -621,6 +652,9 @@ function collectLiveItems(root = document) {
   const seen = /* @__PURE__ */ new Set();
   const items = [];
   for (const anchor of anchors) {
+    if (anchor.closest("[data-bili-blocker-ui]") || isHiddenNativeApp(anchor)) {
+      continue;
+    }
     const roomId = parseRoomId(anchor.href);
     if (!roomId) {
       continue;
@@ -674,9 +708,9 @@ function ensureRuntimeStyle() {
   const style = document.createElement("style");
   style.id = "bili-atelier-blocker-style";
   style.textContent = `
-${import_chunk_BDBARIVS.actionsCss}
-${import_chunk_T2TRTINY.concealCss}
-${import_chunk_BDBARIVS.foldCss}
+${import_chunk_4LOGV7MF.actionsCss}
+${import_chunk_GXQB555T.concealCss}
+${import_chunk_4LOGV7MF.foldCss}
 `;
   document.head.appendChild(style);
 }
@@ -685,7 +719,7 @@ function isAdBlockPlaceholderText(value) {
   return /该内容被.*(?:AdGuard|AdBlock).*插件屏蔽/i.test(compactText2) || /插件屏蔽.*恢复正常内容展示/.test(compactText2);
 }
 function removeHomeAdBlockPlaceholders() {
-  if (!(0, import_chunk_BDBARIVS.isHomePageLocation)()) {
+  if (!(0, import_chunk_4LOGV7MF.isHomePageLocation)()) {
     return;
   }
   const candidates = Array.from(document.querySelectorAll(homeFeedCardSelectors.join(",")));
@@ -700,7 +734,7 @@ function removeHomeAdBlockPlaceholders() {
     cards.add(card);
   }
   for (const card of cards) {
-    (0, import_chunk_T2TRTINY.hideRawElement)(card, { type: "\u9996\u9875\u5E7F\u544A\u5C4F\u853D\u5360\u4F4D", matching: "AdGuard/AdBlock" });
+    (0, import_chunk_GXQB555T.hideRawElement)(card, { type: "\u9996\u9875\u5E7F\u544A\u5C4F\u853D\u5360\u4F4D", matching: "AdGuard/AdBlock" });
   }
 }
 function installHistoryShortcut(rescan) {
@@ -717,7 +751,7 @@ function installHistoryShortcut(rescan) {
     }
     event.preventDefault();
     event.stopPropagation();
-    (0, import_chunk_CV4VLZ3Z.toggleAtelier)("history");
+    (0, import_chunk_2DEKNVLQ.toggleAtelier)("history");
   }, true);
 }
 function debounce(callback, waitMs) {
@@ -735,13 +769,45 @@ function observeElementShadowRoot(el, observer, observed) {
     return;
   }
   observed.add(shadowRoot);
-  (0, import_chunk_T2TRTINY.ensurePageControls)(shadowRoot);
+  (0, import_chunk_GXQB555T.ensurePageControls)(shadowRoot);
   observer.observe(shadowRoot, { childList: true, subtree: true });
   observeOpenShadowRoots(shadowRoot, observer, observed);
 }
+function isHiddenNativeApp2(node) {
+  if (typeof document === "undefined" || !document?.documentElement) return false;
+  const root = document.documentElement;
+  if (root.getAttribute("data-atelier-history") !== "drawn" && root.getAttribute("data-atelier-space") !== "drawn") {
+    return false;
+  }
+  const el = node instanceof Element ? node : node instanceof ShadowRoot ? node.host : node?.parentElement;
+  return Boolean(el?.closest("#app"));
+}
+function isIgnoredBlockerNode(node) {
+  const el = node instanceof Element ? node : node instanceof ShadowRoot ? node.host : node.parentElement;
+  if (!el) return false;
+  return Boolean(el.closest("#danmukuBox,[data-bili-blocker-ui],.atelier-control")) || isHiddenNativeApp2(el);
+}
 function observeOpenShadowRoots(root, observer, observed) {
   if (root instanceof HTMLElement) {
+    if (root.hasAttribute("data-bili-blocker-ui") || root.id === "danmukuBox" || isHiddenNativeApp2(root)) {
+      return;
+    }
     observeElementShadowRoot(root, observer, observed);
+  }
+  if (typeof document !== "undefined" && typeof document.createTreeWalker === "function" && root instanceof Node) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, {
+      acceptNode(candidate) {
+        const el = candidate;
+        if (el.hasAttribute("data-bili-blocker-ui") || el.id === "danmukuBox" || isHiddenNativeApp2(el)) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    while (walker.nextNode()) {
+      observeElementShadowRoot(walker.currentNode, observer, observed);
+    }
+    return;
   }
   for (const el of Array.from(root.querySelectorAll("*"))) {
     observeElementShadowRoot(el, observer, observed);
@@ -756,37 +822,37 @@ function isDiscoveryCard(item) {
   if (item.kind === "video" && !item.el.matches(discoveryVideoSelector)) return false;
   if (item.collection || item.el.closest(".history-record,.action-list-container,.video-pod,.playlist-container--left")) return false;
   const { hostname, pathname } = location;
-  if ((0, import_chunk_BDBARIVS.isSpacePageLocation)()) return !/\/(favlist|favorite|history|watchlater)(?:\/|$)/.test(pathname);
+  if ((0, import_chunk_4LOGV7MF.isSpacePageLocation)()) return !/\/(favlist|favorite|history|watchlater)(?:\/|$)/.test(pathname);
   if (hostname === "t.bilibili.com") return pathname === "/";
   if (hostname === "search.bilibili.com") return true;
   if (hostname !== "www.bilibili.com") return false;
   if (pathname.startsWith("/list/")) return !!item.el.closest(".recommend-list-container,.recommend-list-v1");
-  return (0, import_chunk_BDBARIVS.isHomePageLocation)() || /^\/(?:video|v|bangumi\/play)\//.test(pathname);
+  return (0, import_chunk_4LOGV7MF.isHomePageLocation)() || /^\/(?:video|v|bangumi\/play)\//.test(pathname);
 }
 function startBlocker() {
   let observer = null;
   const observedShadowRoots = /* @__PURE__ */ new WeakSet();
-  const scanComments = (root = document, rules = (0, import_chunk_BDBARIVS.readRuleSnapshotWithHistoryAliases)()) => {
-    if (observer) {
+  const scanComments = (root = document, rules = (0, import_chunk_4LOGV7MF.readRuleSnapshotWithHistoryAliases)(), observeShadows = true) => {
+    if (observer && observeShadows) {
       observeOpenShadowRoots(root, observer, observedShadowRoots);
     }
     for (const item of collectCommentItems(root)) {
-      const decision = (0, import_chunk_BDBARIVS.decideBlockableItem)(item, rules);
+      const decision = (0, import_chunk_4LOGV7MF.decideBlockableItem)(item, rules);
       if (decision) {
-        (0, import_chunk_T2TRTINY.hideElement)(item, decision);
+        (0, import_chunk_GXQB555T.hideElement)(item, decision);
       } else {
-        (0, import_chunk_T2TRTINY.restoreElement)(item);
-        (0, import_chunk_BDBARIVS.ensureActionButton)(item, scan);
+        (0, import_chunk_GXQB555T.restoreElement)(item);
+        (0, import_chunk_4LOGV7MF.ensureActionButton)(item, scan);
       }
     }
-    (0, import_chunk_BDBARIVS.paintNativeHiddenNotes)();
+    (0, import_chunk_4LOGV7MF.paintNativeHiddenNotes)();
   };
   const scan = () => {
-    (0, import_chunk_T2TRTINY.forgetDetached)();
+    (0, import_chunk_GXQB555T.forgetDetached)();
     if (observer) {
       observeOpenShadowRoots(document, observer, observedShadowRoots);
     }
-    const rules = (0, import_chunk_BDBARIVS.readRuleSnapshotWithHistoryAliases)();
+    const rules = (0, import_chunk_4LOGV7MF.readRuleSnapshotWithHistoryAliases)();
     removeHomeAdBlockPlaceholders();
     const items = [
       ...collectDynamicItems(document),
@@ -794,39 +860,43 @@ function startBlocker() {
       ...collectLiveItems(document)
     ];
     for (const item of items) {
-      if (item.el.closest("[data-bili-blocker-ui]")) continue;
-      const decision = (0, import_chunk_BDBARIVS.decideBlockableItem)(item, rules);
+      if (item.el.closest("[data-bili-blocker-ui]") || isHiddenNativeApp2(item.el)) continue;
+      const decision = (0, import_chunk_4LOGV7MF.decideBlockableItem)(item, rules);
       if ((item.kind === "video" || item.kind === "dynamic") && isDiscoveryCard(item)) {
         const seed = item.kind === "dynamic" ? item.content || item.title : item.title || item.content;
-        (0, import_chunk_BDBARIVS.cardRuleMenu)(item.el, item.kind, seed || "", item.url, item.uid);
+        (0, import_chunk_4LOGV7MF.cardRuleMenu)(item.el, item.kind, seed || "", item.url, item.uid);
         const identity = item.bv || item.el.getAttribute("data-did") || [item.uid, item.title, item.content].join("|");
-        if (decision?.fold && !item.el.querySelector(":scope > .atelier-rule-toggle")) (0, import_chunk_CV4VLZ3Z.recordBlockHistory)(item, decision);
-        (0, import_chunk_BDBARIVS.foldContent)(item.el, identity, !!decision?.fold);
-      } else if (item.kind === "video") (0, import_chunk_BDBARIVS.foldContent)(item.el, "", false);
+        if (decision?.fold && !item.el.querySelector(":scope > .atelier-rule-toggle")) (0, import_chunk_2DEKNVLQ.recordBlockHistory)(item, decision);
+        (0, import_chunk_4LOGV7MF.foldContent)(item.el, identity, !!decision?.fold);
+      } else if (item.kind === "video") (0, import_chunk_4LOGV7MF.foldContent)(item.el, "", false);
       if (decision && !decision.fold) {
-        (0, import_chunk_T2TRTINY.hideElement)(item, decision);
+        (0, import_chunk_GXQB555T.hideElement)(item, decision);
       } else {
-        (0, import_chunk_T2TRTINY.restoreElement)(item);
-        if (item.kind !== "dynamic") (0, import_chunk_BDBARIVS.ensureActionButton)(item, scan);
+        (0, import_chunk_GXQB555T.restoreElement)(item);
+        if (item.kind !== "dynamic") (0, import_chunk_4LOGV7MF.ensureActionButton)(item, scan);
       }
     }
-    scanComments(document, rules);
-    (0, import_chunk_BDBARIVS.ensureProfileBlockButtons)(scan);
-    (0, import_chunk_BDBARIVS.ensureSpaceProfileBlockButton)(scan);
+    scanComments(document, rules, false);
+    (0, import_chunk_4LOGV7MF.ensureProfileBlockButtons)(scan);
+    (0, import_chunk_4LOGV7MF.ensureSpaceProfileBlockButton)(scan);
   };
   const scheduleScan = debounce(scan, 300);
-  window.addEventListener(import_chunk_T2TRTINY.blockedVisibilityChangedEvent, scan);
-  (0, import_chunk_BDBARIVS.onLocalHiddenNoteChange)(import_chunk_BDBARIVS.paintNativeHiddenNotes);
+  window.addEventListener(import_chunk_GXQB555T.blockedVisibilityChangedEvent, scan);
+  (0, import_chunk_4LOGV7MF.onLocalHiddenNoteChange)(import_chunk_4LOGV7MF.paintNativeHiddenNotes);
   window.addEventListener("atelier-sync-applied", scheduleScan);
   const start = () => {
     ensureRuntimeStyle();
     if (typeof GM_registerMenuCommand === "function") {
-      GM_registerMenuCommand("Bili Atelier \u5C4F\u853D\u89C4\u5219", () => (0, import_chunk_CV4VLZ3Z.openAtelier)("video"));
+      GM_registerMenuCommand("Bili Atelier \u5C4F\u853D\u89C4\u5219", () => (0, import_chunk_2DEKNVLQ.openAtelier)("video"));
     }
     installHistoryShortcut(scan);
     installCommentExpandFastScan(scanComments);
     observer = new MutationObserver((records) => {
-      const relevant = records.filter((record) => !(record.target instanceof Element && record.target.closest("#danmukuBox")));
+      const relevant = records.filter((record) => {
+        if (isIgnoredBlockerNode(record.target)) return false;
+        const changed = [...record.addedNodes, ...record.removedNodes];
+        return !changed.length || changed.some((node) => !isIgnoredBlockerNode(node));
+      });
       if (!relevant.length) return;
       for (const root of commentMutationRoots(relevant)) scanComments(root);
       scheduleScan();
@@ -834,7 +904,7 @@ function startBlocker() {
     observer.observe(document.body, { childList: true, subtree: true });
     scan();
     scheduleStartupScans(scan);
-    (0, import_chunk_T2TRTINY.debugLog)("blocker started");
+    (0, import_chunk_GXQB555T.debugLog)("blocker started");
   };
   if (document.body) {
     start();
@@ -855,7 +925,7 @@ var videoHeaderReadySelector = "#biliMainHeader .bili-header, #biliMainHeader .m
 var isBilibiliVideoPage = () => location.hostname === "www.bilibili.com" && /^\/video\//i.test(location.pathname);
 var isVideoHeaderReady = () => Boolean(document.querySelector(videoHeaderReadySelector));
 function waitForVideoHeader(callback) {
-  if (!import_chunk_T2TRTINY.config.commentLocation.videoPageHeaderGate || !isBilibiliVideoPage() || isVideoHeaderReady()) {
+  if (!import_chunk_GXQB555T.config.commentLocation.videoPageHeaderGate || !isBilibiliVideoPage() || isVideoHeaderReady()) {
     callback();
     return;
   }
@@ -866,7 +936,7 @@ function waitForVideoHeader(callback) {
     done = true;
     observer.disconnect();
     if (timeoutId) window.clearTimeout(timeoutId);
-    (0, import_chunk_T2TRTINY.debugLog)(`comment-location video header gate released: ${reason}`);
+    (0, import_chunk_GXQB555T.debugLog)(`comment-location video header gate released: ${reason}`);
     callback();
   };
   const check = () => {
@@ -875,19 +945,19 @@ function waitForVideoHeader(callback) {
   const observer = new MutationObserver(check);
   observer.observe(document.documentElement || document, { childList: true, subtree: true });
   document.addEventListener("DOMContentLoaded", check, { once: true });
-  timeoutId = window.setTimeout(() => finish("timeout"), import_chunk_T2TRTINY.config.commentLocation.videoPageHeaderGateTimeoutMs);
+  timeoutId = window.setTimeout(() => finish("timeout"), import_chunk_GXQB555T.config.commentLocation.videoPageHeaderGateTimeoutMs);
 }
 var injected = false;
 function startCommentLocation() {
-  if (!(0, import_chunk_CV4VLZ3Z.readInterfacePrefs)().ipLocation) return;
+  if (!(0, import_chunk_2DEKNVLQ.readInterfacePrefs)().ipLocation) return;
   waitForVideoHeader(() => {
     if (injected) return;
     injected = true;
     try {
-      (0, import_chunk_CV4VLZ3Z.injectPageScript)(commentLocationPageWorldSource);
-      (0, import_chunk_T2TRTINY.debugLog)("comment-location injected");
+      (0, import_chunk_2DEKNVLQ.injectPageScript)(commentLocationPageWorldSource);
+      (0, import_chunk_GXQB555T.debugLog)("comment-location injected");
     } catch (error) {
-      (0, import_chunk_T2TRTINY.warnLog)("\u8BC4\u8BBA\u533A\u5C5E\u5730\u6A21\u5757\u6CE8\u5165\u5931\u8D25", error);
+      (0, import_chunk_GXQB555T.warnLog)("\u8BC4\u8BBA\u533A\u5C5E\u5730\u6A21\u5757\u6CE8\u5165\u5931\u8D25", error);
     }
   });
 }
@@ -897,21 +967,21 @@ function localProfileFromCard(container) {
   const root = container.shadowRoot || container;
   const data = container.__data?.card ?? root.querySelector(".user-card-m-exp.card-loaded")?.__vue__?.userData;
   const links = [...root.querySelectorAll('a[href*="space.bilibili.com/"]')];
-  const link = links.find((link2) => (0, import_chunk_QAZO2G6P.parseLocalFollowInput)(link2.href));
-  const uid = (0, import_chunk_QAZO2G6P.normalizeLocalUid)(data?.mid) || (0, import_chunk_QAZO2G6P.parseLocalFollowInput)(link?.href ?? "") || (0, import_chunk_QAZO2G6P.normalizeLocalUid)(container.getAttribute("data-user-id") || container.getAttribute("data-usercard-mid"));
+  const link = links.find((link2) => (0, import_chunk_XNB6TDTM.parseLocalFollowInput)(link2.href));
+  const uid = (0, import_chunk_XNB6TDTM.normalizeLocalUid)(data?.mid) || (0, import_chunk_XNB6TDTM.parseLocalFollowInput)(link?.href ?? "") || (0, import_chunk_XNB6TDTM.normalizeLocalUid)(container.getAttribute("data-user-id") || container.getAttribute("data-usercard-mid"));
   if (!uid) return null;
   const name = cleanName(data?.name) || cleanName(root.querySelector(".name,.nickname,.username,.user-name")?.textContent) || cleanName(link?.textContent);
-  const face = (0, import_chunk_QAZO2G6P.safeLocalFace)(data?.face || root.querySelector(".avatar img,.face img,img")?.src);
+  const face = (0, import_chunk_XNB6TDTM.safeLocalFace)(data?.face || root.querySelector(".avatar img,.face img,img")?.src);
   return { uid, name, face };
 }
 function localProfileFromSpace() {
   if (location.hostname !== "space.bilibili.com") return null;
-  const uid = (0, import_chunk_QAZO2G6P.normalizeLocalUid)(location.pathname.match(/^\/(\d+)(?:\/|$)/)?.[1]);
+  const uid = (0, import_chunk_XNB6TDTM.normalizeLocalUid)(location.pathname.match(/^\/(\d+)(?:\/|$)/)?.[1]);
   if (!uid) return null;
   const target = document.querySelector("#h-name,.h-name,.n-name,.space-header .name,.h-basic .name,.upinfo-detail__top .nickname,.upinfo-detail__top .name");
   if (!target || target.closest("[data-bili-blocker-ui]")) return null;
   const name = cleanName(target.textContent);
-  const face = (0, import_chunk_QAZO2G6P.safeLocalFace)(document.querySelector("#h-avatar,.h-avatar img,.h-avatar,.space-header .avatar img,.upinfo-avatar img,.upinfo-avatar")?.src);
+  const face = (0, import_chunk_XNB6TDTM.safeLocalFace)(document.querySelector("#h-avatar,.h-avatar img,.h-avatar,.space-header .avatar img,.upinfo-avatar img,.upinfo-avatar")?.src);
   return { profile: { uid, name, face }, target };
 }
 function observePageDynamics(channel) {
@@ -958,26 +1028,40 @@ var started = false;
 function startLocalFollowing() {
   if (started) return;
   started = true;
-  (0, import_chunk_QAZO2G6P.startLocalFollowingStore)();
+  (0, import_chunk_XNB6TDTM.startLocalFollowingStore)();
   const channel = "atelier-local-dynamics-" + crypto.randomUUID();
   window.addEventListener("message", (event) => {
     if (event.origin !== location.origin || event.data?.channel !== channel) return;
-    (0, import_chunk_K5IUMPBW.observeLocalFollowDynamics)({ items: event.data.items });
+    (0, import_chunk_EPMUOVI7.observeLocalFollowDynamics)({ items: event.data.items });
   });
   try {
-    (0, import_chunk_CV4VLZ3Z.injectPageScript)(`(${observePageDynamics.toString()})(${JSON.stringify(channel)});`);
+    (0, import_chunk_2DEKNVLQ.injectPageScript)(`(${observePageDynamics.toString()})(${JSON.stringify(channel)});`);
   } catch {
   }
   if (location.hostname === "t.bilibili.com") {
     void Promise.resolve().then(() => __toESM(require("./page-feed.js"))).then((m) => m.startLocalFeed()).catch((error) => {
-      (0, import_chunk_T2TRTINY.warnLog)("\u52A8\u6001\u9875\u6A21\u5757\u52A0\u8F7D\u5931\u8D25", error);
+      (0, import_chunk_GXQB555T.warnLog)("\u52A8\u6001\u9875\u6A21\u5757\u52A0\u8F7D\u5931\u8D25", error);
     });
   }
-  if (typeof GM_registerMenuCommand === "function") GM_registerMenuCommand("Bili Atelier \u672C\u5730\u5173\u6CE8", () => (0, import_chunk_CV4VLZ3Z.openAtelier)("following"));
+  if (typeof GM_registerMenuCommand === "function") GM_registerMenuCommand("Bili Atelier \u672C\u5730\u5173\u6CE8", () => (0, import_chunk_2DEKNVLQ.openAtelier)("following"));
   let queued = false, lastVisited = "";
   const roots = /* @__PURE__ */ new WeakSet();
+  const isHiddenNativeApp3 = (el) => {
+    if (typeof document === "undefined" || !document?.documentElement) return false;
+    const doc = document.documentElement;
+    return (doc.getAttribute("data-atelier-history") === "drawn" || doc.getAttribute("data-atelier-space") === "drawn") && !!el.closest("#app");
+  };
+  const isIgnoredNode = (node) => {
+    const el = node instanceof Element ? node : node instanceof ShadowRoot ? node.host : node.parentElement;
+    if (!el) return false;
+    return !!el.closest("[data-atelier-local-ui],[data-bili-blocker-ui],#danmukuBox") || isHiddenNativeApp3(el);
+  };
   const observer = new MutationObserver((records) => {
-    if (records.every((record) => record.target instanceof Element && record.target.closest("[data-atelier-local-ui]"))) return;
+    if (records.every((record) => {
+      if (isIgnoredNode(record.target)) return true;
+      const changed = [...record.addedNodes, ...record.removedNodes];
+      return changed.length > 0 && changed.every(isIgnoredNode);
+    })) return;
     schedule();
   });
   function schedule() {
@@ -1000,24 +1084,24 @@ function startLocalFollowing() {
       node.setAttribute("data-atelier-local-ui", "");
       node.style.cssText = "display:inline-flex;align-items:center;margin:3px 6px";
       node.addEventListener("click", async (event) => {
-        const feedback = (0, import_chunk_CV4VLZ3Z.soundTask)(void 0, () => !!node?.isConnected);
+        const feedback = (0, import_chunk_2DEKNVLQ.soundTask)(void 0, () => !!node?.isConnected);
         event.preventDefault();
         event.stopPropagation();
         const current = getProfile();
         if (!current) return;
-        if ((0, import_chunk_QAZO2G6P.localFollowSnapshot)().accounts.some((account) => account.uid === current.uid)) {
-          (0, import_chunk_QAZO2G6P.removeLocalFollow)(current.uid);
+        if ((0, import_chunk_XNB6TDTM.localFollowSnapshot)().accounts.some((account) => account.uid === current.uid)) {
+          (0, import_chunk_XNB6TDTM.removeLocalFollow)(current.uid);
           scan();
           feedback.finish("delete");
           return;
         }
         node.disabled = true;
         try {
-          const profile2 = current.name ? current : await new import_chunk_QAZO2G6P.LocalFollowApi().profile(current.uid, new AbortController().signal);
-          const before = JSON.stringify((0, import_chunk_QAZO2G6P.localFollowSnapshot)());
-          (0, import_chunk_QAZO2G6P.addLocalFollow)(profile2);
-          (0, import_chunk_QAZO2G6P.writeLocalFollowCache)(profile2.uid, profile2);
-          if (before !== JSON.stringify((0, import_chunk_QAZO2G6P.localFollowSnapshot)())) feedback.finish("success");
+          const profile2 = current.name ? current : await new import_chunk_XNB6TDTM.LocalFollowApi().profile(current.uid, new AbortController().signal);
+          const before = JSON.stringify((0, import_chunk_XNB6TDTM.localFollowSnapshot)());
+          (0, import_chunk_XNB6TDTM.addLocalFollow)(profile2);
+          (0, import_chunk_XNB6TDTM.writeLocalFollowCache)(profile2.uid, profile2);
+          if (before !== JSON.stringify((0, import_chunk_XNB6TDTM.localFollowSnapshot)())) feedback.finish("success");
         } catch (error) {
           node.title = error instanceof Error ? error.message : "\u6DFB\u52A0\u5931\u8D25";
           node.textContent = "\u91CD\u8BD5\u6DFB\u52A0\u672C\u5730\u5173\u6CE8";
@@ -1029,21 +1113,21 @@ function startLocalFollowing() {
       });
       if (target.matches("#action,.user") || target === root) target.appendChild(node);
       else target.insertAdjacentElement("afterend", node);
-      (0, import_chunk_T2TRTINY.styleAtelierAction)(node);
+      (0, import_chunk_GXQB555T.styleAtelierAction)(node);
     }
-    (0, import_chunk_T2TRTINY.placeVideoUpAction)(root, node, "follow");
-    const followed = (0, import_chunk_QAZO2G6P.localFollowSnapshot)().accounts.some((account) => account.uid === profile.uid);
+    (0, import_chunk_GXQB555T.placeVideoUpAction)(root, node, "follow");
+    const followed = (0, import_chunk_XNB6TDTM.localFollowSnapshot)().accounts.some((account) => account.uid === profile.uid);
     const label = followed ? "\u79FB\u9664\u672C\u5730\u5173\u6CE8" : "\u6DFB\u52A0\u672C\u5730\u5173\u6CE8";
     if (node.textContent !== label) node.textContent = label;
     node.setAttribute("aria-pressed", String(followed));
     if (followed) {
-      const cache = (0, import_chunk_QAZO2G6P.readLocalFollowCache)(profile.uid);
-      if (profile.name && profile.name !== cache.name || profile.face && profile.face !== cache.face) (0, import_chunk_QAZO2G6P.writeLocalFollowCache)(profile.uid, { name: profile.name || cache.name, face: profile.face || cache.face });
+      const cache = (0, import_chunk_XNB6TDTM.readLocalFollowCache)(profile.uid);
+      if (profile.name && profile.name !== cache.name || profile.face && profile.face !== cache.face) (0, import_chunk_XNB6TDTM.writeLocalFollowCache)(profile.uid, { name: profile.name || cache.name, face: profile.face || cache.face });
     }
   }
   function scan() {
     if (!document.body) return;
-    (0, import_chunk_CV4VLZ3Z.ensureLunaTheme)();
+    (0, import_chunk_2DEKNVLQ.ensureLunaTheme)();
     const space = localProfileFromSpace();
     if (space) {
       const parent = space.target.parentElement;
@@ -1057,10 +1141,10 @@ function startLocalFollowing() {
         }
         attach(actions ?? space.target, () => localProfileFromSpace()?.profile ?? null, actions ?? parent);
       }
-      const followed = (0, import_chunk_QAZO2G6P.localFollowSnapshot)().accounts.some((account) => account.uid === space.profile.uid);
+      const followed = (0, import_chunk_XNB6TDTM.localFollowSnapshot)().accounts.some((account) => account.uid === space.profile.uid);
       if (followed && lastVisited !== space.profile.uid) {
         lastVisited = space.profile.uid;
-        (0, import_chunk_QAZO2G6P.recordLocalFollowVisit)(lastVisited);
+        (0, import_chunk_XNB6TDTM.recordLocalFollowVisit)(lastVisited);
       }
       if (!followed) lastVisited = "";
     } else lastVisited = "";
@@ -1077,7 +1161,7 @@ function startLocalFollowing() {
   }
   observer.observe(document.documentElement || document, { childList: true, subtree: true });
   document.addEventListener("DOMContentLoaded", schedule, { once: true });
-  window.addEventListener(import_chunk_QAZO2G6P.localFollowChangedEvent, schedule);
+  window.addEventListener(import_chunk_XNB6TDTM.localFollowChangedEvent, schedule);
   window.addEventListener("popstate", schedule);
   window.addEventListener("pagehide", () => observer.disconnect(), { once: true });
   window.addEventListener("pageshow", () => {
@@ -1098,8 +1182,8 @@ function startAtelierLauncher() {
     observer.observe(document.documentElement || document, { childList: true, subtree: true });
     return;
   }
-  (0, import_chunk_CV4VLZ3Z.ensureLunaTheme)();
-  (0, import_chunk_CV4VLZ3Z.startBiliThemeSync)();
+  (0, import_chunk_2DEKNVLQ.ensureLunaTheme)();
+  (0, import_chunk_2DEKNVLQ.startBiliThemeSync)();
   const host = document.createElement("div");
   host.id = "atelier-launcher";
   host.setAttribute("data-bili-blocker-ui", "");
@@ -1111,7 +1195,7 @@ function startAtelierLauncher() {
   button.setAttribute("aria-expanded", "false");
   button.title = "Atelier \xB7 \u62D6\u52A8\u53EF\u8C03\u6574\u4F4D\u7F6E";
   const image = document.createElement("img");
-  image.src = import_chunk_CV4VLZ3Z.atelierIcons.tv;
+  image.src = import_chunk_2DEKNVLQ.atelierIcons.tv;
   image.alt = "";
   image.draggable = false;
   button.append(image);
@@ -1141,18 +1225,18 @@ function startAtelierLauncher() {
     }
     if (focus) (open ? navigable()[0] : button)?.focus();
   };
-  for (const area of import_chunk_CV4VLZ3Z.atelierAreas) {
+  for (const area of import_chunk_2DEKNVLQ.atelierAreas) {
     const entry = document.createElement("button");
     entry.type = "button";
     entry.className = "xp-menu-item";
     entry.setAttribute("role", "menuitem");
     const icon = document.createElement("img");
-    icon.src = import_chunk_CV4VLZ3Z.atelierIcons[area.id];
+    icon.src = import_chunk_2DEKNVLQ.atelierIcons[area.id];
     icon.alt = "";
     entry.append(icon, document.createTextNode(area.label));
     entry.addEventListener("click", () => {
       toggle(false);
-      (0, import_chunk_CV4VLZ3Z.openAtelier)(area.id);
+      (0, import_chunk_2DEKNVLQ.openAtelier)(area.id);
     });
     menu.append(entry);
     entries.push(entry);
@@ -1171,7 +1255,7 @@ function startAtelierLauncher() {
   const night = checkItem("\u591C\u95F4\u6A21\u5F0F");
   night.item.addEventListener("click", () => {
     toggle(false);
-    void (0, import_chunk_CV4VLZ3Z.toggleBiliNight)();
+    void (0, import_chunk_2DEKNVLQ.toggleBiliNight)();
   });
   const skinSwitch = document.createElement("button");
   skinSwitch.type = "button";
@@ -1183,43 +1267,43 @@ function startAtelierLauncher() {
   const skinSwitchLabel = document.createElement("span");
   skinSwitch.append(skinSwitchIcon, skinSwitchLabel);
   skinSwitch.addEventListener("click", () => {
-    const next = (0, import_chunk_CV4VLZ3Z.readUiPreferences)().skin === "aero" ? "xp" : "aero";
+    const next = (0, import_chunk_2DEKNVLQ.readUiPreferences)().skin === "aero" ? "xp" : "aero";
     toggle(false);
-    (0, import_chunk_CV4VLZ3Z.saveUiPreferences)({ skin: next });
-    (0, import_chunk_CV4VLZ3Z.sound)("select");
+    (0, import_chunk_2DEKNVLQ.saveUiPreferences)({ skin: next });
+    (0, import_chunk_2DEKNVLQ.sound)("select");
   });
   const pageMode = document.createElement("button");
   pageMode.type = "button";
   pageMode.className = "xp-menu-item";
   pageMode.setAttribute("role", "menuitem");
-  const pageModeIcon = (0, import_chunk_CV4VLZ3Z.bindSkinIcon)(document.createElement("img"), import_chunk_CV4VLZ3Z.atelierIcons.app);
+  const pageModeIcon = (0, import_chunk_2DEKNVLQ.bindSkinIcon)(document.createElement("img"), import_chunk_2DEKNVLQ.atelierIcons.app);
   pageModeIcon.alt = "";
   const pageModeLabel = document.createElement("span");
   pageMode.append(pageModeIcon, pageModeLabel);
   pageMode.addEventListener("click", () => {
-    const mode = (0, import_chunk_CV4VLZ3Z.currentPageMode)();
+    const mode = (0, import_chunk_2DEKNVLQ.currentPageMode)();
     toggle(false);
     if (!mode) return;
     if (mode.native()) {
       mode.setNative(false);
       return;
     }
-    void (0, import_chunk_CV4VLZ3Z.atelierConfirm)("\u786E\u5B9A\u5207\u6362\u5230 B \u7AD9\u539F\u751F\u754C\u9762\u5417\uFF1F\u8FD9\u4F1A\u5237\u65B0\u5F53\u524D\u9875\u9762\uFF0C\u540E\u7EED\u53EF\u5728\u5FEB\u6377\u83DC\u5355\u4E2D\u968F\u65F6\u5207\u56DE\u3002", "\u5207\u6362\u81F3\u539F\u751F\u9875\u9762").then((ok) => {
-      if (ok && (0, import_chunk_CV4VLZ3Z.currentPageMode)() === mode && !mode.native()) mode.setNative(true);
+    void (0, import_chunk_2DEKNVLQ.atelierConfirm)("\u786E\u5B9A\u5207\u6362\u5230 B \u7AD9\u539F\u751F\u754C\u9762\u5417\uFF1F\u8FD9\u4F1A\u5237\u65B0\u5F53\u524D\u9875\u9762\uFF0C\u540E\u7EED\u53EF\u5728\u5FEB\u6377\u83DC\u5355\u4E2D\u968F\u65F6\u5207\u56DE\u3002", "\u5207\u6362\u81F3\u539F\u751F\u9875\u9762").then((ok) => {
+      if (ok && (0, import_chunk_2DEKNVLQ.currentPageMode)() === mode && !mode.native()) mode.setNative(true);
     });
   });
   function updatePageItems() {
-    const loggedIn = (0, import_chunk_CV4VLZ3Z.biliLoggedIn)(), dark = (0, import_chunk_CV4VLZ3Z.isNightMode)();
+    const loggedIn = (0, import_chunk_2DEKNVLQ.biliLoggedIn)(), dark = (0, import_chunk_2DEKNVLQ.isNightMode)();
     night.item.disabled = false;
-    night.item.title = loggedIn ? "" : import_chunk_CV4VLZ3Z.guestNightHint;
+    night.item.title = loggedIn ? "" : import_chunk_2DEKNVLQ.guestNightHint;
     night.item.setAttribute("aria-checked", String(dark));
     night.mark.classList.toggle("checked", dark);
-    const skin = (0, import_chunk_CV4VLZ3Z.readUiPreferences)().skin;
+    const skin = (0, import_chunk_2DEKNVLQ.readUiPreferences)().skin;
     const targetSkin = skin === "aero" ? "xp" : "aero";
-    (0, import_chunk_CV4VLZ3Z.bindFixedSkinIcon)(skinSwitchIcon, "data", targetSkin);
+    (0, import_chunk_2DEKNVLQ.bindFixedSkinIcon)(skinSwitchIcon, "data", targetSkin);
     skinSwitchLabel.textContent = targetSkin === "aero" ? "\u5207\u6362\u81F3 Win7 Aero" : "\u5207\u6362\u81F3 XP Luna";
     skinSwitch.title = targetSkin === "aero" ? "\u7ACB\u5373\u5207\u6362\u5230 Windows 7 (Aero) \u76AE\u80A4" : "\u7ACB\u5373\u5207\u6362\u5230 Windows XP (Luna) \u76AE\u80A4";
-    const mode = (0, import_chunk_CV4VLZ3Z.currentPageMode)();
+    const mode = (0, import_chunk_2DEKNVLQ.currentPageMode)();
     const skinLabel = skin === "aero" ? "Aero" : "Luna";
     pageMode.hidden = !mode;
     pageModeLabel.textContent = mode?.native() ? `${skinLabel} \u9875\u9762` : "\u539F\u751F\u9875\u9762";
@@ -1229,7 +1313,7 @@ function startAtelierLauncher() {
   pageSeparator.className = "xp-menu-separator";
   menu.append(pageSeparator, night.item, skinSwitch, pageMode);
   entries.push(night.item, skinSwitch, pageMode);
-  window.addEventListener(import_chunk_CV4VLZ3Z.pageModeChanged, updatePageItems);
+  window.addEventListener(import_chunk_2DEKNVLQ.pageModeChanged, updatePageItems);
   document.addEventListener("biliThemeChange", updatePageItems);
   updatePageItems();
   const visibility = document.createElement("button");
@@ -1241,27 +1325,27 @@ function startAtelierLauncher() {
   check.setAttribute("aria-hidden", "true");
   visibility.append(check, document.createTextNode("\u4E34\u65F6\u663E\u793A\u88AB\u5C4F\u853D\u9879"));
   const updateVisibility = () => {
-    visibility.setAttribute("aria-checked", String((0, import_chunk_T2TRTINY.isShowingBlocked)()));
-    check.classList.toggle("checked", (0, import_chunk_T2TRTINY.isShowingBlocked)());
+    visibility.setAttribute("aria-checked", String((0, import_chunk_GXQB555T.isShowingBlocked)()));
+    check.classList.toggle("checked", (0, import_chunk_GXQB555T.isShowingBlocked)());
   };
   visibility.addEventListener("click", () => {
-    (0, import_chunk_T2TRTINY.toggleBlockedVisibility)();
+    (0, import_chunk_GXQB555T.toggleBlockedVisibility)();
     toggle(false);
   });
-  window.addEventListener(import_chunk_T2TRTINY.blockedVisibilityChangedEvent, updateVisibility);
+  window.addEventListener(import_chunk_GXQB555T.blockedVisibilityChangedEvent, updateVisibility);
   updateVisibility();
   const quickSync = document.createElement("button");
   quickSync.type = "button";
   quickSync.className = "xp-menu-item";
   quickSync.setAttribute("role", "menuitem");
   quickSync.dataset.atelierQuickSync = "true";
-  const quickSyncIcon = (0, import_chunk_CV4VLZ3Z.bindSkinIcon)(document.createElement("img"), import_chunk_CV4VLZ3Z.atelierIcons.data);
+  const quickSyncIcon = (0, import_chunk_2DEKNVLQ.bindSkinIcon)(document.createElement("img"), import_chunk_2DEKNVLQ.atelierIcons.data);
   quickSyncIcon.alt = "";
   const quickSyncLabel = document.createElement("span");
   quickSync.append(quickSyncIcon, quickSyncLabel);
   const updateQuickSync = () => {
     try {
-      const s = (0, import_chunk_RUSWYXQG.status)();
+      const s = (0, import_chunk_HITCWYY2.status)();
       quickSync.hidden = !s.configured;
       if (!s.configured) return;
       quickSync.disabled = s.busy;
@@ -1292,22 +1376,22 @@ function startAtelierLauncher() {
   };
   quickSync.addEventListener("click", () => {
     toggle(false);
-    const s = (0, import_chunk_RUSWYXQG.status)();
+    const s = (0, import_chunk_HITCWYY2.status)();
     if (!s.configured || s.paused) {
-      (0, import_chunk_CV4VLZ3Z.openAtelier)("sync");
+      (0, import_chunk_2DEKNVLQ.openAtelier)("sync");
       return;
     }
-    const feedback = (0, import_chunk_CV4VLZ3Z.soundTask)("start", () => host.isConnected);
-    void (0, import_chunk_RUSWYXQG.synchronize)(true).then((result) => {
-      const next = (0, import_chunk_RUSWYXQG.status)();
+    const feedback = (0, import_chunk_2DEKNVLQ.soundTask)("start", () => host.isConnected);
+    void (0, import_chunk_HITCWYY2.synchronize)(true).then((result) => {
+      const next = (0, import_chunk_HITCWYY2.status)();
       if (result === "success") {
-        (0, import_chunk_CV4VLZ3Z.showInfoLog)("\u4E91\u540C\u6B65\u5B8C\u6210", "success", 2800);
+        (0, import_chunk_2DEKNVLQ.showInfoLog)("\u4E91\u540C\u6B65\u5B8C\u6210", "success", 2800);
         feedback.finish("complete");
       } else if (result === "skipped") {
-        (0, import_chunk_CV4VLZ3Z.showInfoLog)(next.lastNote ? `\u4E91\u540C\u6B65\u5DF2\u8DF3\u8FC7\uFF1A${next.lastNote}` : "\u4E91\u540C\u6B65\u5DF2\u8DF3\u8FC7\uFF0C\u8BF7\u67E5\u770B\u540C\u6B65\u8BBE\u7F6E", "warning", 3600);
+        (0, import_chunk_2DEKNVLQ.showInfoLog)(next.lastNote ? `\u4E91\u540C\u6B65\u5DF2\u8DF3\u8FC7\uFF1A${next.lastNote}` : "\u4E91\u540C\u6B65\u5DF2\u8DF3\u8FC7\uFF0C\u8BF7\u67E5\u770B\u540C\u6B65\u8BBE\u7F6E", "warning", 3600);
         feedback.finish("warning");
       } else if (result === "error") {
-        (0, import_chunk_CV4VLZ3Z.showInfoLog)(`\u4E91\u540C\u6B65\u5931\u8D25\uFF1A${next.error || "\u8BF7\u68C0\u67E5\u7F51\u7EDC\u6216\u914D\u7F6E"}`, "error", 4800);
+        (0, import_chunk_2DEKNVLQ.showInfoLog)(`\u4E91\u540C\u6B65\u5931\u8D25\uFF1A${next.error || "\u8BF7\u68C0\u67E5\u7F51\u7EDC\u6216\u914D\u7F6E"}`, "error", 4800);
         feedback.finish("error");
       } else {
         feedback.finish("cancel");
@@ -1316,27 +1400,27 @@ function startAtelierLauncher() {
     });
   });
   window.addEventListener("atelier-sync-status", updateQuickSync);
-  window.addEventListener(import_chunk_RUSWYXQG.syncAlertEvent, (event) => {
+  window.addEventListener(import_chunk_HITCWYY2.syncAlertEvent, (event) => {
     const detail = event.detail;
-    if (detail?.message) (0, import_chunk_CV4VLZ3Z.showInfoLog)(`\u4E91\u540C\u6B65\uFF1A${detail.message}`, detail.tone ?? "warning", 5e3);
+    if (detail?.message) (0, import_chunk_2DEKNVLQ.showInfoLog)(`\u4E91\u540C\u6B65\uFF1A${detail.message}`, detail.tone ?? "warning", 5e3);
   });
   updateQuickSync();
   const separator = document.createElement("div");
   separator.className = "xp-menu-separator";
   menu.append(separator, visibility, quickSync);
   entries.push(visibility, quickSync);
-  let { edge, y } = (0, import_chunk_CV4VLZ3Z.readLauncherPos)();
-  const unit = () => (0, import_chunk_CV4VLZ3Z.zoomOf)(host);
+  let { edge, y } = (0, import_chunk_2DEKNVLQ.readLauncherPos)();
+  const unit = () => (0, import_chunk_2DEKNVLQ.zoomOf)(host);
   const position = () => {
     const z = unit();
     host.dataset.edge = edge;
     host.style.left = edge === "left" ? "6px" : "auto";
     host.style.right = edge === "right" ? "6px" : "auto";
-    (0, import_chunk_CV4VLZ3Z.placeFixed)(host, { top: Math.max(6 * z, Math.min(innerHeight - 54 * z, y * (innerHeight - 48 * z))) });
+    (0, import_chunk_2DEKNVLQ.placeFixed)(host, { top: Math.max(6 * z, Math.min(innerHeight - 54 * z, y * (innerHeight - 48 * z))) });
   };
   const syncLauncherPos = () => {
     if (drag) return;
-    ({ edge, y } = (0, import_chunk_CV4VLZ3Z.readLauncherPos)());
+    ({ edge, y } = (0, import_chunk_2DEKNVLQ.readLauncherPos)());
     position();
   };
   let drag, suppressClick = false;
@@ -1352,7 +1436,7 @@ function startAtelierLauncher() {
     const z = unit();
     toggle(false);
     host.style.right = "auto";
-    (0, import_chunk_CV4VLZ3Z.placeFixed)(host, { left: Math.max(0, Math.min(innerWidth - 48 * z, event.clientX - 24 * z)), top: Math.max(6 * z, Math.min(innerHeight - 54 * z, drag.top + event.clientY - drag.y)) });
+    (0, import_chunk_2DEKNVLQ.placeFixed)(host, { left: Math.max(0, Math.min(innerWidth - 48 * z, event.clientX - 24 * z)), top: Math.max(6 * z, Math.min(innerHeight - 54 * z, drag.top + event.clientY - drag.y)) });
   });
   const release = (event) => {
     if (!drag || drag.id !== event.pointerId) return;
@@ -1360,7 +1444,7 @@ function startAtelierLauncher() {
     if (drag.moved && event.type !== "pointercancel") {
       edge = event.clientX < innerWidth / 2 ? "left" : "right";
       y = Math.max(0, Math.min(1, (drag.top + event.clientY - drag.y) / Math.max(1, innerHeight - 48 * unit())));
-      (0, import_chunk_CV4VLZ3Z.saveLauncherPos)({ edge, y });
+      (0, import_chunk_2DEKNVLQ.saveLauncherPos)({ edge, y });
     }
     drag = void 0;
     position();
@@ -1375,7 +1459,7 @@ function startAtelierLauncher() {
       suppressClick = false;
       return;
     }
-    (0, import_chunk_CV4VLZ3Z.sound)("menu");
+    (0, import_chunk_2DEKNVLQ.sound)("menu");
     toggle(menu.hidden, true);
   });
   host.addEventListener("keydown", (event) => {
@@ -1403,14 +1487,14 @@ function startAtelierLauncher() {
     toggle(false);
   });
   window.addEventListener("resize", position);
-  window.addEventListener(import_chunk_CV4VLZ3Z.appearanceChanged, () => {
+  window.addEventListener(import_chunk_2DEKNVLQ.appearanceChanged, () => {
     updatePageItems();
     syncLauncherPos();
   });
   window.addEventListener("atelier-reset-launcher", syncLauncherPos);
   host.append(menu, button);
   document.body.append(host);
-  (0, import_chunk_CV4VLZ3Z.observeCrispText)(menu);
+  (0, import_chunk_2DEKNVLQ.observeCrispText)(menu);
   position();
 }
 var hasGmStorage = () => [typeof GM_getValue, typeof GM_setValue, typeof GM_deleteValue, typeof GM_listValues].every((type) => type === "function");
@@ -1420,18 +1504,18 @@ function loadAtelierWindow() {
     m.startAtelierWindow();
   }).catch((error) => {
     atelierWindowLoader = null;
-    (0, import_chunk_T2TRTINY.warnLog)("Atelier \u7BA1\u7406\u7A97\u53E3\u52A0\u8F7D\u5931\u8D25", error);
+    (0, import_chunk_GXQB555T.warnLog)("Atelier \u7BA1\u7406\u7A97\u53E3\u52A0\u8F7D\u5931\u8D25", error);
     throw error;
   });
 }
 function registerLazyAtelierWindow() {
-  (0, import_chunk_CV4VLZ3Z.registerAtelierNavigation)({
+  (0, import_chunk_2DEKNVLQ.registerAtelierNavigation)({
     open: (section) => {
-      void loadAtelierWindow().then(() => (0, import_chunk_CV4VLZ3Z.openAtelier)(section)).catch(() => {
+      void loadAtelierWindow().then(() => (0, import_chunk_2DEKNVLQ.openAtelier)(section)).catch(() => {
       });
     },
     toggle: (section) => {
-      void loadAtelierWindow().then(() => (0, import_chunk_CV4VLZ3Z.toggleAtelier)(section)).catch(() => {
+      void loadAtelierWindow().then(() => (0, import_chunk_2DEKNVLQ.toggleAtelier)(section)).catch(() => {
       });
     }
   });
@@ -1441,10 +1525,10 @@ function loadVideoLuna() {
     m.mountVideoLuna();
   }).catch((error) => {
     try {
-      (0, import_chunk_6O6GX5Y7.showNativePage)();
+      (0, import_chunk_IQEZRQ3N.showNativePage)();
     } catch {
     }
-    (0, import_chunk_T2TRTINY.warnLog)("Luna \u89C6\u9891\u9875\u542F\u52A8\u5931\u8D25", error);
+    (0, import_chunk_GXQB555T.warnLog)("Luna \u89C6\u9891\u9875\u542F\u52A8\u5931\u8D25", error);
   });
 }
 function loadWatchHistory() {
@@ -1452,10 +1536,10 @@ function loadWatchHistory() {
     m.mountWatchHistory();
   }).catch((error) => {
     try {
-      (0, import_chunk_25IULE5Z.showNativeHistory)();
+      (0, import_chunk_UVWC2GNZ.showNativeHistory)();
     } catch {
     }
-    (0, import_chunk_T2TRTINY.warnLog)("\u89C2\u770B\u5386\u53F2\u542F\u52A8\u5931\u8D25", error);
+    (0, import_chunk_GXQB555T.warnLog)("\u89C2\u770B\u5386\u53F2\u542F\u52A8\u5931\u8D25", error);
   });
 }
 function loadSpaceLuna() {
@@ -1463,10 +1547,10 @@ function loadSpaceLuna() {
     m.startSpaceLuna();
   }).catch((error) => {
     try {
-      (0, import_chunk_ZGN7MO47.showNativeSpace)();
+      (0, import_chunk_535I2I5R.showNativeSpace)();
     } catch {
     }
-    (0, import_chunk_T2TRTINY.warnLog)("Luna UP \u7A7A\u95F4\u542F\u52A8\u5931\u8D25", error);
+    (0, import_chunk_GXQB555T.warnLog)("Luna UP \u7A7A\u95F4\u542F\u52A8\u5931\u8D25", error);
   });
 }
 function whenHeadExists(name, callback) {
@@ -1474,7 +1558,7 @@ function whenHeadExists(name, callback) {
     try {
       callback();
     } catch (error) {
-      (0, import_chunk_T2TRTINY.warnLog)(`${name}\u542F\u52A8\u5931\u8D25`, error);
+      (0, import_chunk_GXQB555T.warnLog)(`${name}\u542F\u52A8\u5931\u8D25`, error);
     }
   };
   if (document.head) {
@@ -1497,95 +1581,95 @@ function whenHeadExists(name, callback) {
 var modules = [
   // 设置 › 界面's opacities and switches, before anything draws.
   { name: "\u754C\u9762\u8BBE\u7F6E", phase: "start", gm: {}, start() {
-    (0, import_chunk_CV4VLZ3Z.startInterfacePrefs)();
-    (0, import_chunk_CV4VLZ3Z.relayUiPreferences)();
+    (0, import_chunk_2DEKNVLQ.startInterfacePrefs)();
+    (0, import_chunk_2DEKNVLQ.relayUiPreferences)();
   } },
   // The Luna player page hides the blocks it replaces before Bilibili's page
   // renders, with a head stylesheet only; the windows come after hydration.
-  { name: "Luna \u89C6\u9891\u9875\u9884\u5907", phase: "start", gm: {}, start: import_chunk_6O6GX5Y7.prepareVideoLuna },
+  { name: "Luna \u89C6\u9891\u9875\u9884\u5907", phase: "start", gm: {}, start: import_chunk_IQEZRQ3N.prepareVideoLuna },
   // The same for 观看历史: Bilibili's page is hidden before it renders.
-  { name: "\u89C2\u770B\u5386\u53F2\u9884\u5907", phase: "start", gm: {}, start: import_chunk_25IULE5Z.prepareWatchHistory },
+  { name: "\u89C2\u770B\u5386\u53F2\u9884\u5907", phase: "start", gm: {}, start: import_chunk_UVWC2GNZ.prepareWatchHistory },
   // The same for UP 空间: Bilibili's page is hidden before it renders.
-  { name: "Luna UP \u7A7A\u95F4\u9884\u5907", phase: "start", gm: {}, start: import_chunk_ZGN7MO47.prepareSpaceLuna },
+  { name: "Luna UP \u7A7A\u95F4\u9884\u5907", phase: "start", gm: {}, start: import_chunk_535I2I5R.prepareSpaceLuna },
   { name: "Atelier \u7A97\u53E3", phase: "start", gm: {}, start: registerLazyAtelierWindow },
   {
     name: "\u97F3\u6548",
     phase: "start",
     gm: {},
     start() {
-      (0, import_chunk_CV4VLZ3Z.startSounds)();
-      const open = () => (0, import_chunk_CV4VLZ3Z.openAtelier)("sounds");
+      (0, import_chunk_2DEKNVLQ.startSounds)();
+      const open = () => (0, import_chunk_2DEKNVLQ.openAtelier)("sounds");
       window.addEventListener("atelier-open-sounds", open);
       if (typeof GM_registerMenuCommand === "function") GM_registerMenuCommand("Bili Atelier \u97F3\u6548\u8BBE\u7F6E", open);
     }
   },
-  { name: "\u672C\u5730\u5173\u6CE8\u5B58\u50A8", phase: "start", gm: {}, start: import_chunk_QAZO2G6P.startLocalFollowingStore },
+  { name: "\u672C\u5730\u5173\u6CE8\u5B58\u50A8", phase: "start", gm: {}, start: import_chunk_XNB6TDTM.startLocalFollowingStore },
   {
     name: "\u4E91\u540C\u6B65",
     phase: "start",
     gm: {},
     start() {
-      (0, import_chunk_RUSWYXQG.startSync)();
-      if (typeof GM_registerMenuCommand === "function") GM_registerMenuCommand("Bili Atelier \u4E91\u540C\u6B65", () => (0, import_chunk_CV4VLZ3Z.openAtelier)("sync"));
+      (0, import_chunk_HITCWYY2.startSync)();
+      if (typeof GM_registerMenuCommand === "function") GM_registerMenuCommand("Bili Atelier \u4E91\u540C\u6B65", () => (0, import_chunk_2DEKNVLQ.openAtelier)("sync"));
     }
   },
-  { name: "\u8BC4\u8BBA\u533A\u5C5E\u5730\u6A21\u5757", phase: "start", enabled: import_chunk_T2TRTINY.config.commentLocation.enabled, start: startCommentLocation },
+  { name: "\u8BC4\u8BBA\u533A\u5C5E\u5730\u6A21\u5757", phase: "start", enabled: import_chunk_GXQB555T.config.commentLocation.enabled, start: startCommentLocation },
   {
     name: "Luna \u89C6\u9891\u9875",
     phase: "page",
     gm: {},
     start() {
-      (0, import_chunk_6O6GX5Y7.registerVideoPageMode)(() => {
+      (0, import_chunk_IQEZRQ3N.registerVideoPageMode)(() => {
         void loadVideoLuna();
       });
-      if ((0, import_chunk_6O6GX5Y7.isLunaVideoLocation)() && (0, import_chunk_6O6GX5Y7.videoLunaEnabled)()) void loadVideoLuna();
+      if ((0, import_chunk_IQEZRQ3N.isLunaVideoLocation)() && (0, import_chunk_IQEZRQ3N.videoLunaEnabled)()) void loadVideoLuna();
     },
-    recover: import_chunk_6O6GX5Y7.showNativePage
+    recover: import_chunk_IQEZRQ3N.showNativePage
   },
   {
     name: "\u89C2\u770B\u5386\u53F2",
     phase: "page",
     gm: {},
     start() {
-      (0, import_chunk_25IULE5Z.registerWatchHistoryMode)();
-      if ((0, import_chunk_25IULE5Z.isHistoryLocation)() && (0, import_chunk_25IULE5Z.historyLunaEnabled)()) void loadWatchHistory();
+      (0, import_chunk_UVWC2GNZ.registerWatchHistoryMode)();
+      if ((0, import_chunk_UVWC2GNZ.isHistoryLocation)() && (0, import_chunk_UVWC2GNZ.historyLunaEnabled)()) void loadWatchHistory();
     },
-    recover: import_chunk_25IULE5Z.showNativeHistory
+    recover: import_chunk_UVWC2GNZ.showNativeHistory
   },
   {
     name: "Luna UP \u7A7A\u95F4",
     phase: "page",
     gm: {},
     start() {
-      (0, import_chunk_ZGN7MO47.registerSpacePageMode)();
-      if ((0, import_chunk_ZGN7MO47.spaceRoute)() && (0, import_chunk_ZGN7MO47.spaceLunaEnabled)()) void loadSpaceLuna();
+      (0, import_chunk_535I2I5R.registerSpacePageMode)();
+      if ((0, import_chunk_535I2I5R.spaceRoute)() && (0, import_chunk_535I2I5R.spaceLunaEnabled)()) void loadSpaceLuna();
     },
-    recover: import_chunk_ZGN7MO47.showNativeSpace
+    recover: import_chunk_535I2I5R.showNativeSpace
   },
   { name: "\u7535\u89C6\u5165\u53E3", phase: "page", gm: {}, start() {
-    (0, import_chunk_CV4VLZ3Z.startBiliThemeSync)();
+    (0, import_chunk_2DEKNVLQ.startBiliThemeSync)();
     startAtelierLauncher();
   } },
   { name: "\u672C\u5730\u5173\u6CE8", phase: "page", gm: {}, start: () => whenHeadExists("\u672C\u5730\u5173\u6CE8", startLocalFollowing) },
-  { name: "\u5DF2\u770B\u6A21\u5757", phase: "page", gm: { missing: "\u5DF2\u770B\u6A21\u5757\u9700\u8981 GM_* \u5B58\u50A8\u6743\u9650\uFF0C\u5F53\u524D\u73AF\u5883\u4E0D\u53EF\u7528\u3002" }, enabled: import_chunk_T2TRTINY.config.viewedMarker.enabled, start: () => whenHeadExists("\u5DF2\u770B\u6A21\u5757", import_chunk_47ZGED4A.startViewedMarker) },
-  { name: "\u5C4F\u853D\u6A21\u5757", phase: "page", gm: { missing: "\u5C4F\u853D\u6A21\u5757\u9700\u8981 GM_* \u5B58\u50A8\u6743\u9650\uFF0C\u5F53\u524D\u73AF\u5883\u4E0D\u53EF\u7528\u3002" }, enabled: import_chunk_T2TRTINY.config.blocker.enabled, start: startBlocker }
+  { name: "\u5DF2\u770B\u6A21\u5757", phase: "page", gm: { missing: "\u5DF2\u770B\u6A21\u5757\u9700\u8981 GM_* \u5B58\u50A8\u6743\u9650\uFF0C\u5F53\u524D\u73AF\u5883\u4E0D\u53EF\u7528\u3002" }, enabled: import_chunk_GXQB555T.config.viewedMarker.enabled, start: () => whenHeadExists("\u5DF2\u770B\u6A21\u5757", import_chunk_7LZRXQYZ.startViewedMarker) },
+  { name: "\u5C4F\u853D\u6A21\u5757", phase: "page", gm: { missing: "\u5C4F\u853D\u6A21\u5757\u9700\u8981 GM_* \u5B58\u50A8\u6743\u9650\uFF0C\u5F53\u524D\u73AF\u5883\u4E0D\u53EF\u7528\u3002" }, enabled: import_chunk_GXQB555T.config.blocker.enabled, start: startBlocker }
 ];
 function startAll(phase) {
   for (const module2 of modules) {
     if (module2.phase !== phase || module2.enabled === false) continue;
     if (module2.gm && !hasGmStorage()) {
-      if (module2.gm.missing) (0, import_chunk_T2TRTINY.warnLog)(module2.gm.missing);
+      if (module2.gm.missing) (0, import_chunk_GXQB555T.warnLog)(module2.gm.missing);
       continue;
     }
     try {
       module2.start();
-      (0, import_chunk_T2TRTINY.debugLog)(`${module2.name} started`);
+      (0, import_chunk_GXQB555T.debugLog)(`${module2.name} started`);
     } catch (error) {
       try {
         module2.recover?.();
       } catch {
       }
-      (0, import_chunk_T2TRTINY.warnLog)(`${module2.name}\u542F\u52A8\u5931\u8D25`, error);
+      (0, import_chunk_GXQB555T.warnLog)(`${module2.name}\u542F\u52A8\u5931\u8D25`, error);
     }
   }
 }
@@ -1746,6 +1830,7 @@ __export(stdin_exports, {
   thumb_up_default: () => thumb_up_default,
   toggleAtelier: () => toggleAtelier,
   toggleBiliNight: () => toggleBiliNight,
+  trackContentVisibility: () => trackContentVisibility,
   uidKey: () => uidKey,
   validKey: () => validKey,
   vh: () => vh,
@@ -2411,8 +2496,36 @@ var moved = (element2, x, y) => {
   return true;
 };
 var skip = /* @__PURE__ */ new Set(["SCRIPT", "STYLE", "TEXTAREA", "INPUT", "SELECT", "OPTION", "svg", "CANVAS"]);
+var crispSkippedAttribute = "data-atelier-cv-skipped";
+var crispVisibleEvent = "atelier-crisp-visible";
+function trackContentVisibility(element2) {
+  element2.addEventListener("contentvisibilityautostatechange", (event) => {
+    const skipped = Boolean(event.skipped);
+    if (skipped) element2.setAttribute(crispSkippedAttribute, "");
+    else if (element2.hasAttribute(crispSkippedAttribute)) {
+      element2.removeAttribute(crispSkippedAttribute);
+      element2.dispatchEvent(new CustomEvent(crispVisibleEvent, { bubbles: true }));
+    }
+  });
+}
+function collectVisibleSpans(container, out) {
+  if (container instanceof Element) {
+    if (container.closest(`[${crispSkippedAttribute}]`)) return;
+    if (container.classList.contains("xp-text")) out.add(container);
+  }
+  const walker = document.createTreeWalker(container, NodeFilter.SHOW_ELEMENT, {
+    acceptNode(node) {
+      const el = node;
+      if (el.hasAttribute(crispSkippedAttribute)) return NodeFilter.FILTER_REJECT;
+      return el.classList.contains("xp-text") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+    }
+  });
+  while (walker.nextNode()) out.add(walker.currentNode);
+}
 function observeCrispText(root, selector, preserveNativeText = false) {
   let queued = false, snapping = 0, disposed = false, active2 = false;
+  let fullScan = false, fullSnap = false;
+  const dirtyRoots = /* @__PURE__ */ new Set(), dirtySpans = /* @__PURE__ */ new Set(), dirtySnapNodes = /* @__PURE__ */ new Set();
   const tree = root instanceof ShadowRoot ? root : root.getRootNode();
   const nativeRuns = preserveNativeText ? /* @__PURE__ */ new WeakSet() : null;
   const wrap = (node) => {
@@ -2426,15 +2539,17 @@ function observeCrispText(root, selector, preserveNativeText = false) {
       nativeRuns?.add(spans[0]);
       node.replaceWith(spans[0]);
       spans[0].appendChild(node);
+      dirtySpans.add(spans[0]);
       return;
     }
     spans.forEach((span, index) => {
       span.textContent = pieces[index];
+      dirtySpans.add(span);
     });
     node.replaceWith(...spans);
   };
   const host = root instanceof ShadowRoot ? root.host : root;
-  const sizes = typeof ResizeObserver === "function" ? new ResizeObserver(() => resnap()) : null;
+  const sizes = typeof ResizeObserver === "function" ? new ResizeObserver(() => resnap(true)) : null;
   const watched = /* @__PURE__ */ new Set();
   const watchAncestors = () => {
     if (!sizes) return;
@@ -2453,13 +2568,34 @@ function observeCrispText(root, selector, preserveNativeText = false) {
   const fullScreenVisibleHost = "#bilibili-player,#bili-atelier-blocker-panel,.atelier-dialog,.vl-menu-host,.vl-dialog,.vl-image-window,.vl-wmp-tip,.xp-tooltip,#bili-atelier-info-log";
   const snap = () => {
     snapping = 0;
-    if (disposed || !active2 || !document?.documentElement || document.hidden) return;
+    const doFull = fullSnap;
+    const pendingSpans = [...dirtySpans], pendingNodes = [...dirtySnapNodes];
+    fullSnap = false;
+    dirtySpans.clear();
+    dirtySnapNodes.clear();
+    if (disposed || !active2 || !document?.documentElement || document.hidden) {
+      if (active2 && !disposed && document?.hidden) {
+        if (doFull) fullSnap = true;
+        else {
+          for (const span of pendingSpans) dirtySpans.add(span);
+          for (const node of pendingNodes) dirtySnapNodes.add(node);
+        }
+      }
+      return;
+    }
     const screen = document.documentElement.getAttribute("data-atelier-screen");
     if ((screen === "web" || screen === "full") && host instanceof Element && !host.closest(fullScreenVisibleHost)) return;
     watchAncestors();
     const dpr = window.devicePixelRatio || 1;
-    const spans = targets().flatMap((target) => [...target.querySelectorAll(".xp-text")]);
-    const moves = spans.map((span) => {
+    const spans = /* @__PURE__ */ new Set();
+    if (doFull) {
+      for (const target of targets()) collectVisibleSpans(target, spans);
+    } else {
+      for (const span of pendingSpans) if (span.isConnected && !span.closest(`[${crispSkippedAttribute}]`)) spans.add(span);
+      for (const node of pendingNodes) if (node.isConnected) collectVisibleSpans(node, spans);
+    }
+    if (!spans.size) return;
+    const moves = [...spans].map((span) => {
       const rects = span.getClientRects();
       if (!rects.length) return null;
       return [span, ...gridOffset(span, rects[rects.length - 1].left, rects[0].top, dpr, zoomOf(span))];
@@ -2471,19 +2607,85 @@ function observeCrispText(root, selector, preserveNativeText = false) {
       span.style.top = `${y}px`;
     }
   };
-  const resnap = () => {
+  const resnap = (all = false) => {
+    if (all) fullSnap = true;
     if (!snapping && !disposed && active2) snapping = window.requestAnimationFrame(snap);
+  };
+  const relevant = (node) => {
+    const element2 = node instanceof Element ? node : node.parentElement;
+    if (!element2) return false;
+    return !selector || !!element2.closest(selector) || node instanceof Element && !!node.querySelector(selector);
+  };
+  const ingestRecords = (records) => {
+    let changed = false;
+    for (const record of records) {
+      if (record.type === "characterData") {
+        if (!relevant(record.target)) continue;
+        const parent = record.target.parentElement;
+        if (parent?.classList.contains("xp-text")) dirtySpans.add(parent);
+        else dirtyRoots.add(record.target);
+        changed = true;
+        continue;
+      }
+      const targetEl = record.target instanceof Element ? record.target : record.target.parentElement;
+      for (const node of record.addedNodes) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          if (!relevant(record.target)) continue;
+          if (targetEl?.classList.contains("xp-text")) dirtySpans.add(targetEl);
+          else dirtyRoots.add(node);
+          changed = true;
+        } else if (node instanceof Element) {
+          if (node.classList.contains("xp-text")) {
+            if (!selector || node.closest(selector)) {
+              dirtySpans.add(node);
+              changed = true;
+            }
+          } else if (relevant(node) || relevant(record.target)) {
+            dirtyRoots.add(node);
+            changed = true;
+          }
+        }
+      }
+      if (record.removedNodes.length > 0 && targetEl && relevant(targetEl)) {
+        dirtySnapNodes.add(targetEl);
+        changed = true;
+      }
+    }
+    return changed;
+  };
+  const collectTextUnder = (node, nodes) => {
+    if (!node.isConnected) return;
+    if (node.nodeType === Node.TEXT_NODE) {
+      nodes.push(node);
+      return;
+    }
+    if (!(node instanceof Element) && !(node instanceof ShadowRoot)) return;
+    if (selector && node instanceof Element && !node.closest(selector)) {
+      for (const match of node.querySelectorAll(selector)) collectTextUnder(match, nodes);
+      return;
+    }
+    const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) nodes.push(walker.currentNode);
   };
   const scan = () => {
     queued = false;
     if (disposed || !active2) return;
+    ingestRecords(observer.takeRecords());
     const nodes = [];
-    for (const target of targets()) {
-      const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
-      while (walker.nextNode()) nodes.push(walker.currentNode);
+    if (fullScan) {
+      fullScan = false;
+      dirtyRoots.clear();
+      for (const target of targets()) collectTextUnder(target, nodes);
+    } else if (dirtyRoots.size) {
+      const pending2 = [...dirtyRoots];
+      dirtyRoots.clear();
+      for (const node of pending2) collectTextUnder(node, nodes);
     }
-    nodes.forEach(wrap);
-    resnap();
+    if (nodes.length) {
+      nodes.forEach(wrap);
+      observer.takeRecords();
+    }
+    if (fullSnap || dirtySpans.size || dirtySnapNodes.size) resnap();
   };
   const schedule = () => {
     if (!queued && !disposed && active2) {
@@ -2491,13 +2693,8 @@ function observeCrispText(root, selector, preserveNativeText = false) {
       queueMicrotask(scan);
     }
   };
-  const relevant = (node) => {
-    const element2 = node instanceof Element ? node : node.parentElement;
-    if (!element2) return false;
-    return !selector || !!element2.closest(selector) || node instanceof Element && !!node.querySelector(selector);
-  };
   const observer = new MutationObserver((records) => {
-    if (records.some((record) => record.type === "characterData" ? relevant(record.target) : [...record.addedNodes, ...record.removedNodes].some((node) => node.nodeType === Node.TEXT_NODE ? relevant(record.target) : relevant(node) || relevant(record.target)))) schedule();
+    if (ingestRecords(records)) schedule();
   });
   const clearSnap = () => {
     for (const target of targets()) for (const span of target.querySelectorAll(".xp-text")) {
@@ -2507,8 +2704,15 @@ function observeCrispText(root, selector, preserveNativeText = false) {
       delete span.dataset.snapY;
     }
   };
+  const onFullResnap = () => resnap(true);
   const onVisible = () => {
-    if (document && !document.hidden) resnap();
+    if (document && !document.hidden) resnap(true);
+  };
+  const onVisibleSubtree = (event) => {
+    const target = event.target;
+    if (!(target instanceof Element) || target.hasAttribute(crispSkippedAttribute)) return;
+    dirtySnapNodes.add(target);
+    resnap();
   };
   const activate = () => {
     if (active2 || disposed) return;
@@ -2516,16 +2720,24 @@ function observeCrispText(root, selector, preserveNativeText = false) {
     ensureCrispFilter(tree instanceof ShadowRoot ? tree : document);
     observer.observe(root, { childList: true, subtree: true, characterData: true });
     watchAncestors();
-    window.addEventListener("resize", resnap);
-    window.addEventListener("atelier-screen-changed", resnap);
+    window.addEventListener("resize", onFullResnap);
+    window.addEventListener("atelier-screen-changed", onFullResnap);
     document.addEventListener("visibilitychange", onVisible);
-    document.fonts?.addEventListener?.("loadingdone", resnap);
+    document.fonts?.addEventListener?.("loadingdone", onFullResnap);
+    root.addEventListener(crispVisibleEvent, onVisibleSubtree);
+    fullScan = true;
+    fullSnap = true;
     scan();
   };
   const deactivate = () => {
     if (!active2) return;
     active2 = false;
     queued = false;
+    fullScan = false;
+    fullSnap = false;
+    dirtyRoots.clear();
+    dirtySpans.clear();
+    dirtySnapNodes.clear();
     if (snapping) {
       window.cancelAnimationFrame?.(snapping);
       snapping = 0;
@@ -2533,10 +2745,11 @@ function observeCrispText(root, selector, preserveNativeText = false) {
     observer.disconnect();
     sizes?.disconnect();
     watched.clear();
-    window.removeEventListener("resize", resnap);
-    window.removeEventListener("atelier-screen-changed", resnap);
+    window.removeEventListener("resize", onFullResnap);
+    window.removeEventListener("atelier-screen-changed", onFullResnap);
     document.removeEventListener("visibilitychange", onVisible);
-    document.fonts?.removeEventListener?.("loadingdone", resnap);
+    document.fonts?.removeEventListener?.("loadingdone", onFullResnap);
+    root.removeEventListener(crispVisibleEvent, onVisibleSubtree);
     clearSnap();
   };
   const syncMode = () => {
@@ -3593,10 +3806,11 @@ ${aeroCheckCss(`.xp-radio,${ui2} input[type=radio]`, true)}
 ${aeroScrollbarCss(ui2)}
 
 /* DWM Aero Glass window frame: genuine aero.msstyles STREAM #971 reflection texture (p40)
-   in screen-space 4:3 fixed coordinates, subtle top specular rim, rounded corners, and tiered blur. */
-.xp-window{box-sizing:border-box;display:flex;flex-direction:column;min-width:0;color:var(--xp-ink);border:1px solid var(--xp-aero-glass-border);border-radius:7px 7px 6px 6px;padding:0 6px 6px;background:var(--xp-dwm-reflect-0,none) 0 0/802px 604px repeat fixed,linear-gradient(180deg,rgba(255,255,255,0.22) 0%,rgba(255,255,255,0.04) 12px,transparent 20px),var(--xp-aero-glass);box-shadow:inset 0 0 0 1px var(--xp-aero-glass-inner),0 6px 20px rgba(0,0,0,0.32),0 1px 4px rgba(0,0,0,0.22);overflow:hidden}
-html[data-atelier-brightness=dark] .xp-window{background:var(--xp-dwm-reflect-0,none) 0 0/802px 604px repeat fixed,linear-gradient(180deg,rgba(255,255,255,0.14) 0%,rgba(255,255,255,0.02) 12px,transparent 20px),var(--xp-aero-glass)}
-.xp-window[data-inactive]{background:var(--xp-dwm-reflect-0,none) 0 0/802px 604px repeat fixed,linear-gradient(180deg,rgba(255,255,255,0.12) 0%,transparent 16px),var(--xp-aero-glass-inactive);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.28),0 3px 10px rgba(0,0,0,0.18)}
+   scrolled with the window to keep GPU-composited scrolling, subtle top specular rim,
+   rounded corners (overflow:clip preserves sticky descendants), and tiered blur. */
+.xp-window{box-sizing:border-box;display:flex;flex-direction:column;min-width:0;color:var(--xp-ink);border:1px solid var(--xp-aero-glass-border);border-radius:7px 7px 6px 6px;padding:0 6px 6px;background:var(--xp-dwm-reflect-0,none) 0 0/802px 604px repeat,linear-gradient(180deg,rgba(255,255,255,0.22) 0%,rgba(255,255,255,0.04) 12px,transparent 20px),var(--xp-aero-glass);box-shadow:inset 0 0 0 1px var(--xp-aero-glass-inner),0 6px 20px rgba(0,0,0,0.32),0 1px 4px rgba(0,0,0,0.22);overflow:clip}
+html[data-atelier-brightness=dark] .xp-window{background:var(--xp-dwm-reflect-0,none) 0 0/802px 604px repeat,linear-gradient(180deg,rgba(255,255,255,0.14) 0%,rgba(255,255,255,0.02) 12px,transparent 20px),var(--xp-aero-glass)}
+.xp-window[data-inactive]{background:var(--xp-dwm-reflect-0,none) 0 0/802px 604px repeat,linear-gradient(180deg,rgba(255,255,255,0.12) 0%,transparent 16px),var(--xp-aero-glass-inactive);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.28),0 3px 10px rgba(0,0,0,0.18)}
 .xp-window>:not(.xp-caption){border-left:1px solid var(--xp-aero-glass-border);border-right:1px solid var(--xp-aero-glass-border)}
 .xp-window>.xp-caption+:not(.xp-caption){border-top:1px solid var(--xp-aero-glass-border)}
 .xp-window>:last-child:not(.xp-caption){border-bottom:1px solid var(--xp-aero-glass-border);border-radius:0 0 2px 2px}
@@ -5767,6 +5981,7 @@ __export(stdin_exports, {
   placeVideoUpAction: () => placeVideoUpAction,
   restoreElement: () => restoreElement,
   setViewedVideo: () => setViewedVideo,
+  setViewedVideos: () => setViewedVideos,
   styleAtelierAction: () => styleAtelierAction,
   toggleBlockedVisibility: () => toggleBlockedVisibility,
   toggleViewedVideo: () => toggleViewedVideo,
@@ -5775,7 +5990,7 @@ __export(stdin_exports, {
   warnLog: () => warnLog
 });
 module.exports = __toCommonJS(stdin_exports);
-var import_chunk_CV4VLZ3Z = require("./core-core-bili-endpoints.js");
+var import_chunk_2DEKNVLQ = require("./core-core-bili-endpoints.js");
 var config = {
   viewedMarker: {
     enabled: true
@@ -5799,7 +6014,7 @@ function warnLog(...args) {
   console.warn("[BiliToolkit]", ...args);
 }
 var viewedMarksChanged = "atelier-viewed-marks-changed";
-var groupOf = (id) => (0, import_chunk_CV4VLZ3Z.isViewedId)(id) ? (0, import_chunk_CV4VLZ3Z.viewedGroup)(id) : "";
+var groupOf = (id) => (0, import_chunk_2DEKNVLQ.isViewedId)(id) ? (0, import_chunk_2DEKNVLQ.viewedGroup)(id) : "";
 function viewedLookup() {
   const groups = /* @__PURE__ */ new Map();
   return (id) => {
@@ -5807,7 +6022,7 @@ function viewedLookup() {
     if (!group) return false;
     let set = groups.get(group);
     if (!set) {
-      const values = (0, import_chunk_CV4VLZ3Z.readViewedGroup)(group, []);
+      const values = (0, import_chunk_2DEKNVLQ.readViewedGroup)(group, []);
       set = new Set(Array.isArray(values) ? values.map(String) : []);
       groups.set(group, set);
     }
@@ -5815,20 +6030,56 @@ function viewedLookup() {
   };
 }
 var isViewedVideo = (id) => viewedLookup()(id);
+function setViewedVideos(ids, viewed) {
+  const byGroup = /* @__PURE__ */ new Map();
+  const seen = /* @__PURE__ */ new Set();
+  for (const id of ids) {
+    if (seen.has(id)) continue;
+    const group = groupOf(id);
+    if (!group) continue;
+    seen.add(id);
+    let list = byGroup.get(group);
+    if (!list) {
+      list = [];
+      byGroup.set(group, list);
+    }
+    list.push(id);
+  }
+  const changedIds = [];
+  for (const [group, groupIds] of byGroup) {
+    const stored = (0, import_chunk_2DEKNVLQ.readViewedGroup)(group, null), values = Array.isArray(stored) ? stored.map(String) : [];
+    const present = new Set(values);
+    if (viewed) {
+      const added = groupIds.filter((id) => !present.has(id));
+      if (!added.length) continue;
+      (0, import_chunk_2DEKNVLQ.writeViewedGroup)(group, [...added.slice().reverse(), ...values]);
+      changedIds.push(...added);
+    } else {
+      const removed = groupIds.filter((id) => present.has(id));
+      if (!removed.length) continue;
+      const drop = new Set(removed);
+      (0, import_chunk_2DEKNVLQ.writeViewedGroup)(group, values.filter((value) => !drop.has(value)));
+      changedIds.push(...removed);
+    }
+  }
+  if (!changedIds.length) return 0;
+  window.dispatchEvent(new CustomEvent(viewedMarksChanged, { detail: { ids: changedIds, viewed } }));
+  return changedIds.length;
+}
 function setViewedVideo(id, viewed) {
   const group = groupOf(id);
   if (!group) return false;
-  const stored = (0, import_chunk_CV4VLZ3Z.readViewedGroup)(group, null), values = Array.isArray(stored) ? stored.map(String) : [];
+  const stored = (0, import_chunk_2DEKNVLQ.readViewedGroup)(group, null), values = Array.isArray(stored) ? stored.map(String) : [];
   const present = values.includes(id);
   if (present === viewed) return false;
-  (0, import_chunk_CV4VLZ3Z.writeViewedGroup)(group, viewed ? [id, ...values] : values.filter((value) => value !== id));
+  (0, import_chunk_2DEKNVLQ.writeViewedGroup)(group, viewed ? [id, ...values] : values.filter((value) => value !== id));
   window.dispatchEvent(new CustomEvent(viewedMarksChanged, { detail: { id, viewed } }));
   return true;
 }
 function toggleViewedVideo(id) {
   const viewed = !isViewedVideo(id), changed = setViewedVideo(id, viewed);
-  (0, import_chunk_CV4VLZ3Z.showInfoLog)((viewed ? "\u5DF2\u6807\u8BB0\u5DF2\u770B\uFF1A" : "\u5DF2\u6807\u8BB0\u672A\u770B\uFF1A") + id, "success");
-  (0, import_chunk_CV4VLZ3Z.sound)("click");
+  (0, import_chunk_2DEKNVLQ.showInfoLog)((viewed ? "\u5DF2\u6807\u8BB0\u5DF2\u770B\uFF1A" : "\u5DF2\u6807\u8BB0\u672A\u770B\uFF1A") + id, "success");
+  (0, import_chunk_2DEKNVLQ.sound)("click");
   return viewed;
 }
 var clearMenuEvents;
@@ -5858,45 +6109,45 @@ function swallowClick(target) {
 }
 function openMenu(items, at) {
   closeMenu();
-  (0, import_chunk_CV4VLZ3Z.ensureLunaTheme)();
+  (0, import_chunk_2DEKNVLQ.ensureLunaTheme)();
   const anchor = at instanceof HTMLElement ? at : null;
   if (anchor) {
     openMenuAnchor = anchor;
     anchor.setAttribute("data-menu-open", "");
     anchor.setAttribute("aria-expanded", "true");
   }
-  const host = (0, import_chunk_CV4VLZ3Z.element)("div", "vl-menu-host");
+  const host = (0, import_chunk_2DEKNVLQ.element)("div", "vl-menu-host");
   host.setAttribute("data-bili-blocker-ui", "true");
-  const menu = host.appendChild((0, import_chunk_CV4VLZ3Z.element)("div", "xp-menu vl-menu"));
+  const menu = host.appendChild((0, import_chunk_2DEKNVLQ.element)("div", "xp-menu vl-menu"));
   menu.setAttribute("role", "menu");
   const buttons = [];
   for (const item of items) {
     if (item === "separator") {
-      menu.append((0, import_chunk_CV4VLZ3Z.element)("div", "xp-menu-separator"));
+      menu.append((0, import_chunk_2DEKNVLQ.element)("div", "xp-menu-separator"));
       continue;
     }
-    const button = menu.appendChild((0, import_chunk_CV4VLZ3Z.element)("button", "xp-menu-item"));
+    const button = menu.appendChild((0, import_chunk_2DEKNVLQ.element)("button", "xp-menu-item"));
     button.type = "button";
     button.setAttribute("role", item.checked === void 0 ? "menuitem" : item.radio ? "menuitemradio" : "menuitemcheckbox");
     if (item.checked !== void 0) button.setAttribute("aria-checked", String(item.checked));
-    button.append((0, import_chunk_CV4VLZ3Z.element)("span", "vl-menu-check", item.checked ? item.radio ? "\u2022" : "\u2713" : ""), (0, import_chunk_CV4VLZ3Z.element)("span", item.bold ? "vl-menu-default" : "", item.label));
+    button.append((0, import_chunk_2DEKNVLQ.element)("span", "vl-menu-check", item.checked ? item.radio ? "\u2022" : "\u2713" : ""), (0, import_chunk_2DEKNVLQ.element)("span", item.bold ? "vl-menu-default" : "", item.label));
     button.disabled = !!item.disabled;
     if (item.title) button.title = item.title;
     button.addEventListener("click", () => {
       closeMenu();
-      (0, import_chunk_CV4VLZ3Z.sound)("click");
+      (0, import_chunk_2DEKNVLQ.sound)("click");
       item.action?.();
     });
     buttons.push(button);
   }
   (document.fullscreenElement ?? document.body).append(host);
   openMenuHost = host;
-  const releasePixels = (0, import_chunk_CV4VLZ3Z.observeCrispText)(menu);
+  const releasePixels = (0, import_chunk_2DEKNVLQ.observeCrispText)(menu);
   const rect = anchor?.getBoundingClientRect(), point = rect ? { x: rect.left, y: rect.bottom } : at;
-  const width = (0, import_chunk_CV4VLZ3Z.screenWidth)(menu), height = (0, import_chunk_CV4VLZ3Z.screenHeight)(menu);
+  const width = (0, import_chunk_2DEKNVLQ.screenWidth)(menu), height = (0, import_chunk_2DEKNVLQ.screenHeight)(menu);
   const across = document.documentElement.clientWidth || innerWidth, down = document.documentElement.clientHeight || innerHeight;
-  (0, import_chunk_CV4VLZ3Z.placeFixed)(menu, { left: Math.max(2, Math.min(point.x, across - width - 2)), top: point.y + height > down - 2 ? Math.max(2, (rect ? rect.top : point.y) - height) : point.y });
-  (0, import_chunk_CV4VLZ3Z.sound)("menu");
+  (0, import_chunk_2DEKNVLQ.placeFixed)(menu, { left: Math.max(2, Math.min(point.x, across - width - 2)), top: point.y + height > down - 2 ? Math.max(2, (rect ? rect.top : point.y) - height) : point.y });
+  (0, import_chunk_2DEKNVLQ.sound)("menu");
   const close = (event) => {
     if (event.type === "pointerdown" && host.contains(event.target)) return;
     if (event.type === "pointerdown" && anchor?.contains(event.target)) swallowClick(anchor);
@@ -5935,7 +6186,7 @@ var WeakRefCtor = globalThis.WeakRef;
 var shadowStyles = /* @__PURE__ */ new Set();
 var listening = false;
 function syncShadowStyles() {
-  const css = (0, import_chunk_CV4VLZ3Z.currentControlCss)();
+  const css = (0, import_chunk_2DEKNVLQ.currentControlCss)();
   for (const ref of shadowStyles) {
     const style = ref.deref();
     if (!style) {
@@ -5946,21 +6197,21 @@ function syncShadowStyles() {
   }
 }
 function ensurePageControls(root = document) {
-  (0, import_chunk_CV4VLZ3Z.ensureLunaTheme)();
+  (0, import_chunk_2DEKNVLQ.ensureLunaTheme)();
   if (!listening) {
     listening = true;
-    window.addEventListener(import_chunk_CV4VLZ3Z.skinDriverChanged, syncShadowStyles);
+    window.addEventListener(import_chunk_2DEKNVLQ.skinDriverChanged, syncShadowStyles);
   }
   if (root instanceof ShadowRoot && !root.querySelector("style[data-atelier-page-controls]")) {
     const style = document.createElement("style");
     style.setAttribute("data-atelier-page-controls", "");
-    style.textContent = (0, import_chunk_CV4VLZ3Z.currentControlCss)();
+    style.textContent = (0, import_chunk_2DEKNVLQ.currentControlCss)();
     root.append(style);
     shadowStyles.add(WeakRefCtor ? new WeakRefCtor(style) : { deref: () => style });
   }
   if (roots.has(root)) return;
   roots.add(root);
-  (0, import_chunk_CV4VLZ3Z.observeCrispText)(root instanceof Document ? root.documentElement : root, ".atelier-control");
+  (0, import_chunk_2DEKNVLQ.observeCrispText)(root instanceof Document ? root.documentElement : root, ".atelier-control");
 }
 function styleAtelierAction(button) {
   button.classList.add("atelier-control");
@@ -6031,7 +6282,7 @@ function applyBlockedVisibility(el) {
 function hideElement(item, decision) {
   const newlyHidden = hideRawElement(item.el, decision);
   if (newlyHidden && decision.ruleKey) {
-    (0, import_chunk_CV4VLZ3Z.recordBlockHistory)(item, decision);
+    (0, import_chunk_2DEKNVLQ.recordBlockHistory)(item, decision);
   }
   debugLog("blocked", item.kind, decision, item);
 }
@@ -6103,8 +6354,8 @@ __export(stdin_exports, {
   testConnection: () => testConnection
 });
 module.exports = __toCommonJS(stdin_exports);
-var import_chunk_QAZO2G6P = require("./core-blocker-content-editor.js");
-var import_chunk_CV4VLZ3Z = require("./core-core-bili-endpoints.js");
+var import_chunk_XNB6TDTM = require("./core-blocker-content-editor.js");
+var import_chunk_2DEKNVLQ = require("./core-core-bili-endpoints.js");
 var backupSchema = "bili-atelier-backup";
 var backupVersion = 1;
 var DAILY_BACKUP_RETENTION = 30;
@@ -6213,10 +6464,10 @@ function applyPcPreferences(prefs) {
   }
 }
 async function buildPcBackupSnapshot(kind, now = /* @__PURE__ */ new Date()) {
-  const lf = (0, import_chunk_QAZO2G6P.localFollowSnapshot)();
+  const lf = (0, import_chunk_XNB6TDTM.localFollowSnapshot)();
   const data = {
-    viewed: (0, import_chunk_CV4VLZ3Z.readViewedStorage)(),
-    blocker: { rules: (0, import_chunk_QAZO2G6P.exportNonEmptyRuleSnapshot)() },
+    viewed: (0, import_chunk_2DEKNVLQ.readViewedStorage)(),
+    blocker: { rules: (0, import_chunk_XNB6TDTM.exportNonEmptyRuleSnapshot)() },
     localFollowing: {
       accounts: lf.accounts.map(({ uid, name, face, addedAt, groupIds }) => ({ uid, name, face, addedAt, groupIds: [...groupIds] })),
       groups: lf.groups.map((g) => g.icon !== void 0 ? { id: g.id, name: g.name, icon: g.icon } : { id: g.id, name: g.name })
@@ -6305,18 +6556,18 @@ function expiredBackupFileNames(backups, platform) {
   ];
 }
 function applyBackupSnapshotToPc(snapshot) {
-  (0, import_chunk_CV4VLZ3Z.writeViewedStorage)(snapshot.data.viewed, "overwrite");
+  (0, import_chunk_2DEKNVLQ.writeViewedStorage)(snapshot.data.viewed, "overwrite");
   if (snapshot.platform === "pc") {
-    (0, import_chunk_QAZO2G6P.importRuleSnapshot)(snapshot.data.blocker.rules, "overwrite");
+    (0, import_chunk_XNB6TDTM.importRuleSnapshot)(snapshot.data.blocker.rules, "overwrite");
     applyPcPreferences(snapshot.data.pcPreferences);
   } else {
     const syncedOnly = {
       precise_uid: snapshot.data.blocker.rules.precise_uid ?? [],
       precise_name: snapshot.data.blocker.rules.precise_name ?? []
     };
-    (0, import_chunk_QAZO2G6P.importRuleSnapshot)(syncedOnly, "overwrite");
+    (0, import_chunk_XNB6TDTM.importRuleSnapshot)(syncedOnly, "overwrite");
   }
-  (0, import_chunk_QAZO2G6P.restoreLocalFollowSnapshot)(snapshot.data.localFollowing);
+  (0, import_chunk_XNB6TDTM.restoreLocalFollowSnapshot)(snapshot.data.localFollowing);
 }
 var B2_AUTH_TTL_MS = 22 * 60 * 60 * 1e3;
 var B2HttpError = class extends Error {
@@ -6570,41 +6821,41 @@ var dedupeFollowOps = (groups) => {
 var localFollowJournal = {
   directory: "local-following-ops",
   async pull(remote, stopped) {
-    const files = await remote.newFiles(new Set((0, import_chunk_QAZO2G6P.localFollowRecords)().map(([id]) => id)), import_chunk_QAZO2G6P.parseLocalFollowBatch, stopped);
-    if (files) (0, import_chunk_QAZO2G6P.mergeLocalFollowOperations)((0, import_chunk_QAZO2G6P.localFollowKnown)(), ...files.map(([, b]) => b.operations));
+    const files = await remote.newFiles(new Set((0, import_chunk_XNB6TDTM.localFollowRecords)().map(([id]) => id)), import_chunk_XNB6TDTM.parseLocalFollowBatch, stopped);
+    if (files) (0, import_chunk_XNB6TDTM.mergeLocalFollowOperations)((0, import_chunk_XNB6TDTM.localFollowKnown)(), ...files.map(([, b]) => b.operations));
     return files;
   },
   apply(files) {
-    (0, import_chunk_QAZO2G6P.mergeRemoteLocalFollow)(files);
+    (0, import_chunk_XNB6TDTM.mergeRemoteLocalFollow)(files);
     const receivedIds = new Set(files.map(([id]) => id));
-    const outbox = (0, import_chunk_QAZO2G6P.readLocalFollowOutbox)();
+    const outbox = (0, import_chunk_XNB6TDTM.readLocalFollowOutbox)();
     if (outbox.length && receivedIds.size) {
       const remaining = [];
       for (const entry of outbox) {
         if (receivedIds.has(entry.id)) {
-          for (const source of entry.sources) (0, import_chunk_QAZO2G6P.markLocalFollowSent)(source);
+          for (const source of entry.sources) (0, import_chunk_XNB6TDTM.markLocalFollowSent)(source);
         } else remaining.push(entry);
       }
-      if (remaining.length !== outbox.length) (0, import_chunk_QAZO2G6P.writeLocalFollowOutbox)(remaining);
+      if (remaining.length !== outbox.length) (0, import_chunk_XNB6TDTM.writeLocalFollowOutbox)(remaining);
     }
   },
   async upload(remote, stopped) {
-    const outbox = (0, import_chunk_QAZO2G6P.readLocalFollowOutbox)();
+    const outbox = (0, import_chunk_XNB6TDTM.readLocalFollowOutbox)();
     while (outbox.length) {
       if (stopped()) return;
       const entry = outbox[0];
       await remote.upload(entry.id, entry.batch);
-      (0, import_chunk_QAZO2G6P.storeConsolidatedLocalFollowBatch)(entry.id, entry.batch, entry.sources);
+      (0, import_chunk_XNB6TDTM.storeConsolidatedLocalFollowBatch)(entry.id, entry.batch, entry.sources);
       outbox.shift();
-      (0, import_chunk_QAZO2G6P.writeLocalFollowOutbox)(outbox);
+      (0, import_chunk_XNB6TDTM.writeLocalFollowOutbox)(outbox);
     }
-    const unsent = (0, import_chunk_QAZO2G6P.localFollowRecords)().filter(([id]) => !(0, import_chunk_QAZO2G6P.localFollowIsSent)(id));
+    const unsent = (0, import_chunk_XNB6TDTM.localFollowRecords)().filter(([id]) => !(0, import_chunk_XNB6TDTM.localFollowIsSent)(id));
     if (!unsent.length) return;
     if (unsent.length === 1) {
       if (stopped()) return;
       const [id, b] = unsent[0];
       await remote.upload(id, b);
-      (0, import_chunk_QAZO2G6P.markLocalFollowSent)(id);
+      (0, import_chunk_XNB6TDTM.markLocalFollowSent)(id);
       return;
     }
     const merged = dedupeFollowOps(unsent.map(([, b]) => b.operations));
@@ -6613,18 +6864,18 @@ var localFollowJournal = {
     for (let i = 0; i < merged.length; i += 1e4) {
       staged.push({
         id: crypto.randomUUID(),
-        batch: (0, import_chunk_QAZO2G6P.localFollowBatch)(merged.slice(i, i + 1e4)),
+        batch: (0, import_chunk_XNB6TDTM.localFollowBatch)(merged.slice(i, i + 1e4)),
         sources: i + 1e4 >= merged.length ? sources : []
       });
     }
-    (0, import_chunk_QAZO2G6P.writeLocalFollowOutbox)(staged);
+    (0, import_chunk_XNB6TDTM.writeLocalFollowOutbox)(staged);
     while (staged.length) {
       if (stopped()) return;
       const entry = staged[0];
       await remote.upload(entry.id, entry.batch);
-      (0, import_chunk_QAZO2G6P.storeConsolidatedLocalFollowBatch)(entry.id, entry.batch, entry.sources);
+      (0, import_chunk_XNB6TDTM.storeConsolidatedLocalFollowBatch)(entry.id, entry.batch, entry.sources);
       staged.shift();
-      (0, import_chunk_QAZO2G6P.writeLocalFollowOutbox)(staged);
+      (0, import_chunk_XNB6TDTM.writeLocalFollowOutbox)(staged);
     }
   },
   async consolidate(remote, activeIds, stopped, options) {
@@ -6632,7 +6883,7 @@ var localFollowJournal = {
     const maxBatchOps = Math.min(1e4, Math.max(100, options.maxBatchOps));
     const maxFiles = Math.max(2, options.maxFilesPerRound ?? 80);
     if (activeIds.length < threshold) return 0;
-    const localMap = new Map((0, import_chunk_QAZO2G6P.localFollowRecords)());
+    const localMap = new Map((0, import_chunk_XNB6TDTM.localFollowRecords)());
     const candidates = [];
     for (const id of activeIds) {
       const b = localMap.get(id);
@@ -6645,13 +6896,13 @@ var localFollowJournal = {
     const merged = dedupeFollowOps(candidates.map(([, b]) => b.operations));
     const packed = [];
     for (let i = 0; i < merged.length; i += maxBatchOps) {
-      packed.push([crypto.randomUUID(), (0, import_chunk_QAZO2G6P.localFollowBatch)(merged.slice(i, i + maxBatchOps))]);
+      packed.push([crypto.randomUUID(), (0, import_chunk_XNB6TDTM.localFollowBatch)(merged.slice(i, i + maxBatchOps))]);
     }
     if (packed.length >= candidates.length) return 0;
     for (const [id, b] of packed) {
       if (stopped()) return 0;
       await remote.upload(id, b);
-      (0, import_chunk_QAZO2G6P.storeConsolidatedLocalFollowBatch)(id, b);
+      (0, import_chunk_XNB6TDTM.storeConsolidatedLocalFollowBatch)(id, b);
     }
     const hidden = /* @__PURE__ */ new Set();
     let cursor = 0;
@@ -6667,14 +6918,14 @@ var localFollowJournal = {
       }
     };
     await Promise.all(Array.from({ length: Math.min(4, candidates.length) }, worker));
-    (0, import_chunk_QAZO2G6P.pruneHiddenLocalFollowKeys)(hidden);
+    (0, import_chunk_XNB6TDTM.pruneHiddenLocalFollowKeys)(hidden);
     return hidden.size;
   },
-  pending: import_chunk_QAZO2G6P.localFollowPending
+  pending: import_chunk_XNB6TDTM.localFollowPending
 };
 var atelierDataSchema = "bili-atelier-data";
 var atelierDataVersion = 1;
-var ruleKeySet = new Set(import_chunk_QAZO2G6P.ruleDefinitions.map((rule) => rule.key));
+var ruleKeySet = new Set(import_chunk_XNB6TDTM.ruleDefinitions.map((rule) => rule.key));
 function splitLegacyBlockerExport(value) {
   const rules = {};
   const legacySettings = {};
@@ -6692,22 +6943,22 @@ function createAtelierDataPackage(input = {}) {
     schema: atelierDataSchema,
     version: atelierDataVersion,
     exportedAt: (/* @__PURE__ */ new Date()).toISOString(),
-    viewed: input.viewed || (0, import_chunk_CV4VLZ3Z.readViewedStorage)(),
+    viewed: input.viewed || (0, import_chunk_2DEKNVLQ.readViewedStorage)(),
     blocker: {
-      rules: input.blockerRules || (0, import_chunk_QAZO2G6P.exportNonEmptyRuleSnapshot)(),
+      rules: input.blockerRules || (0, import_chunk_XNB6TDTM.exportNonEmptyRuleSnapshot)(),
       legacySettings: input.legacySettings
     }
   };
 }
 function exportAtelierDataPackage() {
   return createAtelierDataPackage({
-    viewed: (0, import_chunk_CV4VLZ3Z.readViewedStorage)(),
-    blockerRules: (0, import_chunk_QAZO2G6P.exportNonEmptyRuleSnapshot)()
+    viewed: (0, import_chunk_2DEKNVLQ.readViewedStorage)(),
+    blockerRules: (0, import_chunk_XNB6TDTM.exportNonEmptyRuleSnapshot)()
   });
 }
 function exportViewedDataPackage() {
   return createAtelierDataPackage({
-    viewed: (0, import_chunk_CV4VLZ3Z.readViewedStorage)(),
+    viewed: (0, import_chunk_2DEKNVLQ.readViewedStorage)(),
     blockerRules: {}
   });
 }
@@ -6723,9 +6974,9 @@ function normalizeAtelierDataInput(value) {
       legacySettings: data.blocker?.legacySettings
     });
   }
-  if ((0, import_chunk_CV4VLZ3Z.isLegacyViewedExport)(data)) {
+  if ((0, import_chunk_2DEKNVLQ.isLegacyViewedExport)(data)) {
     return createAtelierDataPackage({
-      viewed: (0, import_chunk_CV4VLZ3Z.normalizeLegacyViewedExport)(data),
+      viewed: (0, import_chunk_2DEKNVLQ.normalizeLegacyViewedExport)(data),
       blockerRules: {},
       legacySettings: {}
     });
@@ -6739,13 +6990,13 @@ function normalizeAtelierDataInput(value) {
 }
 function importAtelierDataInput(value, mode) {
   const normalized = normalizeAtelierDataInput(value);
-  const viewed = (0, import_chunk_CV4VLZ3Z.writeViewedStorage)(normalized.viewed, mode);
-  const rulesResult = (0, import_chunk_QAZO2G6P.importRuleSnapshot)(normalized.blocker.rules, mode);
+  const viewed = (0, import_chunk_2DEKNVLQ.writeViewedStorage)(normalized.viewed, mode);
+  const rulesResult = (0, import_chunk_XNB6TDTM.importRuleSnapshot)(normalized.blocker.rules, mode);
   return {
     status: true,
     res: `\u5BFC\u5165\u5B8C\u6210\uFF1A\u5DF2\u770B ${viewed.items.length} \u6761\uFF1B${rulesResult.res}`,
     viewed,
-    rules: (0, import_chunk_QAZO2G6P.readRuleSnapshot)()
+    rules: (0, import_chunk_XNB6TDTM.readRuleSnapshot)()
   };
 }
 var seedId = (key) => `seed:${key}`;
@@ -6757,7 +7008,7 @@ function parseBatch(value) {
   if (!b || b.schema !== "bili-atelier-sync" || b.version !== 1 || !Array.isArray(b.operations) || b.operations.length > 1e4) throw new Error("\u4E0D\u652F\u6301\u7684\u540C\u6B65\u6570\u636E\u683C\u5F0F\u6216\u7248\u672C");
   const ids = /* @__PURE__ */ new Set();
   for (const o of b.operations) {
-    if (!o || typeof o.key !== "string" || !(0, import_chunk_CV4VLZ3Z.validKey)(o.key) || typeof o.id !== "string" || !(o.id === seedId(o.key) || /^[0-9a-f-]{36}$/.test(o.id)) || typeof o.present !== "boolean" || !Array.isArray(o.parents) || o.parents.some((p) => typeof p !== "string" || p === o.id) || ids.has(o.id) || o.id === seedId(o.key) && (!o.present || o.parents.length !== 0)) throw new Error("\u540C\u6B65\u8BB0\u5F55\u635F\u574F\uFF0C\u672A\u5E94\u7528");
+    if (!o || typeof o.key !== "string" || !(0, import_chunk_2DEKNVLQ.validKey)(o.key) || typeof o.id !== "string" || !(o.id === seedId(o.key) || /^[0-9a-f-]{36}$/.test(o.id)) || typeof o.present !== "boolean" || !Array.isArray(o.parents) || o.parents.some((p) => typeof p !== "string" || p === o.id) || ids.has(o.id) || o.id === seedId(o.key) && (!o.present || o.parents.length !== 0)) throw new Error("\u540C\u6B65\u8BB0\u5F55\u635F\u574F\uFF0C\u672A\u5E94\u7528");
     ids.add(o.id);
   }
   return b;
@@ -6801,7 +7052,7 @@ function materialize(operations) {
 }
 function changes(before, after, known2, uuid) {
   const heads = frontier(known2);
-  return [.../* @__PURE__ */ new Set([...before, ...after])].filter((k) => (0, import_chunk_CV4VLZ3Z.validKey)(k) && before.has(k) !== after.has(k)).map((key) => ({
+  return [.../* @__PURE__ */ new Set([...before, ...after])].filter((k) => (0, import_chunk_2DEKNVLQ.validKey)(k) && before.has(k) !== after.has(k)).map((key) => ({
     id: uuid(),
     key,
     present: after.has(key),
@@ -6811,7 +7062,7 @@ function changes(before, after, known2, uuid) {
 var prefix = "AtelierSync_";
 var recordsPrefix = `${prefix}record_`;
 var outboxKey = `${prefix}outbox`;
-var stores = [import_chunk_CV4VLZ3Z.viewedSyncStore, import_chunk_QAZO2G6P.blockedUserSyncStore];
+var stores = [import_chunk_2DEKNVLQ.viewedSyncStore, import_chunk_XNB6TDTM.blockedUserSyncStore];
 function readOutbox() {
   const raw = GM_getValue(outboxKey, null);
   if (!Array.isArray(raw)) return [];
@@ -7652,7 +7903,7 @@ function downloadBackup() {
   saveJson(viewedJournalBackup(), "atelier-before-sync.json");
 }
 function downloadLocalFollowBackup() {
-  const value = (0, import_chunk_QAZO2G6P.localFollowBackup)();
+  const value = (0, import_chunk_XNB6TDTM.localFollowBackup)();
   if (value == null) throw new Error("\u672C\u5730\u5173\u6CE8\u5C1A\u672A\u9996\u6B21\u5408\u5E76\uFF0C\u5907\u4EFD\u5C06\u5728\u9996\u6B21\u5408\u5E76\u524D\u4FDD\u5B58");
   saveJson(value, "atelier-local-following-before-sync.json");
 }
@@ -7665,7 +7916,7 @@ function startSync() {
     notify();
     schedulePush();
   });
-  (0, import_chunk_QAZO2G6P.onLocalFollowMutation)(() => {
+  (0, import_chunk_XNB6TDTM.onLocalFollowMutation)(() => {
     notify();
     schedulePush();
   });
@@ -7781,9 +8032,9 @@ __export(stdin_exports, {
   ruleMenuItems: () => ruleMenuItems
 });
 module.exports = __toCommonJS(stdin_exports);
-var import_chunk_QAZO2G6P = require("./core-blocker-content-editor.js");
-var import_chunk_T2TRTINY = require("./core-core-config.js");
-var import_chunk_CV4VLZ3Z = require("./core-core-bili-endpoints.js");
+var import_chunk_XNB6TDTM = require("./core-blocker-content-editor.js");
+var import_chunk_GXQB555T = require("./core-core-config.js");
+var import_chunk_2DEKNVLQ = require("./core-core-bili-endpoints.js");
 var targets = /* @__PURE__ */ new WeakMap();
 function webLink(value) {
   if (!value) return "";
@@ -7803,9 +8054,9 @@ function linkMenuItems(value, label = "\u5728\u65B0\u6807\u7B7E\u9875\u4E2D\u625
     { label: "\u590D\u5236\u94FE\u63A5", disabled: !url, action: async () => {
       try {
         await navigator.clipboard.writeText(url);
-        (0, import_chunk_CV4VLZ3Z.showInfoLog)("\u5DF2\u590D\u5236\u94FE\u63A5", "success");
+        (0, import_chunk_2DEKNVLQ.showInfoLog)("\u5DF2\u590D\u5236\u94FE\u63A5", "success");
       } catch {
-        (0, import_chunk_CV4VLZ3Z.showInfoLog)("\u590D\u5236\u94FE\u63A5\u5931\u8D25", "error");
+        (0, import_chunk_2DEKNVLQ.showInfoLog)("\u590D\u5236\u94FE\u63A5\u5931\u8D25", "error");
       }
     } }
   ];
@@ -7814,16 +8065,16 @@ function ruleMenuItems(card, kind, seed) {
   const selection = window.getSelection();
   const selected = selection && card.contains(selection.anchorNode) && card.contains(selection.focusNode) ? selection.toString().trim() : "";
   return [
-    { label: "\u8BBE\u7F6E\u5C4F\u853D\u89C4\u5219", disabled: !import_chunk_T2TRTINY.config.blocker.enabled, action: () => (0, import_chunk_QAZO2G6P.editContentRule)(kind, selected || seed) },
-    { label: "\u7BA1\u7406\u6240\u6709\u5C4F\u853D\u89C4\u5219", disabled: !import_chunk_T2TRTINY.config.blocker.enabled, action: () => (0, import_chunk_QAZO2G6P.manageContentRules)(kind) }
+    { label: "\u8BBE\u7F6E\u5C4F\u853D\u89C4\u5219", disabled: !import_chunk_GXQB555T.config.blocker.enabled, action: () => (0, import_chunk_XNB6TDTM.editContentRule)(kind, selected || seed) },
+    { label: "\u7BA1\u7406\u6240\u6709\u5C4F\u853D\u89C4\u5219", disabled: !import_chunk_GXQB555T.config.blocker.enabled, action: () => (0, import_chunk_XNB6TDTM.manageContentRules)(kind) }
   ];
 }
 function videoActions(value) {
   const url = webLink(value);
   if (!url) return [];
   const path = new URL(url).pathname;
-  const id = (0, import_chunk_CV4VLZ3Z.parseViewedId)(path.match(/\/video\/(BV[0-9A-Za-z]+)/i)?.[1] || path.match(/\/bangumi\/play\/((?:ss|ep)\d+)/)?.[1]);
-  return id ? [{ label: (0, import_chunk_T2TRTINY.isViewedVideo)(id) ? "\u6807\u8BB0\u4E3A\u672A\u770B" : "\u6807\u8BB0\u4E3A\u5DF2\u770B", action: () => (0, import_chunk_T2TRTINY.toggleViewedVideo)(id) }] : [];
+  const id = (0, import_chunk_2DEKNVLQ.parseViewedId)(path.match(/\/video\/(BV[0-9A-Za-z]+)/i)?.[1] || path.match(/\/bangumi\/play\/((?:ss|ep)\d+)/)?.[1]);
+  return id ? [{ label: (0, import_chunk_GXQB555T.isViewedVideo)(id) ? "\u6807\u8BB0\u4E3A\u672A\u770B" : "\u6807\u8BB0\u4E3A\u5DF2\u770B", action: () => (0, import_chunk_GXQB555T.toggleViewedVideo)(id) }] : [];
 }
 function nativeDynamic(card) {
   const fromVue = (el) => el?.__vue__?.$props?.data ?? el?.__vueParentComponent?.props?.data;
@@ -7878,7 +8129,7 @@ function cardRuleMenu(card, kind, seed, url, uid) {
     }
     event.preventDefault();
     event.stopPropagation();
-    (0, import_chunk_T2TRTINY.openMenu)(items, { x: event.clientX, y: event.clientY });
+    (0, import_chunk_GXQB555T.openMenu)(items, { x: event.clientX, y: event.clientY });
   });
   targets.set(card, { kind, seed, url, uid });
 }
@@ -7928,10 +8179,10 @@ var checks = {
   ]
 };
 function readRuleSnapshotWithHistoryAliases() {
-  const rules = (0, import_chunk_QAZO2G6P.readRuleSnapshot)();
+  const rules = (0, import_chunk_XNB6TDTM.readRuleSnapshot)();
   const preciseNameAliases = new Set(rules.precise_name.map((item) => String(item)));
-  for (const entry of (0, import_chunk_CV4VLZ3Z.readBlockHistory)()) {
-    if (entry.kind !== "comment" || entry.uid === void 0 || !entry.name || (0, import_chunk_QAZO2G6P.exactMatch)(rules.precise_uid, entry.uid) === null) {
+  for (const entry of (0, import_chunk_2DEKNVLQ.readBlockHistory)()) {
+    if (entry.kind !== "comment" || entry.uid === void 0 || !entry.name || (0, import_chunk_XNB6TDTM.exactMatch)(rules.precise_uid, entry.uid) === null) {
       continue;
     }
     preciseNameAliases.add(entry.name);
@@ -7943,17 +8194,17 @@ function readRuleSnapshotWithHistoryAliases() {
 }
 function blockUser(uid, name, rules) {
   if (uid !== void 0) {
-    const uidMatch = (0, import_chunk_QAZO2G6P.exactMatch)(rules.precise_uid, uid);
+    const uidMatch = (0, import_chunk_XNB6TDTM.exactMatch)(rules.precise_uid, uid);
     if (uidMatch) {
       return { type: "\u7CBE\u786E UID", matching: uidMatch.matching, ruleKey: "precise_uid", ruleValue: uidMatch.matching };
     }
   }
-  const nameMatch = (0, import_chunk_QAZO2G6P.blockExactFuzzyRegex)(name, {
+  const nameMatch = (0, import_chunk_XNB6TDTM.blockExactFuzzyRegex)(name, {
     exactRules: rules.precise_name,
     fuzzyRules: rules.name,
     regexRules: rules.nameCanonical,
     options: { caseInsensitive: true },
-    onInvalidRegexRule: ({ rule, error }) => (0, import_chunk_T2TRTINY.warnLog)(`\u7528\u6237\u540D\u6B63\u5219\u65E0\u6548\uFF1A${rule}`, error)
+    onInvalidRegexRule: ({ rule, error }) => (0, import_chunk_GXQB555T.warnLog)(`\u7528\u6237\u540D\u6B63\u5219\u65E0\u6548\uFF1A${rule}`, error)
   });
   if (nameMatch) {
     const ruleKey = nameMatch.kind === "exact" ? "precise_name" : nameMatch.kind === "regex" ? "nameCanonical" : "name";
@@ -7964,21 +8215,21 @@ function blockUser(uid, name, rules) {
 function runCheck(check, item, rules) {
   const value = item[check.field];
   if ("exact" in check) {
-    const match2 = value ? (0, import_chunk_QAZO2G6P.exactMatch)(rules[check.exact], value) : null;
+    const match2 = value ? (0, import_chunk_XNB6TDTM.exactMatch)(rules[check.exact], value) : null;
     return match2 && { type: check.label, matching: match2.matching, ruleKey: check.exact, ruleValue: match2.matching };
   }
-  const match = (0, import_chunk_QAZO2G6P.blockExactFuzzyRegex)(value, {
+  const match = (0, import_chunk_XNB6TDTM.blockExactFuzzyRegex)(value, {
     fuzzyRules: rules[check.fuzzy],
     regexRules: rules[check.regex],
     options: { caseInsensitive: true },
-    onInvalidRegexRule: ({ rule, error }) => (0, import_chunk_T2TRTINY.warnLog)(`${check.label}\u6B63\u5219\u65E0\u6548\uFF1A${rule}`, error)
+    onInvalidRegexRule: ({ rule, error }) => (0, import_chunk_GXQB555T.warnLog)(`${check.label}\u6B63\u5219\u65E0\u6548\uFF1A${rule}`, error)
   });
   if (!match) return null;
   const ruleKey = match.kind === "regex" ? check.regex : check.fuzzy;
   return { type: `${check.label}${match.kind}`, matching: match.matching, ruleKey, ruleValue: match.matching };
 }
 function decideBlockableItem(item, rules) {
-  if (item.uid !== void 0 && (0, import_chunk_QAZO2G6P.exactMatch)(rules.precise_uid_white, item.uid) !== null) {
+  if (item.uid !== void 0 && (0, import_chunk_XNB6TDTM.exactMatch)(rules.precise_uid_white, item.uid) !== null) {
     return null;
   }
   const userDecision = blockUser(item.uid, item.name, rules);
@@ -7986,7 +8237,7 @@ function decideBlockableItem(item, rules) {
     return userDecision;
   }
   if (item.kind === "video" || item.kind === "dynamic") {
-    return (0, import_chunk_QAZO2G6P.matchContent)(item.kind, item.parts ?? [{ title: item.title, video: true }, { body: item.content, video: item.kind === "video" }], rules);
+    return (0, import_chunk_XNB6TDTM.matchContent)(item.kind, item.parts ?? [{ title: item.title, video: true }, { body: item.content, video: item.kind === "video" }], rules);
   }
   for (const check of checks[item.kind]) {
     const decision = runCheck(check, item, rules);
@@ -8065,7 +8316,7 @@ var actionsCss = `.${actionClass}{position:absolute;top:4px;right:4px;z-index:20
 .${homeVideoActionClass},.${homeLiveActionClass}{float:right;flex:0 0 auto;margin-left:auto}`;
 function styleCompactButton(button) {
   button.style.marginLeft = "8px";
-  (0, import_chunk_T2TRTINY.styleAtelierAction)(button);
+  (0, import_chunk_GXQB555T.styleAtelierAction)(button);
 }
 function actionButton(className, title = "") {
   const button = document.createElement("button");
@@ -8086,7 +8337,7 @@ function twoClicks(button, act, paint = (confirming) => {
     if (button.dataset.confirmBlock !== "true") {
       button.dataset.confirmBlock = "true";
       paint(true);
-      (0, import_chunk_CV4VLZ3Z.sound)("select");
+      (0, import_chunk_2DEKNVLQ.sound)("select");
       timer = window.setTimeout(() => {
         if (button.dataset.confirmBlock === "true") {
           button.dataset.confirmBlock = "";
@@ -8101,14 +8352,14 @@ function twoClicks(button, act, paint = (confirming) => {
   });
 }
 function applyManualBlockChoices(item, rescan, choices, type = "\u624B\u52A8\u5C4F\u853D", options = {}) {
-  const feedback = options.feedback ?? (0, import_chunk_CV4VLZ3Z.soundTask)();
+  const feedback = options.feedback ?? (0, import_chunk_2DEKNVLQ.soundTask)();
   const hideCurrent = options.hideCurrent !== false;
   const linkedRules = [];
   let firstError = "";
   let added = 0;
   let primaryChoice;
   for (const choice of choices) {
-    const result = (0, import_chunk_QAZO2G6P.addRuleItem)(choice.key, choice.value);
+    const result = (0, import_chunk_XNB6TDTM.addRuleItem)(choice.key, choice.value);
     if (result.status) added++;
     if (result.status || result.res === "\u5DF2\u5B58\u5728\u6B64\u5185\u5BB9") {
       const value = result.status && "value" in result ? result.value : choice.value;
@@ -8128,25 +8379,25 @@ function applyManualBlockChoices(item, rescan, choices, type = "\u624B\u52A8\u5C
       linkedRules
     };
     if (hideCurrent) {
-      (0, import_chunk_T2TRTINY.hideElement)(item, manualDecision);
+      (0, import_chunk_GXQB555T.hideElement)(item, manualDecision);
     } else {
-      (0, import_chunk_CV4VLZ3Z.recordBlockHistory)(item, manualDecision);
+      (0, import_chunk_2DEKNVLQ.recordBlockHistory)(item, manualDecision);
     }
-    (0, import_chunk_CV4VLZ3Z.showInfoLog)(`${type}\uFF1A${(0, import_chunk_QAZO2G6P.shortReadableText)((0, import_chunk_CV4VLZ3Z.summarizeBlockedItem)(item), 36)}`, "success");
+    (0, import_chunk_2DEKNVLQ.showInfoLog)(`${type}\uFF1A${(0, import_chunk_XNB6TDTM.shortReadableText)((0, import_chunk_2DEKNVLQ.summarizeBlockedItem)(item), 36)}`, "success");
     rescan();
     if (hideCurrent) {
-      (0, import_chunk_T2TRTINY.hideElement)(item, manualDecision);
+      (0, import_chunk_GXQB555T.hideElement)(item, manualDecision);
     }
     feedback.finish(added > 0 ? "success" : "click");
     return true;
   }
-  void (0, import_chunk_CV4VLZ3Z.atelierAlert)(firstError || "\u5F53\u524D\u5143\u7D20\u6CA1\u6709\u53EF\u63D0\u53D6\u7684\u5C4F\u853D\u5B57\u6BB5");
+  void (0, import_chunk_2DEKNVLQ.atelierAlert)(firstError || "\u5F53\u524D\u5143\u7D20\u6CA1\u6709\u53EF\u63D0\u53D6\u7684\u5C4F\u853D\u5B57\u6BB5");
   feedback.finish("error");
   return false;
 }
 function alertManualFailure(message) {
-  const feedback = (0, import_chunk_CV4VLZ3Z.soundTask)();
-  void (0, import_chunk_CV4VLZ3Z.atelierAlert)(message);
+  const feedback = (0, import_chunk_2DEKNVLQ.soundTask)();
+  void (0, import_chunk_2DEKNVLQ.atelierAlert)(message);
   feedback.finish("error");
 }
 function blockWith(item, rescan, choices, type, missing, options = {}) {
@@ -8162,8 +8413,8 @@ async function handleManualBlock(item, rescan) {
     alertManualFailure("\u5F53\u524D\u5143\u7D20\u6CA1\u6709\u53EF\u63D0\u53D6\u7684\u5C4F\u853D\u5B57\u6BB5");
     return;
   }
-  const feedback = (0, import_chunk_CV4VLZ3Z.soundTask)();
-  const selected = await (0, import_chunk_CV4VLZ3Z.atelierDialog)({ title: "\u9009\u62E9\u5C4F\u853D\u65B9\u5F0F", message: "\u9009\u62E9\u8981\u5C4F\u853D\u7684\u5B57\u6BB5", choices: choices.map((choice2, index) => ({ value: String(index), label: choice2.label })) });
+  const feedback = (0, import_chunk_2DEKNVLQ.soundTask)();
+  const selected = await (0, import_chunk_2DEKNVLQ.atelierDialog)({ title: "\u9009\u62E9\u5C4F\u853D\u65B9\u5F0F", message: "\u9009\u62E9\u8981\u5C4F\u853D\u7684\u5B57\u6BB5", choices: choices.map((choice2, index) => ({ value: String(index), label: choice2.label })) });
   const choice = selected === null ? void 0 : choices[Number(selected)];
   if (!choice) {
     feedback.finish("cancel");
@@ -8174,7 +8425,7 @@ async function handleManualBlock(item, rescan) {
 function commentUserButton(item, rescan, className, options = {}) {
   const button = actionButton(className);
   twoClicks(button, () => blockWith(item, rescan, getUserBlockChoices(item), "\u624B\u52A8\u5C4F\u853D\u8BC4\u8BBA\u533A\u7528\u6237", "\u5F53\u524D\u8BC4\u8BBA\u6CA1\u6709\u53EF\u63D0\u53D6\u7684\u7528\u6237\u5B57\u6BB5", options));
-  (0, import_chunk_T2TRTINY.styleAtelierAction)(button);
+  (0, import_chunk_GXQB555T.styleAtelierAction)(button);
   return button;
 }
 function createCommentUserBlockButton(item, rescan, className) {
@@ -8194,7 +8445,7 @@ var placements = [
     create: (item, rescan) => {
       const button = actionButton(homeVideoActionClass, item.uid !== void 0 ? `\u5C4F\u853D UP ${item.uid}` : `\u5C4F\u853D UP ${item.name || ""}`);
       twoClicks(button, () => blockWith(item, rescan, getUserBlockChoices(item), "\u624B\u52A8\u5C4F\u853DUP", "\u5F53\u524D\u89C6\u9891\u5361\u7247\u6CA1\u6709\u53EF\u63D0\u53D6\u7684 UP \u5B57\u6BB5"));
-      (0, import_chunk_T2TRTINY.styleAtelierAction)(button);
+      (0, import_chunk_GXQB555T.styleAtelierAction)(button);
       return button;
     },
     place: (item, button) => insertAfterLinkOrAppend(firstIn(item, ".bili-video-card__info--bottom,.bili-video-card__info--owner,.video-card-info,.info,.meta") || item.insertionEl || item.el, button)
@@ -8205,7 +8456,7 @@ var placements = [
     create: (item, rescan) => {
       const button = actionButton(homeLiveActionClass, item.uid !== void 0 ? `\u5C4F\u853D\u76F4\u64AD\u4E3B\u64AD ${item.uid}` : item.name ? `\u5C4F\u853D\u76F4\u64AD\u4E3B\u64AD ${item.name}` : `\u5C4F\u853D\u76F4\u64AD\u95F4 ${item.roomId || ""}`);
       twoClicks(button, () => blockWith(item, rescan, getLiveOwnerBlockChoices(item), "\u624B\u52A8\u5C4F\u853D\u76F4\u64ADUP", "\u5F53\u524D\u76F4\u64AD\u5361\u7247\u6CA1\u6709\u53EF\u63D0\u53D6\u7684\u4E3B\u64AD\u6216\u76F4\u64AD\u95F4\u5B57\u6BB5"));
-      (0, import_chunk_T2TRTINY.styleAtelierAction)(button);
+      (0, import_chunk_GXQB555T.styleAtelierAction)(button);
       return button;
     },
     place: (item, button) => insertAfterLinkOrAppend(firstIn(item, ".bili-live-card__info--bottom,.bili-live-card__info,.bili-video-card__info--bottom,.bili-video-card__info--owner,.live-card__info,.room-card-info,.video-card-info,.info,.meta") || item.insertionEl || item.el, button)
@@ -8231,7 +8482,7 @@ var placements = [
         event.stopPropagation();
         void handleManualBlock(item, rescan);
       });
-      (0, import_chunk_T2TRTINY.styleAtelierAction)(button);
+      (0, import_chunk_GXQB555T.styleAtelierAction)(button);
       return button;
     },
     place: (item, button) => {
@@ -8248,7 +8499,7 @@ function hasManualActionButton(item) {
   );
 }
 function ensureActionButton(item, rescan) {
-  if ((0, import_chunk_T2TRTINY.isHiddenElement)(item.el) || hasManualActionButton(item)) return;
+  if ((0, import_chunk_GXQB555T.isHiddenElement)(item.el) || hasManualActionButton(item)) return;
   const placement = placements.find((candidate) => candidate.applies(item));
   if (!placement) return;
   placement.place(item, placement.create(item, rescan));
@@ -8300,16 +8551,16 @@ function handleOwnerBlock(user, target, rescan) {
 }
 var userKey = (user) => `${user.uid ?? ""}|${user.name ?? ""}`;
 function ownerBlockedRules(user) {
-  const rules = (0, import_chunk_QAZO2G6P.readRuleSnapshot)();
+  const rules = (0, import_chunk_XNB6TDTM.readRuleSnapshot)();
   const blockedRules = [];
   if (user.uid !== void 0) {
-    const uidMatch = (0, import_chunk_QAZO2G6P.exactMatch)(rules.precise_uid, user.uid);
+    const uidMatch = (0, import_chunk_XNB6TDTM.exactMatch)(rules.precise_uid, user.uid);
     if (uidMatch) {
       blockedRules.push({ key: "precise_uid", value: uidMatch.matching });
     }
   }
   if (user.name) {
-    const nameMatch = (0, import_chunk_QAZO2G6P.exactMatch)(rules.precise_name, user.name);
+    const nameMatch = (0, import_chunk_XNB6TDTM.exactMatch)(rules.precise_name, user.name);
     if (nameMatch) {
       blockedRules.push({ key: "precise_name", value: nameMatch.matching });
     }
@@ -8332,16 +8583,16 @@ function handleOwnerUnblock(user, rescan) {
   if (blockedRules.length === 0) {
     return false;
   }
-  const failures = blockedRules.map((rule) => (0, import_chunk_QAZO2G6P.removeRuleItem)(rule.key, rule.value)).filter((result) => !result.status);
+  const failures = blockedRules.map((rule) => (0, import_chunk_XNB6TDTM.removeRuleItem)(rule.key, rule.value)).filter((result) => !result.status);
   if (failures.length > 0) {
     alertManualFailure(String(failures[0].res));
     return false;
   }
-  (0, import_chunk_CV4VLZ3Z.removeHistoryByRules)(blockedRules);
-  (0, import_chunk_CV4VLZ3Z.notifyBlockHistoryChanged)();
-  (0, import_chunk_CV4VLZ3Z.showInfoLog)(`\u5DF2\u89E3\u9664\u5C4F\u853D\uFF1A${user.name || user.uid || "\u5F53\u524DUP"}`, "success");
+  (0, import_chunk_2DEKNVLQ.removeHistoryByRules)(blockedRules);
+  (0, import_chunk_2DEKNVLQ.notifyBlockHistoryChanged)();
+  (0, import_chunk_2DEKNVLQ.showInfoLog)(`\u5DF2\u89E3\u9664\u5C4F\u853D\uFF1A${user.name || user.uid || "\u5F53\u524DUP"}`, "success");
   rescan();
-  (0, import_chunk_CV4VLZ3Z.sound)("success");
+  (0, import_chunk_2DEKNVLQ.sound)("success");
   return true;
 }
 function createOwnerBlockToggle(user, target, rescan, className) {
@@ -8356,15 +8607,15 @@ function createOwnerBlockToggle(user, target, rescan, className) {
   }, paint);
   const follow = () => {
     if (!button.isConnected) {
-      document.removeEventListener(import_chunk_CV4VLZ3Z.historyChangedEvent, follow);
+      document.removeEventListener(import_chunk_2DEKNVLQ.historyChangedEvent, follow);
       window.removeEventListener("atelier-sync-applied", follow);
       return;
     }
     if (button.dataset.confirmBlock !== "true") paint();
   };
-  document.addEventListener(import_chunk_CV4VLZ3Z.historyChangedEvent, follow);
+  document.addEventListener(import_chunk_2DEKNVLQ.historyChangedEvent, follow);
   window.addEventListener("atelier-sync-applied", follow);
-  (0, import_chunk_T2TRTINY.styleAtelierAction)(button);
+  (0, import_chunk_GXQB555T.styleAtelierAction)(button);
   return button;
 }
 function ensureSpaceProfileBlockButton(rescan) {
@@ -8413,7 +8664,7 @@ function ensureProfileBlockButtons(rescan) {
     }
     const existing = searchRoot.querySelector(`.${profileActionClass}`);
     if (existing) {
-      (0, import_chunk_T2TRTINY.placeVideoUpAction)(searchRoot, existing, "block");
+      (0, import_chunk_GXQB555T.placeVideoUpAction)(searchRoot, existing, "block");
       continue;
     }
     const user = extractProfileUser(container);
@@ -8426,15 +8677,15 @@ function ensureProfileBlockButtons(rescan) {
     button.addEventListener("click", (event) => {
       event.preventDefault();
       event.stopPropagation();
-      const feedback = (0, import_chunk_CV4VLZ3Z.soundTask)();
-      const result = user.uid !== void 0 ? (0, import_chunk_QAZO2G6P.addRuleItem)("precise_uid", user.uid) : (0, import_chunk_QAZO2G6P.addRuleItem)("precise_name", user.name);
-      void (0, import_chunk_CV4VLZ3Z.atelierAlert)(String(result.res));
+      const feedback = (0, import_chunk_2DEKNVLQ.soundTask)();
+      const result = user.uid !== void 0 ? (0, import_chunk_XNB6TDTM.addRuleItem)("precise_uid", user.uid) : (0, import_chunk_XNB6TDTM.addRuleItem)("precise_name", user.name);
+      void (0, import_chunk_2DEKNVLQ.atelierAlert)(String(result.res));
       feedback.finish(result.status ? "success" : result.res === "\u5DF2\u5B58\u5728\u6B64\u5185\u5BB9" ? "click" : "error");
       if (result.status) {
         rescan();
       }
     });
-    if ((0, import_chunk_T2TRTINY.placeVideoUpAction)(searchRoot, button, "block")) continue;
+    if ((0, import_chunk_GXQB555T.placeVideoUpAction)(searchRoot, button, "block")) continue;
     insertAfterLinkOrAppend(target, button);
   }
 }
@@ -8443,17 +8694,17 @@ function createUpBlockButton(user, rescan) {
   return button;
 }
 function localHiddenNote(hidden) {
-  return hidden > 0 && (0, import_chunk_CV4VLZ3Z.readUiPreferences)().hiddenCount && !(0, import_chunk_T2TRTINY.isShowingBlocked)() ? ` \xB7 \u672C\u5730\u9690\u85CF ${hidden}` : "";
+  return hidden > 0 && (0, import_chunk_2DEKNVLQ.readUiPreferences)().hiddenCount && !(0, import_chunk_GXQB555T.isShowingBlocked)() ? ` \xB7 \u672C\u5730\u9690\u85CF ${hidden}` : "";
 }
 function onLocalHiddenNoteChange(paint, signal) {
-  window.addEventListener(import_chunk_CV4VLZ3Z.appearanceChanged, paint, { signal });
-  window.addEventListener(import_chunk_T2TRTINY.blockedVisibilityChangedEvent, paint, { signal });
+  window.addEventListener(import_chunk_2DEKNVLQ.appearanceChanged, paint, { signal });
+  window.addEventListener(import_chunk_GXQB555T.blockedVisibilityChangedEvent, paint, { signal });
 }
 var commentTags = /* @__PURE__ */ new Set(["BILI-COMMENT-THREAD-RENDERER", "BILI-COMMENT-REPLY-RENDERER"]);
 var composedParent = (node) => node.parentNode instanceof ShadowRoot ? node.parentNode.host : node.parentNode;
 function hiddenComments(area) {
   let hidden = 0;
-  for (const element of (0, import_chunk_T2TRTINY.concealedElements)()) {
+  for (const element of (0, import_chunk_GXQB555T.concealedElements)()) {
     if (!element.isConnected || !commentTags.has(element.tagName)) continue;
     let inside = false, underHidden = false;
     for (let node = composedParent(element); node; node = composedParent(node)) {
@@ -8461,7 +8712,7 @@ function hiddenComments(area) {
         inside = true;
         break;
       }
-      if (node instanceof HTMLElement && commentTags.has(node.tagName) && (0, import_chunk_T2TRTINY.isHiddenElement)(node)) underHidden = true;
+      if (node instanceof HTMLElement && commentTags.has(node.tagName) && (0, import_chunk_GXQB555T.isHiddenElement)(node)) underHidden = true;
     }
     if (inside && !underHidden) hidden++;
   }
@@ -8570,7 +8821,7 @@ __export(stdin_exports, {
   writeRuleList: () => writeRuleList
 });
 module.exports = __toCommonJS(stdin_exports);
-var import_chunk_CV4VLZ3Z = require("./core-core-bili-endpoints.js");
+var import_chunk_2DEKNVLQ = require("./core-core-bili-endpoints.js");
 var uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 var lexical = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 var validUuid = (value) => typeof value === "string" && value.length === 36 && uuidPattern.test(value);
@@ -9037,7 +9288,7 @@ function pruneHiddenLocalFollowKeys(hiddenIds) {
     }
   }
 }
-var localFollowApiUrl = (value) => (0, import_chunk_CV4VLZ3Z.allowedRead)(import_chunk_CV4VLZ3Z.endpoints.gm, value, "\u65E0\u6548\u7684\u672C\u5730\u5173\u6CE8\u53EA\u8BFB\u63A5\u53E3");
+var localFollowApiUrl = (value) => (0, import_chunk_2DEKNVLQ.allowedRead)(import_chunk_2DEKNVLQ.endpoints.gm, value, "\u65E0\u6548\u7684\u672C\u5730\u5173\u6CE8\u53EA\u8BFB\u63A5\u53E3");
 var localFollowGmRequest = (value, signal) => new Promise((resolve, reject) => {
   const url = localFollowApiUrl(value);
   let done = false, request;
@@ -9068,15 +9319,15 @@ var localFollowGmRequest = (value, signal) => new Promise((resolve, reject) => {
       onload: (response) => {
         try {
           if (response.finalUrl) localFollowApiUrl(response.finalUrl);
-          if (response.status < 200 || response.status >= 300) throw new import_chunk_CV4VLZ3Z.BiliReadError(`\u8BFB\u53D6\u5931\u8D25\uFF1AHTTP ${response.status}`, response.status);
+          if (response.status < 200 || response.status >= 300) throw new import_chunk_2DEKNVLQ.BiliReadError(`\u8BFB\u53D6\u5931\u8D25\uFF1AHTTP ${response.status}`, response.status);
           const raw = JSON.parse(response.responseText);
           finish(void 0, raw);
         } catch (error) {
           finish(error);
         }
       },
-      onerror: () => finish(new import_chunk_CV4VLZ3Z.BiliReadError("\u7F51\u7EDC\u8BFB\u53D6\u5931\u8D25\uFF0C\u8BF7\u624B\u52A8\u91CD\u8BD5")),
-      ontimeout: () => finish(new import_chunk_CV4VLZ3Z.BiliReadError("\u8BFB\u53D6\u8D85\u65F6\uFF0C\u8BF7\u624B\u52A8\u91CD\u8BD5")),
+      onerror: () => finish(new import_chunk_2DEKNVLQ.BiliReadError("\u7F51\u7EDC\u8BFB\u53D6\u5931\u8D25\uFF0C\u8BF7\u624B\u52A8\u91CD\u8BD5")),
+      ontimeout: () => finish(new import_chunk_2DEKNVLQ.BiliReadError("\u8BFB\u53D6\u8D85\u65F6\uFF0C\u8BF7\u624B\u52A8\u91CD\u8BD5")),
       onabort: cancel
     });
   } catch (error) {
@@ -9123,7 +9374,7 @@ function localFollowWbiQuery(params, key, now = Date.now()) {
 function successful(raw) {
   if (!raw || raw.code !== 0 || !raw.data || typeof raw.data !== "object") {
     const code = Number(raw?.code);
-    throw new import_chunk_CV4VLZ3Z.BiliReadError(typeof raw?.message === "string" ? raw.message : "\u63A5\u53E3\u8FD4\u56DE\u65E0\u6548\u8D44\u6599", [412, 429].includes(Math.abs(code)) ? Math.abs(code) : 0);
+    throw new import_chunk_2DEKNVLQ.BiliReadError(typeof raw?.message === "string" ? raw.message : "\u63A5\u53E3\u8FD4\u56DE\u65E0\u6548\u8D44\u6599", [412, 429].includes(Math.abs(code)) ? Math.abs(code) : 0);
   }
   return raw.data;
 }
@@ -9164,7 +9415,7 @@ var LocalFollowApi = class {
         return "";
       }
     }).join("");
-    if (!/^[0-9a-f]{64}$/i.test(pieces)) throw new import_chunk_CV4VLZ3Z.BiliReadError("\u672A\u53D6\u5F97\u516C\u5F00\u7B7E\u540D\u4FE1\u606F", [412, 429].includes(Math.abs(Number(raw?.code))) ? Math.abs(Number(raw.code)) : 0);
+    if (!/^[0-9a-f]{64}$/i.test(pieces)) throw new import_chunk_2DEKNVLQ.BiliReadError("\u672A\u53D6\u5F97\u516C\u5F00\u7B7E\u540D\u4FE1\u606F", [412, 429].includes(Math.abs(Number(raw?.code))) ? Math.abs(Number(raw.code)) : 0);
     this.key = mixin.map((index) => pieces[index]).join("");
     this.keyDay = day;
     return this.key;
@@ -9175,7 +9426,7 @@ var LocalFollowApi = class {
     if (signal.aborted) throw new DOMException("\u68C0\u67E5\u5DF2\u53D6\u6D88", "AbortError");
     const query = localFollowWbiQuery({ host_mid: uid, offset, timezone_offset: String((/* @__PURE__ */ new Date()).getTimezoneOffset()), platform: "web", features: localFollowFeatures, web_location: "333.1387" }, key);
     const data = successful(await this.request(`https://api.bilibili.com/x/polymer/web-dynamic/v1/feed/space?${query}`, signal));
-    if (!Array.isArray(data.items)) throw new import_chunk_CV4VLZ3Z.BiliReadError("\u52A8\u6001\u9875\u683C\u5F0F\u65E0\u6548\uFF0C\u4FDD\u7559\u5DF2\u6709\u8BB0\u5F55");
+    if (!Array.isArray(data.items)) throw new import_chunk_2DEKNVLQ.BiliReadError("\u52A8\u6001\u9875\u683C\u5F0F\u65E0\u6548\uFF0C\u4FDD\u7559\u5DF2\u6709\u8BB0\u5F55");
     return data;
   }
   /** Reads an account-feed page with the page's own parameters. A changed
@@ -9190,7 +9441,7 @@ var LocalFollowApi = class {
       href = `${url.origin}${url.pathname}?${localFollowWbiQuery(params, await this.signingKey(signal))}`;
     }
     const data = successful(await this.request(localFollowApiUrl(href), signal));
-    if (!Array.isArray(data.items)) throw new import_chunk_CV4VLZ3Z.BiliReadError("\u52A8\u6001\u9875\u683C\u5F0F\u65E0\u6548");
+    if (!Array.isArray(data.items)) throw new import_chunk_2DEKNVLQ.BiliReadError("\u52A8\u6001\u9875\u683C\u5F0F\u65E0\u6548");
     return data;
   }
 };
@@ -9393,10 +9644,10 @@ function readRuleList(key) {
   const integer = integerRuleKeys.has(key);
   return normalizeStoredRules(GM_getValue(key, []), integer);
 }
-var syncedRules = { precise_uid: { prefix: "u:", key: import_chunk_CV4VLZ3Z.uidKey }, precise_name: { prefix: "n:", key: import_chunk_CV4VLZ3Z.nameKey } };
+var syncedRules = { precise_uid: { prefix: "u:", key: import_chunk_2DEKNVLQ.uidKey }, precise_name: { prefix: "n:", key: import_chunk_2DEKNVLQ.nameKey } };
 var isSyncedRule = (key) => Object.prototype.hasOwnProperty.call(syncedRules, key);
 var journal;
-var keysOf = (key, values) => new Set(values.map(syncedRules[key].key).filter(import_chunk_CV4VLZ3Z.validKey));
+var keysOf = (key, values) => new Set(values.map(syncedRules[key].key).filter(import_chunk_2DEKNVLQ.validKey));
 function writeRuleList(key, values) {
   const integer = integerRuleKeys.has(key);
   const normalized = normalizeStoredRules(values, integer);
@@ -9408,10 +9659,10 @@ var blockedUserSyncStore = {
   keys: () => /* @__PURE__ */ new Set([...keysOf("precise_uid", readRuleList("precise_uid")), ...keysOf("precise_name", readRuleList("precise_name"))]),
   applySync(desired) {
     const mine = new Set([...desired].filter((key) => key.startsWith("u:") || key.startsWith("n:")));
-    if ((0, import_chunk_CV4VLZ3Z.sameKeys)(mine, blockedUserSyncStore.keys())) return false;
+    if ((0, import_chunk_2DEKNVLQ.sameKeys)(mine, blockedUserSyncStore.keys())) return false;
     for (const key of Object.keys(syncedRules)) {
       const { prefix: prefix2, key: toKey } = syncedRules[key];
-      const local = readRuleList(key).filter((value) => !(0, import_chunk_CV4VLZ3Z.validKey)(toKey(value)));
+      const local = readRuleList(key).filter((value) => !(0, import_chunk_2DEKNVLQ.validKey)(toKey(value)));
       const synced = [...mine].filter((entry) => entry.startsWith(prefix2)).map((entry) => entry.slice(prefix2.length));
       GM_setValue(key, normalizeStoredRules([...local, ...synced], integerRuleKeys.has(key)));
     }
@@ -9494,14 +9745,14 @@ function formatRuleText(values) {
   return values.join("\n");
 }
 function modal(title) {
-  (0, import_chunk_CV4VLZ3Z.ensureLunaTheme)();
-  const dialog = (0, import_chunk_CV4VLZ3Z.element)("dialog", "atelier-dialog xp-window");
+  (0, import_chunk_2DEKNVLQ.ensureLunaTheme)();
+  const dialog = (0, import_chunk_2DEKNVLQ.element)("dialog", "atelier-dialog xp-window");
   dialog.setAttribute("data-bili-blocker-ui", "true");
   dialog.setAttribute("aria-label", title);
-  const header = (0, import_chunk_CV4VLZ3Z.element)("header", "xp-caption");
-  header.append((0, import_chunk_CV4VLZ3Z.element)("h2", "", title));
-  const body = (0, import_chunk_CV4VLZ3Z.element)("div", "atelier-dialog-body");
-  const actions = (0, import_chunk_CV4VLZ3Z.element)("div", "atelier-dialog-actions");
+  const header = (0, import_chunk_2DEKNVLQ.element)("header", "xp-caption");
+  header.append((0, import_chunk_2DEKNVLQ.element)("h2", "", title));
+  const body = (0, import_chunk_2DEKNVLQ.element)("div", "atelier-dialog-body");
+  const actions = (0, import_chunk_2DEKNVLQ.element)("div", "atelier-dialog-actions");
   dialog.append(header, body, actions);
   dialog.addEventListener("close", () => dialog.remove());
   const close = () => {
@@ -9519,13 +9770,13 @@ function modal(title) {
 }
 function editContentRule(scope, seed = "", original, changed) {
   const { body, actions, close } = modal(original ? "\u7F16\u8F91\u5185\u5BB9\u89C4\u5219" : "\u6DFB\u52A0\u5185\u5BB9\u89C4\u5219");
-  const value = (0, import_chunk_CV4VLZ3Z.element)("input");
+  const value = (0, import_chunk_2DEKNVLQ.element)("input");
   value.value = original?.value ?? seed;
-  const label = (0, import_chunk_CV4VLZ3Z.element)("label", "", "\u5339\u914D\u5185\u5BB9 ");
+  const label = (0, import_chunk_2DEKNVLQ.element)("label", "", "\u5339\u914D\u5185\u5BB9 ");
   label.append(value);
   body.append(label);
   function choice(title, choices, selected) {
-    const label2 = (0, import_chunk_CV4VLZ3Z.element)("label", "", title + " "), select = (0, import_chunk_CV4VLZ3Z.element)("select");
+    const label2 = (0, import_chunk_2DEKNVLQ.element)("label", "", title + " "), select = (0, import_chunk_2DEKNVLQ.element)("select");
     for (const [id, name] of Object.entries(choices)) select.add(new Option(String(name), id));
     select.value = selected;
     label2.append(select);
@@ -9537,7 +9788,7 @@ function editContentRule(scope, seed = "", original, changed) {
   const mode = choice("\u65B9\u5F0F", modeNames, original?.mode ?? "keyword");
   const range = choice("\u8303\u56F4", scopeNames, original?.scope ?? scope);
   const fields2 = choice("\u5B57\u6BB5", fieldNames, original?.fields ?? (scope === "dynamic" ? "text" : "title"));
-  const error = (0, import_chunk_CV4VLZ3Z.element)("span");
+  const error = (0, import_chunk_2DEKNVLQ.element)("span");
   error.setAttribute("role", "alert");
   body.append(error);
   function save() {
@@ -9564,12 +9815,12 @@ function editContentRule(scope, seed = "", original, changed) {
         return;
       }
       if (original) removeRuleItem(contentKey(original), original.value);
-      (0, import_chunk_CV4VLZ3Z.notifyAtelierDataChanged)();
+      (0, import_chunk_2DEKNVLQ.notifyAtelierDataChanged)();
       changed?.();
     }
     close();
   }
-  actions.append((0, import_chunk_CV4VLZ3Z.button)("\u4FDD\u5B58", save), (0, import_chunk_CV4VLZ3Z.button)("\u53D6\u6D88", close));
+  actions.append((0, import_chunk_2DEKNVLQ.button)("\u4FDD\u5B58", save), (0, import_chunk_2DEKNVLQ.button)("\u53D6\u6D88", close));
   value.addEventListener("keydown", (event) => {
     if (event.key === "Enter" && !event.isComposing) save();
   });
@@ -9584,14 +9835,14 @@ function manageContentRules(scope) {
     body.replaceChildren();
     for (const group of contentGroups) for (const pattern of readRuleList(group.key)) {
       const rule = { ...group, value: String(pattern) };
-      const row = (0, import_chunk_CV4VLZ3Z.element)("div", "luna-rule-row");
+      const row = (0, import_chunk_2DEKNVLQ.element)("div", "luna-rule-row");
       row.append(
-        (0, import_chunk_CV4VLZ3Z.element)("strong", "", rule.value),
-        (0, import_chunk_CV4VLZ3Z.element)("div", "", [modeNames[rule.mode], scopeNames[rule.scope], fieldNames[rule.fields]].join(" \xB7 ")),
-        (0, import_chunk_CV4VLZ3Z.button)("\u7F16\u8F91", () => editContentRule(scope, "", rule, draw)),
-        (0, import_chunk_CV4VLZ3Z.button)("\u5220\u9664", () => {
+        (0, import_chunk_2DEKNVLQ.element)("strong", "", rule.value),
+        (0, import_chunk_2DEKNVLQ.element)("div", "", [modeNames[rule.mode], scopeNames[rule.scope], fieldNames[rule.fields]].join(" \xB7 ")),
+        (0, import_chunk_2DEKNVLQ.button)("\u7F16\u8F91", () => editContentRule(scope, "", rule, draw)),
+        (0, import_chunk_2DEKNVLQ.button)("\u5220\u9664", () => {
           removeRuleItem(group.key, rule.value);
-          (0, import_chunk_CV4VLZ3Z.notifyAtelierDataChanged)();
+          (0, import_chunk_2DEKNVLQ.notifyAtelierDataChanged)();
           draw();
         })
       );
@@ -9600,7 +9851,7 @@ function manageContentRules(scope) {
     if (!body.childElementCount) body.textContent = "\u6682\u65E0\u5185\u5BB9\u89C4\u5219";
   }
   draw();
-  actions.append((0, import_chunk_CV4VLZ3Z.button)("\u6DFB\u52A0\u89C4\u5219", () => editContentRule(scope, "", void 0, draw)), (0, import_chunk_CV4VLZ3Z.button)("\u5173\u95ED", close));
+  actions.append((0, import_chunk_2DEKNVLQ.button)("\u6DFB\u52A0\u89C4\u5219", () => editContentRule(scope, "", void 0, draw)), (0, import_chunk_2DEKNVLQ.button)("\u5173\u95ED", close));
 }
 var userRuleKeys = /* @__PURE__ */ new Set(["precise_uid", "precise_name", "name", "nameCanonical"]);
 function formatHistoryTime(timestamp) {
@@ -9750,24 +10001,24 @@ function renderHistoryPanel(panel, rescan) {
   refreshButton.textContent = "\u5237\u65B0";
   refreshButton.addEventListener("click", () => {
     renderHistoryPanel(panel, rescan);
-    (0, import_chunk_CV4VLZ3Z.sound)("click");
+    (0, import_chunk_2DEKNVLQ.sound)("click");
   });
   headerActions.appendChild(refreshButton);
   const clearButton = document.createElement("button");
   clearButton.type = "button";
   clearButton.textContent = "\u6E05\u7A7A";
   clearButton.addEventListener("click", () => {
-    const changed = (0, import_chunk_CV4VLZ3Z.readBlockHistory)().length > 0;
-    (0, import_chunk_CV4VLZ3Z.writeBlockHistory)([]);
+    const changed = (0, import_chunk_2DEKNVLQ.readBlockHistory)().length > 0;
+    (0, import_chunk_2DEKNVLQ.writeBlockHistory)([]);
     renderHistoryPanel(panel, rescan);
-    (0, import_chunk_CV4VLZ3Z.sound)(changed ? "delete" : "click");
+    (0, import_chunk_2DEKNVLQ.sound)(changed ? "delete" : "click");
   });
   headerActions.appendChild(clearButton);
   header.appendChild(headerActions);
   panel.appendChild(header);
   const body = document.createElement("div");
   body.className = "bili-blocker-history-body";
-  const history = (0, import_chunk_CV4VLZ3Z.readBlockHistory)();
+  const history = (0, import_chunk_2DEKNVLQ.readBlockHistory)();
   if (history.length === 0) {
     appendText(body, "div", "bili-blocker-history-empty", "\u8FD8\u6CA1\u6709\u5C4F\u853D\u8BB0\u5F55");
     panel.appendChild(body);
@@ -9788,22 +10039,22 @@ function renderHistoryPanel(panel, rescan) {
     footer.className = "bili-blocker-history-footer";
     const unblockButton = document.createElement("button");
     unblockButton.type = "button";
-    const removableRules = (0, import_chunk_CV4VLZ3Z.entryRuleReferences)(entry);
+    const removableRules = (0, import_chunk_2DEKNVLQ.entryRuleReferences)(entry);
     if (removableRules.length > 0) {
       unblockButton.textContent = "\u89E3\u9664";
       unblockButton.addEventListener("click", () => {
-        const feedback = (0, import_chunk_CV4VLZ3Z.soundTask)(void 0, () => panel.isConnected && !panel.hidden);
+        const feedback = (0, import_chunk_2DEKNVLQ.soundTask)(void 0, () => panel.isConnected && !panel.hidden);
         const results = removableRules.map((rule) => removeRuleItem(rule.key, rule.value));
         const failures = results.filter((result) => !result.status && result.res !== "\u89C4\u5219\u4E0D\u5B58\u5728");
         if (failures.length === 0) {
-          (0, import_chunk_CV4VLZ3Z.removeHistoryByRules)(removableRules);
-          (0, import_chunk_CV4VLZ3Z.showInfoLog)(`\u5DF2\u89E3\u9664\u5C4F\u853D\uFF1A${historyEntrySummary(entry)}`, "success");
+          (0, import_chunk_2DEKNVLQ.removeHistoryByRules)(removableRules);
+          (0, import_chunk_2DEKNVLQ.showInfoLog)(`\u5DF2\u89E3\u9664\u5C4F\u853D\uFF1A${historyEntrySummary(entry)}`, "success");
           rescan();
           renderHistoryPanel(panel, rescan);
           feedback.finish(results.some((result) => result.status) ? "success" : "click");
           return;
         }
-        void (0, import_chunk_CV4VLZ3Z.atelierAlert)(String(failures[0].res));
+        void (0, import_chunk_2DEKNVLQ.atelierAlert)(String(failures[0].res));
         feedback.finish("error");
       });
     } else {
@@ -9845,8 +10096,8 @@ __export(stdin_exports, {
   sortLocalFollows: () => sortLocalFollows
 });
 module.exports = __toCommonJS(stdin_exports);
-var import_chunk_QAZO2G6P = require("./core-blocker-content-editor.js");
-var import_chunk_CV4VLZ3Z = require("./core-core-bili-endpoints.js");
+var import_chunk_XNB6TDTM = require("./core-blocker-content-editor.js");
+var import_chunk_2DEKNVLQ = require("./core-core-bili-endpoints.js");
 var localReadLimit = 32;
 var localReadTimeout = 8e3;
 var LocalReadTimeout = class extends Error {
@@ -9909,17 +10160,17 @@ var kinds = {
 function observeLocalFollowDynamics(raw, onlyUid) {
   const data = raw;
   if (!data || !Array.isArray(data.items)) return;
-  const followed = new Set((0, import_chunk_QAZO2G6P.localFollowSnapshot)().accounts.map((account) => account.uid));
+  const followed = new Set((0, import_chunk_XNB6TDTM.localFollowSnapshot)().accounts.map((account) => account.uid));
   const updates = /* @__PURE__ */ new Map();
   for (const item of data.items) {
     const kind = kinds[item?.type], author = item?.modules?.module_author;
-    const uid = (0, import_chunk_QAZO2G6P.normalizeLocalUid)(author?.mid), seconds = Number(author?.pub_ts);
+    const uid = (0, import_chunk_XNB6TDTM.normalizeLocalUid)(author?.mid), seconds = Number(author?.pub_ts);
     if (!kind || !uid || onlyUid && uid !== onlyUid || !followed.has(uid) || !Number.isSafeInteger(seconds) || seconds <= 0 || !Number.isSafeInteger(seconds * 1e3)) continue;
     const record = updates.get(uid) ?? {};
     record[kind] = Math.max(record[kind] ?? 0, seconds * 1e3);
     updates.set(uid, record);
   }
-  for (const [uid, record] of updates) (0, import_chunk_QAZO2G6P.writeLocalFollowCache)(uid, { updates: record });
+  for (const [uid, record] of updates) (0, import_chunk_XNB6TDTM.writeLocalFollowCache)(uid, { updates: record });
 }
 function latestLocalFollowUpdate(cache, types) {
   const times = types.map((kind) => cache.updates?.[kind]).filter((value) => Number.isSafeInteger(value) && value > 0);
@@ -9927,7 +10178,7 @@ function latestLocalFollowUpdate(cache, types) {
 }
 var names = new Intl.Collator("zh-CN-u-co-pinyin", { sensitivity: "base", numeric: true });
 function sortLocalFollows(accounts, sort, ascending, types, query = "") {
-  const caches = new Map(accounts.map((account) => [account.uid, (0, import_chunk_QAZO2G6P.readLocalFollowCache)(account.uid)]));
+  const caches = new Map(accounts.map((account) => [account.uid, (0, import_chunk_XNB6TDTM.readLocalFollowCache)(account.uid)]));
   const term = query.trim().toLocaleLowerCase();
   const name = (account) => caches.get(account.uid)?.name || account.name;
   const value = (account) => sort === "added" ? account.addedAt : sort === "viewed" ? caches.get(account.uid)?.viewedAt : latestLocalFollowUpdate(caches.get(account.uid), types);
@@ -9942,7 +10193,7 @@ function sortLocalFollows(accounts, sort, ascending, types, query = "") {
   });
 }
 var LocalFollowChecker = class {
-  constructor(api = new import_chunk_QAZO2G6P.LocalFollowApi(), changed = () => {
+  constructor(api = new import_chunk_XNB6TDTM.LocalFollowApi(), changed = () => {
   }, limits = {}) {
     this.api = api;
     this.changed = changed;
@@ -9955,7 +10206,7 @@ var LocalFollowChecker = class {
   async check(uids) {
     if (this.state.running) return "skipped";
     const abort = this.abort = new AbortController();
-    const queue = [...new Set(uids)].filter((uid) => (0, import_chunk_QAZO2G6P.normalizeLocalUid)(uid));
+    const queue = [...new Set(uids)].filter((uid) => (0, import_chunk_XNB6TDTM.normalizeLocalUid)(uid));
     this.state = { running: true, total: queue.length, completed: 0, failed: 0, message: "\u6B63\u5728\u540C\u65F6\u8BFB\u53D6\u5404\u8D26\u53F7\u539F\u59CB\u52A8\u6001\u7B2C\u4E00\u9875" };
     this.changed(this.state);
     try {
@@ -9964,20 +10215,20 @@ var LocalFollowChecker = class {
         keys: queue,
         batch: abort.signal,
         // Removed accounts need no request; no implicit re-add.
-        read: async (uid, signal) => (0, import_chunk_QAZO2G6P.localFollowSnapshot)().accounts.some((account) => account.uid === uid) ? await this.api.dynamic(uid, signal) : null,
+        read: async (uid, signal) => (0, import_chunk_XNB6TDTM.localFollowSnapshot)().accounts.some((account) => account.uid === uid) ? await this.api.dynamic(uid, signal) : null,
         onValue: (uid, raw) => {
           if (!raw) return;
           observeLocalFollowDynamics(raw, uid);
-          (0, import_chunk_QAZO2G6P.writeLocalFollowCache)(uid, { checkedAt: Date.now(), checkError: "" });
+          (0, import_chunk_XNB6TDTM.writeLocalFollowCache)(uid, { checkedAt: Date.now(), checkError: "" });
           this.state.completed++;
           this.changed(this.state);
         },
         onError: (uid, error) => {
           this.state.failed++;
           const message = error instanceof Error ? error.message : "\u8BFB\u53D6\u5931\u8D25";
-          (0, import_chunk_QAZO2G6P.writeLocalFollowCache)(uid, { checkError: message });
+          (0, import_chunk_XNB6TDTM.writeLocalFollowCache)(uid, { checkError: message });
           this.changed(this.state);
-          if (error instanceof import_chunk_CV4VLZ3Z.BiliReadError && error.stopsBatch) {
+          if (error instanceof import_chunk_2DEKNVLQ.BiliReadError && error.stopsBatch) {
             this.state.message = `${message}\uFF1B\u5DF2\u505C\u6B62\u6574\u6279\uFF0C\u8BF7\u7A0D\u540E\u624B\u52A8\u68C0\u67E5`;
             return true;
           }
@@ -10035,7 +10286,7 @@ __export(stdin_exports, {
   writeUploadViewMode: () => writeUploadViewMode
 });
 module.exports = __toCommonJS(stdin_exports);
-var import_chunk_CV4VLZ3Z = require("./core-core-bili-endpoints.js");
+var import_chunk_2DEKNVLQ = require("./core-core-bili-endpoints.js");
 var spaceLunaKey = "BiliAtelier_SpaceLuna";
 var spaceAttribute = "data-atelier-space";
 var spaceFoldKey = "BiliAtelier_SpaceWindows";
@@ -10071,7 +10322,7 @@ var hideCss = `html[${spaceAttribute}=drawn] #app{display:none!important}`;
 function prepareSpaceLuna() {
   if (typeof GM_getValue !== "function" || !spaceRoute() || !spaceLunaEnabled()) return false;
   document.documentElement.setAttribute(spaceAttribute, "drawn");
-  (0, import_chunk_CV4VLZ3Z.prepareLunaHeader)();
+  (0, import_chunk_2DEKNVLQ.prepareLunaHeader)();
   if (!document.getElementById("atelier-space-hide")) {
     const style = document.createElement("style");
     style.id = "atelier-space-hide";
@@ -10086,12 +10337,12 @@ function showNativeSpace() {
   document.getElementById("atelier-space")?.remove();
 }
 function readSpaceFolded(name, fallback = false) {
-  const stored = typeof GM_getValue === "function" ? GM_getValue((0, import_chunk_CV4VLZ3Z.skinStorageKey)(spaceFoldKey), {}) : {};
+  const stored = typeof GM_getValue === "function" ? GM_getValue((0, import_chunk_2DEKNVLQ.skinStorageKey)(spaceFoldKey), {}) : {};
   return typeof stored?.[name] === "boolean" ? stored[name] : fallback;
 }
 function writeSpaceFolded(name, folded) {
   if (typeof GM_setValue !== "function") return;
-  const key = (0, import_chunk_CV4VLZ3Z.skinStorageKey)(spaceFoldKey);
+  const key = (0, import_chunk_2DEKNVLQ.skinStorageKey)(spaceFoldKey);
   GM_setValue(key, { ...GM_getValue(key, {}) ?? {}, [name]: folded });
 }
 function readUploadViewMode() {
@@ -10114,7 +10365,7 @@ function writeSpaceMaxCols(cols) {
 }
 function registerSpacePageMode() {
   if (!spaceRoute()) return;
-  (0, import_chunk_CV4VLZ3Z.registerPageMode)({
+  (0, import_chunk_2DEKNVLQ.registerPageMode)({
     native: () => document.documentElement.getAttribute(spaceAttribute) !== "drawn",
     setNative: (native) => {
       setSpaceLunaEnabled(!native);
@@ -10172,7 +10423,7 @@ __export(stdin_exports, {
   videoLunaKey: () => videoLunaKey
 });
 module.exports = __toCommonJS(stdin_exports);
-var import_chunk_CV4VLZ3Z = require("./core-core-bili-endpoints.js");
+var import_chunk_2DEKNVLQ = require("./core-core-bili-endpoints.js");
 var videoLunaKey = "BiliAtelier_VideoLuna";
 var key = videoLunaKey;
 function videoLunaEnabled() {
@@ -10226,7 +10477,7 @@ function showNativeArea(area) {
 var on = `html[${videoAttribute}=luna]`;
 var unless = (area) => `${on}:not([${nativeAttribute}~=${area}])`;
 function wallpaperCss(brightness, resource) {
-  const url = (0, import_chunk_CV4VLZ3Z.readCachedResourceUrl)(resource);
+  const url = (0, import_chunk_2DEKNVLQ.readCachedResourceUrl)(resource);
   if (!url) return "";
   const desktop = `${on}:not([data-atelier-skin=aero])[data-atelier-brightness=${brightness}]:not([data-atelier-screen=web],[data-atelier-screen=full])`;
   return `
@@ -10236,8 +10487,8 @@ ${desktop} #__next .home-container>.main-container{background:transparent!import
 }
 function aeroWallpaperCss() {
   const desktop = (brightness) => `${on}[data-atelier-skin=aero][data-atelier-brightness=${brightness}]:not([data-atelier-screen=web],[data-atelier-screen=full])`;
-  const lightUrl = (0, import_chunk_CV4VLZ3Z.readCachedResourceUrl)("atelier_harmony_jpg");
-  const darkUrl = (0, import_chunk_CV4VLZ3Z.readCachedResourceUrl)("atelier_harmony_night_jpg");
+  const lightUrl = (0, import_chunk_2DEKNVLQ.readCachedResourceUrl)("atelier_harmony_jpg");
+  const darkUrl = (0, import_chunk_2DEKNVLQ.readCachedResourceUrl)("atelier_harmony_night_jpg");
   const lightBg = lightUrl ? `url("${lightUrl}") center / cover no-repeat fixed` : "radial-gradient(ellipse 90% 75% at 22% 85%,#1b6ed6 0%,#2d96ec 34%,#7ecbf7 68%,#dcf2fe 100%) fixed";
   const darkBg = darkUrl ? `url("${darkUrl}") center / cover no-repeat fixed` : "radial-gradient(ellipse 90% 75% at 24% 85%,#0c3259 0%,#12466e 34%,#182940 70%,#0c111a 100%) fixed";
   return `
@@ -10260,7 +10511,7 @@ ${on} :is(.left-container>.ad-report,.video-pod-above-modules__inner>:not(#danmu
 function prepareVideoLuna() {
   if (typeof GM_getValue !== "function" || !isLunaVideoLocation() || !videoLunaEnabled()) return false;
   document.documentElement.setAttribute(videoAttribute, "luna");
-  (0, import_chunk_CV4VLZ3Z.prepareLunaHeader)();
+  (0, import_chunk_2DEKNVLQ.prepareLunaHeader)();
   if (!document.getElementById("atelier-video-hide")) {
     const style = document.createElement("style");
     style.id = "atelier-video-hide";
@@ -10284,7 +10535,7 @@ function setPbpShown(shown) {
 }
 function registerVideoPageMode(mount) {
   if (!isLunaVideoLocation()) return;
-  (0, import_chunk_CV4VLZ3Z.registerPageMode)({
+  (0, import_chunk_2DEKNVLQ.registerPageMode)({
     native: () => document.documentElement.getAttribute(videoAttribute) !== "luna",
     setNative: (native) => {
       setVideoLunaEnabled(!native);
@@ -10295,7 +10546,7 @@ function registerVideoPageMode(mount) {
       prepareVideoLuna();
       if (mount) {
         mount();
-        (0, import_chunk_CV4VLZ3Z.notifyPageModeChanged)();
+        (0, import_chunk_2DEKNVLQ.notifyPageModeChanged)();
       } else location.reload();
     }
   });
@@ -10325,9 +10576,9 @@ __export(stdin_exports, {
   startViewedMarker: () => startViewedMarker
 });
 module.exports = __toCommonJS(stdin_exports);
-var import_chunk_T2TRTINY = require("./core-core-config.js");
-var import_chunk_CV4VLZ3Z = require("./core-core-bili-endpoints.js");
-var firstLink = (host) => (0, import_chunk_CV4VLZ3Z.viewedIdFromHref)(host.querySelector("a[href]")?.getAttribute("href"));
+var import_chunk_GXQB555T = require("./core-core-config.js");
+var import_chunk_2DEKNVLQ = require("./core-core-bili-endpoints.js");
+var firstLink = (host) => (0, import_chunk_2DEKNVLQ.viewedIdFromHref)(host.querySelector("a[href]")?.getAttribute("href"));
 var firstImage = (host) => host.querySelector("img");
 var card = (hosts, outermost = false) => ({ hosts, outermost, id: firstLink, cover: firstImage });
 var beforeTitle = (title) => (host, button) => {
@@ -10340,20 +10591,20 @@ var pageState = () => (typeof unsafeWindow !== "undefined" ? unsafeWindow : wind
 var pathBvid = () => /^\/video\/(BV1[0-9A-Za-z]{9})/i.exec(location.pathname)?.[1] ?? "";
 var playingBvid = () => {
   const bvid = pageState()?.bvid;
-  return (0, import_chunk_CV4VLZ3Z.isBvid)(bvid) ? bvid : pathBvid();
+  return (0, import_chunk_2DEKNVLQ.isBvid)(bvid) ? bvid : pathBvid();
 };
 function playingId() {
   const state = pageState();
-  if (!(0, import_chunk_CV4VLZ3Z.isBvid)(state?.bvid)) return (0, import_chunk_CV4VLZ3Z.viewedIdFromBvid)(pathBvid());
-  return (0, import_chunk_CV4VLZ3Z.viewedIdFromBvid)(state.bvid, Number(state.videoData?.videos) > 1 ? Number(state.p) || 1 : void 0);
+  if (!(0, import_chunk_2DEKNVLQ.isBvid)(state?.bvid)) return (0, import_chunk_2DEKNVLQ.viewedIdFromBvid)(pathBvid());
+  return (0, import_chunk_2DEKNVLQ.viewedIdFromBvid)(state.bvid, Number(state.videoData?.videos) > 1 ? Number(state.p) || 1 : void 0);
 }
 function partId(bvid, row, list, rows) {
   const index = list ? [...list.querySelectorAll(rows)].indexOf(row) : -1;
-  return bvid && index >= 0 ? (0, import_chunk_CV4VLZ3Z.viewedIdFromBvid)(bvid, index + 1) : "";
+  return bvid && index >= 0 ? (0, import_chunk_2DEKNVLQ.viewedIdFromBvid)(bvid, index + 1) : "";
 }
 function collectionBvid(item) {
   const key = item?.getAttribute("data-key");
-  if ((0, import_chunk_CV4VLZ3Z.isBvid)(key)) return key;
+  if ((0, import_chunk_2DEKNVLQ.isBvid)(key)) return key;
   return /\/video\/(BV1[0-9A-Za-z]{9})/i.exec(item?.querySelector('a[href*="/video/BV"]')?.getAttribute("href") ?? "")?.[1] ?? "";
 }
 var mainVideo = {
@@ -10366,8 +10617,8 @@ var mainVideo = {
 };
 var recommendations = card(".card-box .pic-box");
 var collection = [
-  { hosts: ".pod-item .cover", id: (host) => (0, import_chunk_CV4VLZ3Z.viewedIdFromBvid)(collectionBvid(host.closest(".pod-item"))), cover: firstImage },
-  { hosts: ".pod-item", id: (host) => host.querySelector(".cover") ? "" : (0, import_chunk_CV4VLZ3Z.viewedIdFromBvid)(collectionBvid(host)), inline: beforeTitle(".title") },
+  { hosts: ".pod-item .cover", id: (host) => (0, import_chunk_2DEKNVLQ.viewedIdFromBvid)(collectionBvid(host.closest(".pod-item"))), cover: firstImage },
+  { hosts: ".pod-item", id: (host) => host.querySelector(".cover") ? "" : (0, import_chunk_2DEKNVLQ.viewedIdFromBvid)(collectionBvid(host)), inline: beforeTitle(".title") },
   { hosts: ".pod-item .page-item", id: (host) => partId(collectionBvid(host.closest(".pod-item")), host, host.parentElement, ":scope > .page-item"), inline: beforeTitle(".title") },
   {
     hosts: ".multip .video-pod__item, .multip.grid .page",
@@ -10388,7 +10639,7 @@ var endScreen = {
   id: (host) => {
     const items = [...host.parentElement?.querySelectorAll(":scope > .bpx-player-ending-related-item") ?? []];
     const related = pageState()?.related, bvid = Array.isArray(related) ? related[items.indexOf(host)]?.bvid : "";
-    return (0, import_chunk_CV4VLZ3Z.isBvid)(bvid) ? (0, import_chunk_CV4VLZ3Z.viewedIdFromBvid)(bvid) : "";
+    return (0, import_chunk_2DEKNVLQ.isBvid)(bvid) ? (0, import_chunk_2DEKNVLQ.viewedIdFromBvid)(bvid) : "";
   },
   cover: (host) => host.querySelector(".bpx-player-ending-related-item-img")
 };
@@ -10396,7 +10647,7 @@ var cards = card(".bili-video-card, .video-card", true);
 var dynamicVideo = card(".bili-dyn-content__orig__major");
 var feedVideo = {
   hosts: ".adc-video[data-bvid]",
-  id: (host) => (0, import_chunk_CV4VLZ3Z.isBvid)(host.dataset.bvid) ? (0, import_chunk_CV4VLZ3Z.viewedIdFromBvid)(host.dataset.bvid) : "",
+  id: (host) => (0, import_chunk_2DEKNVLQ.isBvid)(host.dataset.bvid) ? (0, import_chunk_2DEKNVLQ.viewedIdFromBvid)(host.dataset.bvid) : "",
   cover: (host) => host.querySelector(".adc-cover")
 };
 var coverList = (bulk) => ({
@@ -10446,8 +10697,19 @@ function paint(button, viewed) {
   const cover = covers.get(button);
   if (cover && cover.hasAttribute(coverMark) !== viewed) cover.toggleAttribute(coverMark, viewed);
 }
-function repaintAll() {
-  const viewed = (0, import_chunk_T2TRTINY.viewedLookup)();
+function repaintAll(event) {
+  const detail = event?.detail;
+  if (detail && typeof detail.viewed === "boolean") {
+    const ids = detail.ids ?? (detail.id ? [detail.id] : null);
+    if (ids && ids.length) {
+      const target = new Set(ids);
+      for (const button of document.querySelectorAll("button.btnView[data-av]")) {
+        if (target.has(button.dataset.av)) paint(button, detail.viewed);
+      }
+      return;
+    }
+  }
+  const viewed = (0, import_chunk_GXQB555T.viewedLookup)();
   for (const button of document.querySelectorAll("button.btnView[data-av]")) paint(button, viewed(button.dataset.av));
 }
 function makeButton() {
@@ -10458,9 +10720,9 @@ function makeButton() {
   button.addEventListener("click", (event) => {
     event.preventDefault();
     event.stopPropagation();
-    if (button.dataset.av) (0, import_chunk_T2TRTINY.toggleViewedVideo)(button.dataset.av);
+    if (button.dataset.av) (0, import_chunk_GXQB555T.toggleViewedVideo)(button.dataset.av);
   });
-  (0, import_chunk_T2TRTINY.styleAtelierAction)(button);
+  (0, import_chunk_GXQB555T.styleAtelierAction)(button);
   return button;
 }
 function setCover(button, cover) {
@@ -10505,19 +10767,19 @@ function mark(spot, host, viewed) {
   setCover(button, cover);
 }
 async function markAllViewed() {
-  const feedback = (0, import_chunk_CV4VLZ3Z.soundTask)();
+  const feedback = (0, import_chunk_2DEKNVLQ.soundTask)();
   const ids = [...new Set([...document.querySelectorAll("button.btnView.btnNotView[data-av]")].map((button) => button.dataset.av))];
   if (!ids.length) {
-    (0, import_chunk_CV4VLZ3Z.showInfoLog)("\u672C\u9875\u5DF2\u52A0\u8F7D\u7684\u89C6\u9891\u90FD\u5DF2\u6807\u4E3A\u5DF2\u770B");
+    (0, import_chunk_2DEKNVLQ.showInfoLog)("\u672C\u9875\u5DF2\u52A0\u8F7D\u7684\u89C6\u9891\u90FD\u5DF2\u6807\u4E3A\u5DF2\u770B");
     feedback.finish("click");
     return;
   }
-  if (!await (0, import_chunk_CV4VLZ3Z.atelierConfirm)(`\u628A\u672C\u9875\u5DF2\u52A0\u8F7D\u7684 ${ids.length} \u4E2A\u672A\u770B\u89C6\u9891\u90FD\u6807\u4E3A\u5DF2\u770B\uFF1F\u6B64\u64CD\u4F5C\u4E0D\u80FD\u64A4\u9500\u3002`)) {
+  if (!await (0, import_chunk_2DEKNVLQ.atelierConfirm)(`\u628A\u672C\u9875\u5DF2\u52A0\u8F7D\u7684 ${ids.length} \u4E2A\u672A\u770B\u89C6\u9891\u90FD\u6807\u4E3A\u5DF2\u770B\uFF1F\u6B64\u64CD\u4F5C\u4E0D\u80FD\u64A4\u9500\u3002`)) {
     feedback.finish("cancel");
     return;
   }
-  const changed = ids.filter((id) => (0, import_chunk_T2TRTINY.setViewedVideo)(id, true)).length;
-  (0, import_chunk_CV4VLZ3Z.showInfoLog)("\u4E00\u952E\u5DF2\u770B\uFF1A" + changed + " \u4E2A\u89C6\u9891", "success");
+  const changed = (0, import_chunk_GXQB555T.setViewedVideos)(ids, true);
+  (0, import_chunk_2DEKNVLQ.showInfoLog)("\u4E00\u952E\u5DF2\u770B\uFF1A" + changed + " \u4E2A\u89C6\u9891", "success");
   feedback.finish(changed ? "success" : "click");
 }
 function ensureBulk(page) {
@@ -10531,7 +10793,7 @@ function ensureBulk(page) {
   button.addEventListener("click", () => {
     void markAllViewed();
   });
-  (0, import_chunk_T2TRTINY.styleAtelierAction)(button);
+  (0, import_chunk_GXQB555T.styleAtelierAction)(button);
   place.prepend(button);
 }
 function startViewedMarker() {
@@ -10544,34 +10806,72 @@ function startViewedMarker() {
 :is(${hosts}){position:relative}
 ${page.css ?? ""}`;
   document.head.append(style);
-  const scan = () => {
-    const viewed = (0, import_chunk_T2TRTINY.viewedLookup)();
+  const scanHosts = (roots) => {
+    const viewed = (0, import_chunk_GXQB555T.viewedLookup)();
     for (const spot of page.spots) {
-      for (const host of document.querySelectorAll(spot.hosts)) {
-        if (spot.outermost && host.parentElement?.closest(spot.hosts)) continue;
-        if (host.closest(".bili-header, a[href]")) continue;
-        mark(spot, host, viewed);
+      const seen = /* @__PURE__ */ new Set();
+      for (const root of roots) {
+        if (root instanceof HTMLElement && root.matches(spot.hosts) && !seen.has(root)) {
+          seen.add(root);
+          if (!(spot.outermost && root.parentElement?.closest(spot.hosts)) && !root.closest(".bili-header, a[href]")) {
+            mark(spot, root, viewed);
+          }
+        }
+        for (const host of root.querySelectorAll(spot.hosts)) {
+          if (seen.has(host)) continue;
+          seen.add(host);
+          if (spot.outermost && host.parentElement?.closest(spot.hosts)) continue;
+          if (host.closest(".bili-header, a[href]")) continue;
+          mark(spot, host, viewed);
+        }
       }
     }
+  };
+  const scan = () => {
+    scanHosts([document]);
     ensureBulk(page);
   };
-  const watched = page.spots.map((spot) => spot.hosts).concat(page.bulk ?? []).join(",");
-  const inHost = (node) => {
-    const element = node instanceof Element ? node : node.parentElement;
-    return !!element && !element.closest(".btnView") && !!element.closest(watched);
+  const hostSelector = page.spots.map((spot) => spot.hosts).join(",");
+  const dirtyRoots = /* @__PURE__ */ new Set();
+  let checkBulk = false, timer = 0;
+  const collectRecord = (record) => {
+    const targetEl = record.target instanceof Element ? record.target : record.target.parentElement;
+    if (targetEl?.closest(".btnView")) return;
+    if (record.type !== "childList") {
+      if (!targetEl) return;
+      if (page.bulk && targetEl.closest(page.bulk)) checkBulk = true;
+      const host = targetEl.closest(hostSelector);
+      if (host) dirtyRoots.add(host);
+      return;
+    }
+    for (const node of record.addedNodes) {
+      if (!(node instanceof Element) || node.closest(".btnView")) continue;
+      if (page.bulk && (node.closest(page.bulk) || node.querySelector(page.bulk))) checkBulk = true;
+      const enclosing = node.closest(hostSelector);
+      if (enclosing) dirtyRoots.add(enclosing);
+      else if (node.querySelector(hostSelector)) dirtyRoots.add(node);
+    }
+    if (record.removedNodes.length > 0 && targetEl) {
+      if (page.bulk && targetEl.closest(page.bulk)) checkBulk = true;
+      const host = targetEl.closest(hostSelector);
+      if (host) dirtyRoots.add(host);
+    }
   };
-  const bringsHost = (node) => node instanceof Element && !node.matches(".btnView") && !!(node.closest(watched) || node.querySelector(watched));
-  const matters = (record) => record.type !== "childList" ? inHost(record.target) : [...record.addedNodes].some(bringsHost) || record.removedNodes.length > 0 && inHost(record.target);
-  let timer = 0;
+  const flush = () => {
+    timer = 0;
+    const roots = [...dirtyRoots].filter((node) => node.isConnected);
+    const bulk = checkBulk;
+    dirtyRoots.clear();
+    checkBulk = false;
+    if (roots.length) scanHosts(roots);
+    if (bulk) ensureBulk(page);
+  };
   new MutationObserver((records) => {
-    if (timer || !records.some(matters)) return;
-    timer = window.setTimeout(() => {
-      timer = 0;
-      scan();
-    }, 80);
+    for (const record of records) collectRecord(record);
+    if (!timer && (dirtyRoots.size || checkBulk)) timer = window.setTimeout(flush, 80);
   }).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["href", "data-key", "data-bvid", "class"] });
-  window.addEventListener(import_chunk_T2TRTINY.viewedMarksChanged, repaintAll);
-  window.addEventListener("atelier-sync-applied", repaintAll);
+  window.addEventListener(import_chunk_GXQB555T.viewedMarksChanged, repaintAll);
+  window.addEventListener("atelier-sync-applied", () => repaintAll());
   scan();
 }
   },
@@ -10605,7 +10905,7 @@ __export(stdin_exports, {
   showNativeHistory: () => showNativeHistory
 });
 module.exports = __toCommonJS(stdin_exports);
-var import_chunk_CV4VLZ3Z = require("./core-core-bili-endpoints.js");
+var import_chunk_2DEKNVLQ = require("./core-core-bili-endpoints.js");
 var historyLunaKey = "BiliAtelier_HistoryLuna";
 var key = historyLunaKey;
 var historyAttribute = "data-atelier-history";
@@ -10621,7 +10921,7 @@ var hideCss = `html[${historyAttribute}=drawn] #app{display:none!important}`;
 function prepareWatchHistory() {
   if (typeof GM_getValue !== "function" || !isHistoryLocation() || !historyLunaEnabled()) return false;
   document.documentElement.setAttribute(historyAttribute, "drawn");
-  (0, import_chunk_CV4VLZ3Z.prepareLunaHeader)();
+  (0, import_chunk_2DEKNVLQ.prepareLunaHeader)();
   if (!document.getElementById("atelier-history-hide")) {
     const style = document.createElement("style");
     style.id = "atelier-history-hide";
@@ -10637,7 +10937,7 @@ function showNativeHistory() {
 }
 function registerWatchHistoryMode() {
   if (!isHistoryLocation()) return;
-  (0, import_chunk_CV4VLZ3Z.registerPageMode)({
+  (0, import_chunk_2DEKNVLQ.registerPageMode)({
     native: () => document.documentElement.getAttribute(historyAttribute) !== "drawn",
     setNative: (native) => {
       setHistoryLunaEnabled(!native);
