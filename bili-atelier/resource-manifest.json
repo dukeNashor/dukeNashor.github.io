@@ -1,13 +1,13 @@
 {
-  "version": "0.14.6",
+  "version": "0.14.7",
   "baseUrl": "https://dukenashor.github.io/bili-atelier",
   "script": {
     "file": "bili-toolkit.user.js",
-    "sha256": "38ba1879ee42278e30b6a4246ae6c6c30ccbe607291229416da5574789cc19c7"
+    "sha256": "e227043e000aebb6d1079a385d538f5cf9e222a34236670cfe8a209753caaf06"
   },
   "metadata": {
     "file": "bili-toolkit.meta.js",
-    "sha256": "cf2da8af4adc6d87069d76a73920cb5b00e5b8e5642166787b5ac45df119a4c2"
+    "sha256": "e387066c94c62e6583376f910b21425a1333f833858ea87d75c4f6da3a6dd08b"
   },
   "resources": [
     {
@@ -285,11 +285,11 @@
     {
       "id": "./atelier-window.js",
       "name": "atelier_mod_atelier_window",
-      "file": "modules/atelier-window.5edb42013f2c216341ea193d61dd004fb404fa32b9471529b94b34e8d3f3b0a3.js",
-      "sha256": "5edb42013f2c216341ea193d61dd004fb404fa32b9471529b94b34e8d3f3b0a3",
+      "file": "modules/atelier-window.aa2774837a9c2440e053724c3cd98e3080fdc023ff53a52046927ce5cd99501a.js",
+      "sha256": "aa2774837a9c2440e053724c3cd98e3080fdc023ff53a52046927ce5cd99501a",
       "bytes": 172954,
       "mimeType": "application/javascript",
-      "url": "https://dukenashor.github.io/bili-atelier/modules/atelier-window.5edb42013f2c216341ea193d61dd004fb404fa32b9471529b94b34e8d3f3b0a3.js"
+      "url": "https://dukenashor.github.io/bili-atelier/modules/atelier-window.aa2774837a9c2440e053724c3cd98e3080fdc023ff53a52046927ce5cd99501a.js"
     },
     {
       "id": "./luna-header.js",
@@ -303,20 +303,20 @@
     {
       "id": "./luna-shared.js",
       "name": "atelier_mod_luna_shared",
-      "file": "modules/luna-shared.c36bbd4d1b3b211e9abcfa96bcbd3e2f6aaf4881c72dd17e5bdc34e21422f752.js",
-      "sha256": "c36bbd4d1b3b211e9abcfa96bcbd3e2f6aaf4881c72dd17e5bdc34e21422f752",
+      "file": "modules/luna-shared.18f9ba0dcb020e79eb4739ea15e33fa9a8c7623ac9ea7704ffd445fa40099a34.js",
+      "sha256": "18f9ba0dcb020e79eb4739ea15e33fa9a8c7623ac9ea7704ffd445fa40099a34",
       "bytes": 118193,
       "mimeType": "application/javascript",
-      "url": "https://dukenashor.github.io/bili-atelier/modules/luna-shared.c36bbd4d1b3b211e9abcfa96bcbd3e2f6aaf4881c72dd17e5bdc34e21422f752.js"
+      "url": "https://dukenashor.github.io/bili-atelier/modules/luna-shared.18f9ba0dcb020e79eb4739ea15e33fa9a8c7623ac9ea7704ffd445fa40099a34.js"
     },
     {
       "id": "./page-feed.js",
       "name": "atelier_mod_page_feed",
-      "file": "modules/page-feed.264eef4021d7d9ec65538e8d76a3059d076da28b78ecb1a81272d18aba6403c8.js",
-      "sha256": "264eef4021d7d9ec65538e8d76a3059d076da28b78ecb1a81272d18aba6403c8",
+      "file": "modules/page-feed.3a1df0f5a074766c79a86fdcde17e1f32b21895bf0663a08d518aa68c8936101.js",
+      "sha256": "3a1df0f5a074766c79a86fdcde17e1f32b21895bf0663a08d518aa68c8936101",
       "bytes": 99140,
       "mimeType": "application/javascript",
-      "url": "https://dukenashor.github.io/bili-atelier/modules/page-feed.264eef4021d7d9ec65538e8d76a3059d076da28b78ecb1a81272d18aba6403c8.js"
+      "url": "https://dukenashor.github.io/bili-atelier/modules/page-feed.3a1df0f5a074766c79a86fdcde17e1f32b21895bf0663a08d518aa68c8936101.js"
     },
     {
       "id": "./page-history.js",
@@ -330,47 +330,47 @@
     {
       "id": "./page-space.js",
       "name": "atelier_mod_page_space",
-      "file": "modules/page-space.57fd1a24398c6c40784d16c3685a4bd94d1eada05c4ac262a0a73405ad3cfab3.js",
-      "sha256": "57fd1a24398c6c40784d16c3685a4bd94d1eada05c4ac262a0a73405ad3cfab3",
-      "bytes": 106941,
+      "file": "modules/page-space.e67d507c771c7a4c04a282ad834fdd6b4cfdf17fa699ca5555b842d706583bcb.js",
+      "sha256": "e67d507c771c7a4c04a282ad834fdd6b4cfdf17fa699ca5555b842d706583bcb",
+      "bytes": 107445,
       "mimeType": "application/javascript",
-      "url": "https://dukenashor.github.io/bili-atelier/modules/page-space.57fd1a24398c6c40784d16c3685a4bd94d1eada05c4ac262a0a73405ad3cfab3.js"
+      "url": "https://dukenashor.github.io/bili-atelier/modules/page-space.e67d507c771c7a4c04a282ad834fdd6b4cfdf17fa699ca5555b842d706583bcb.js"
     },
     {
       "id": "./page-video.js",
       "name": "atelier_mod_page_video",
-      "file": "modules/page-video.0323dfbf97ccf40f8c481d3740ce57c1e46a8824aa4b1e2d9fc6cbb3bd3ce41f.js",
-      "sha256": "0323dfbf97ccf40f8c481d3740ce57c1e46a8824aa4b1e2d9fc6cbb3bd3ce41f",
+      "file": "modules/page-video.db983b90425915b34184cdee61a6ef83b103ab4abb6ec33f00c954f7c7316522.js",
+      "sha256": "db983b90425915b34184cdee61a6ef83b103ab4abb6ec33f00c954f7c7316522",
       "bytes": 424178,
       "mimeType": "application/javascript",
-      "url": "https://dukenashor.github.io/bili-atelier/modules/page-video.0323dfbf97ccf40f8c481d3740ce57c1e46a8824aa4b1e2d9fc6cbb3bd3ce41f.js"
+      "url": "https://dukenashor.github.io/bili-atelier/modules/page-video.db983b90425915b34184cdee61a6ef83b103ab4abb6ec33f00c954f7c7316522.js"
     },
     {
       "id": "./shared-dynamic-list.js",
       "name": "atelier_mod_shared_dynamic_list",
-      "file": "modules/shared-dynamic-list.1224a28386d4ab2dd967ee94639c45be353ced11940ceb18094e84ab7ec447bc.js",
-      "sha256": "1224a28386d4ab2dd967ee94639c45be353ced11940ceb18094e84ab7ec447bc",
+      "file": "modules/shared-dynamic-list.3480c0a9395fb39c6a985f4459a46965d06f7f485351f9e72121f1e7413d572d.js",
+      "sha256": "3480c0a9395fb39c6a985f4459a46965d06f7f485351f9e72121f1e7413d572d",
       "bytes": 11532,
       "mimeType": "application/javascript",
-      "url": "https://dukenashor.github.io/bili-atelier/modules/shared-dynamic-list.1224a28386d4ab2dd967ee94639c45be353ced11940ceb18094e84ab7ec447bc.js"
+      "url": "https://dukenashor.github.io/bili-atelier/modules/shared-dynamic-list.3480c0a9395fb39c6a985f4459a46965d06f7f485351f9e72121f1e7413d572d.js"
     },
     {
       "id": "./shared-groups.js",
       "name": "atelier_mod_shared_groups",
-      "file": "modules/shared-groups.b52b35f55a64b5bf5fd3cd607d51c14615610ff5ff1741ed57f38cc33a4ee81d.js",
-      "sha256": "b52b35f55a64b5bf5fd3cd607d51c14615610ff5ff1741ed57f38cc33a4ee81d",
+      "file": "modules/shared-groups.3688e4c63c6f76a707072e671963352f19ab50e7e1a102c57d3748e4b4708132.js",
+      "sha256": "3688e4c63c6f76a707072e671963352f19ab50e7e1a102c57d3748e4b4708132",
       "bytes": 28484,
       "mimeType": "application/javascript",
-      "url": "https://dukenashor.github.io/bili-atelier/modules/shared-groups.b52b35f55a64b5bf5fd3cd607d51c14615610ff5ff1741ed57f38cc33a4ee81d.js"
+      "url": "https://dukenashor.github.io/bili-atelier/modules/shared-groups.3688e4c63c6f76a707072e671963352f19ab50e7e1a102c57d3748e4b4708132.js"
     },
     {
       "id": "./shared-ip-location.js",
       "name": "atelier_mod_shared_ip_location",
-      "file": "modules/shared-ip-location.c5e08987091609e2aa0525aa2ce1fac03d5a17726aaadc098cc12533f4225593.js",
-      "sha256": "c5e08987091609e2aa0525aa2ce1fac03d5a17726aaadc098cc12533f4225593",
+      "file": "modules/shared-ip-location.659684e04a97348cbc61e8bb4d61e67f7b7cff5c5df0d5f00dc57fe654169b58.js",
+      "sha256": "659684e04a97348cbc61e8bb4d61e67f7b7cff5c5df0d5f00dc57fe654169b58",
       "bytes": 17795,
       "mimeType": "application/javascript",
-      "url": "https://dukenashor.github.io/bili-atelier/modules/shared-ip-location.c5e08987091609e2aa0525aa2ce1fac03d5a17726aaadc098cc12533f4225593.js"
+      "url": "https://dukenashor.github.io/bili-atelier/modules/shared-ip-location.659684e04a97348cbc61e8bb4d61e67f7b7cff5c5df0d5f00dc57fe654169b58.js"
     },
     {
       "id": "./shared-layout.js",

@@ -2,7 +2,7 @@
 // @name         Bili Atelier
 // @name:zh-CN   Bili Atelier - B站精修工作台
 // @namespace    https://github.com/dukeNashor/bili-atelier
-// @version      0.14.6
+// @version      0.14.7
 // @description  一体化 B 站工具箱：已看标记、屏蔽增强、评论区 IP 属地显示。
 // @author       dukeNashor
 // @match        https://www.bilibili.com/*
@@ -59,16 +59,16 @@
 // @resource     atelier_xpstart_wav https://dukenashor.github.io/bili-atelier/resources/xpstart.d5712a8963eb3e1e181b25649ecff3080ede89c96350eb07e7d7cad429e959ea.wav#sha256=d5712a8963eb3e1e181b25649ecff3080ede89c96350eb07e7d7cad429e959ea
 // @resource     atelier_bliss_night_jpg https://dukenashor.github.io/bili-atelier/resources/bliss-night.14889633de9fbdeb5d8e638edc8e96d4e6657507a5173d85d5edfdf108a8cca7.jpg#sha256=14889633de9fbdeb5d8e638edc8e96d4e6657507a5173d85d5edfdf108a8cca7
 // @resource     atelier_bliss_jpg https://dukenashor.github.io/bili-atelier/resources/bliss.aecf72dc2cb3efd15575f081af8907ff5138d5c342d76b23d3bdb5e4db567720.jpg#sha256=aecf72dc2cb3efd15575f081af8907ff5138d5c342d76b23d3bdb5e4db567720
-// @resource     atelier_mod_atelier_window https://dukenashor.github.io/bili-atelier/modules/atelier-window.5edb42013f2c216341ea193d61dd004fb404fa32b9471529b94b34e8d3f3b0a3.js#sha256=5edb42013f2c216341ea193d61dd004fb404fa32b9471529b94b34e8d3f3b0a3
+// @resource     atelier_mod_atelier_window https://dukenashor.github.io/bili-atelier/modules/atelier-window.aa2774837a9c2440e053724c3cd98e3080fdc023ff53a52046927ce5cd99501a.js#sha256=aa2774837a9c2440e053724c3cd98e3080fdc023ff53a52046927ce5cd99501a
 // @resource     atelier_mod_luna_header https://dukenashor.github.io/bili-atelier/modules/luna-header.b5ab691c0cba109310b6e3cf768b5ce63f87808ada0e91011aa49d8078a6bab6.js#sha256=b5ab691c0cba109310b6e3cf768b5ce63f87808ada0e91011aa49d8078a6bab6
-// @resource     atelier_mod_luna_shared https://dukenashor.github.io/bili-atelier/modules/luna-shared.c36bbd4d1b3b211e9abcfa96bcbd3e2f6aaf4881c72dd17e5bdc34e21422f752.js#sha256=c36bbd4d1b3b211e9abcfa96bcbd3e2f6aaf4881c72dd17e5bdc34e21422f752
-// @resource     atelier_mod_page_feed https://dukenashor.github.io/bili-atelier/modules/page-feed.264eef4021d7d9ec65538e8d76a3059d076da28b78ecb1a81272d18aba6403c8.js#sha256=264eef4021d7d9ec65538e8d76a3059d076da28b78ecb1a81272d18aba6403c8
+// @resource     atelier_mod_luna_shared https://dukenashor.github.io/bili-atelier/modules/luna-shared.18f9ba0dcb020e79eb4739ea15e33fa9a8c7623ac9ea7704ffd445fa40099a34.js#sha256=18f9ba0dcb020e79eb4739ea15e33fa9a8c7623ac9ea7704ffd445fa40099a34
+// @resource     atelier_mod_page_feed https://dukenashor.github.io/bili-atelier/modules/page-feed.3a1df0f5a074766c79a86fdcde17e1f32b21895bf0663a08d518aa68c8936101.js#sha256=3a1df0f5a074766c79a86fdcde17e1f32b21895bf0663a08d518aa68c8936101
 // @resource     atelier_mod_page_history https://dukenashor.github.io/bili-atelier/modules/page-history.1807ecb6fe35e13dae816f873ac25abf6d4755a8c33c94c0d3116723e0ae676a.js#sha256=1807ecb6fe35e13dae816f873ac25abf6d4755a8c33c94c0d3116723e0ae676a
-// @resource     atelier_mod_page_space https://dukenashor.github.io/bili-atelier/modules/page-space.57fd1a24398c6c40784d16c3685a4bd94d1eada05c4ac262a0a73405ad3cfab3.js#sha256=57fd1a24398c6c40784d16c3685a4bd94d1eada05c4ac262a0a73405ad3cfab3
-// @resource     atelier_mod_page_video https://dukenashor.github.io/bili-atelier/modules/page-video.0323dfbf97ccf40f8c481d3740ce57c1e46a8824aa4b1e2d9fc6cbb3bd3ce41f.js#sha256=0323dfbf97ccf40f8c481d3740ce57c1e46a8824aa4b1e2d9fc6cbb3bd3ce41f
-// @resource     atelier_mod_shared_dynamic_list https://dukenashor.github.io/bili-atelier/modules/shared-dynamic-list.1224a28386d4ab2dd967ee94639c45be353ced11940ceb18094e84ab7ec447bc.js#sha256=1224a28386d4ab2dd967ee94639c45be353ced11940ceb18094e84ab7ec447bc
-// @resource     atelier_mod_shared_groups https://dukenashor.github.io/bili-atelier/modules/shared-groups.b52b35f55a64b5bf5fd3cd607d51c14615610ff5ff1741ed57f38cc33a4ee81d.js#sha256=b52b35f55a64b5bf5fd3cd607d51c14615610ff5ff1741ed57f38cc33a4ee81d
-// @resource     atelier_mod_shared_ip_location https://dukenashor.github.io/bili-atelier/modules/shared-ip-location.c5e08987091609e2aa0525aa2ce1fac03d5a17726aaadc098cc12533f4225593.js#sha256=c5e08987091609e2aa0525aa2ce1fac03d5a17726aaadc098cc12533f4225593
+// @resource     atelier_mod_page_space https://dukenashor.github.io/bili-atelier/modules/page-space.e67d507c771c7a4c04a282ad834fdd6b4cfdf17fa699ca5555b842d706583bcb.js#sha256=e67d507c771c7a4c04a282ad834fdd6b4cfdf17fa699ca5555b842d706583bcb
+// @resource     atelier_mod_page_video https://dukenashor.github.io/bili-atelier/modules/page-video.db983b90425915b34184cdee61a6ef83b103ab4abb6ec33f00c954f7c7316522.js#sha256=db983b90425915b34184cdee61a6ef83b103ab4abb6ec33f00c954f7c7316522
+// @resource     atelier_mod_shared_dynamic_list https://dukenashor.github.io/bili-atelier/modules/shared-dynamic-list.3480c0a9395fb39c6a985f4459a46965d06f7f485351f9e72121f1e7413d572d.js#sha256=3480c0a9395fb39c6a985f4459a46965d06f7f485351f9e72121f1e7413d572d
+// @resource     atelier_mod_shared_groups https://dukenashor.github.io/bili-atelier/modules/shared-groups.3688e4c63c6f76a707072e671963352f19ab50e7e1a102c57d3748e4b4708132.js#sha256=3688e4c63c6f76a707072e671963352f19ab50e7e1a102c57d3748e4b4708132
+// @resource     atelier_mod_shared_ip_location https://dukenashor.github.io/bili-atelier/modules/shared-ip-location.659684e04a97348cbc61e8bb4d61e67f7b7cff5c5df0d5f00dc57fe654169b58.js#sha256=659684e04a97348cbc61e8bb4d61e67f7b7cff5c5df0d5f00dc57fe654169b58
 // @resource     atelier_mod_shared_layout https://dukenashor.github.io/bili-atelier/modules/shared-layout.6b5d73642ce72a925ebce4971c1017f254ac46b94cb7205f9e9d53ce0d44d729.js#sha256=6b5d73642ce72a925ebce4971c1017f254ac46b94cb7205f9e9d53ce0d44d729
 // @resource     atelier_mod_shared_shell_icon https://dukenashor.github.io/bili-atelier/modules/shared-shell-icon.18ade3580088cb58fca2abec8704df45c0874b848fad3659b32b643f66a020f6.js#sha256=18ade3580088cb58fca2abec8704df45c0874b848fad3659b32b643f66a020f6
 // @downloadURL  https://dukenashor.github.io/bili-atelier/bili-toolkit.user.js
@@ -130,14 +130,14 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
   mod
 ));
-var import_chunk_HITCWYY2 = require("./core-core-data-package.js");
-var import_chunk_EPMUOVI7 = require("./core-local-following-concurrent.js");
+var import_chunk_MITP3BZK = require("./core-core-data-package.js");
+var import_chunk_EUBUHGW2 = require("./core-local-following-concurrent.js");
 var import_chunk_IQEZRQ3N = require("./core-video-luna-prefs.js");
 var import_chunk_7LZRXQYZ = require("./core-viewed-marker.js");
 var import_chunk_UVWC2GNZ = require("./core-watch-history-prefs.js");
 var import_chunk_535I2I5R = require("./core-space-luna-prefs.js");
-var import_chunk_4LOGV7MF = require("./core-blocker-actions.js");
-var import_chunk_XNB6TDTM = require("./core-blocker-content-editor.js");
+var import_chunk_WH6EL47O = require("./core-blocker-actions.js");
+var import_chunk_ANJWU6BZ = require("./core-blocker-content-editor.js");
 var import_chunk_GXQB555T = require("./core-core-config.js");
 var import_chunk_2DEKNVLQ = require("./core-core-bili-endpoints.js");
 function runAfterVideoPageReady(callback) {
@@ -459,10 +459,10 @@ function parseRoomId(url) {
   return url?.match(/live\.bilibili\.com\/(?:blanc\/)?(\d+)/i)?.[1] || void 0;
 }
 function getSpaceOwner(root) {
-  if (!(0, import_chunk_4LOGV7MF.isSpacePageLocation)()) {
+  if (!(0, import_chunk_WH6EL47O.isSpacePageLocation)()) {
     return { uid: void 0, name: void 0 };
   }
-  const uid = (0, import_chunk_4LOGV7MF.parseSpaceProfileUid)();
+  const uid = (0, import_chunk_WH6EL47O.parseSpaceProfileUid)();
   const name = text(first(root, [
     "#h-name",
     ".h-name",
@@ -505,7 +505,7 @@ function getOwner(root) {
   ]);
   const href = attr(ownerLink, "href");
   const name = text(ownerLink?.querySelector?.(".bili-video-card__info--author")) || text(ownerLink?.querySelector?.(".bili-live-card__info--uname")) || text(ownerLink?.querySelector?.(".name")) || text(ownerLink);
-  const uid = (0, import_chunk_4LOGV7MF.parseUid)(href) ?? (0, import_chunk_4LOGV7MF.parseUid)(attr(ownerLink, "data-usercard-mid")) ?? (0, import_chunk_4LOGV7MF.parseUid)(attr(ownerLink, "data-user-id"));
+  const uid = (0, import_chunk_WH6EL47O.parseUid)(href) ?? (0, import_chunk_WH6EL47O.parseUid)(attr(ownerLink, "data-usercard-mid")) ?? (0, import_chunk_WH6EL47O.parseUid)(attr(ownerLink, "data-user-id"));
   return { uid, name: name || void 0 };
 }
 function readCollectionVideoItem(row) {
@@ -596,7 +596,7 @@ function collectDynamicItems(root = document) {
       el: card,
       insertionEl: card,
       name: text(author) || owner.name,
-      uid: (0, import_chunk_4LOGV7MF.parseUid)(author?.getAttribute("href")) ?? owner.uid,
+      uid: (0, import_chunk_WH6EL47O.parseUid)(author?.getAttribute("href")) ?? owner.uid,
       parts,
       title: parts.find((p) => p.title)?.title,
       content: parts.find((p) => p.body)?.body
@@ -631,7 +631,7 @@ function collectCommentItems(root = document) {
     ]);
     const content = text(contentEl);
     const href = attr(userLink, "href") || attr(userLink, "data-usercard-mid") || attr(userLink, "data-user-id") || candidate.outerHTML.slice(0, 500);
-    const uid = (0, import_chunk_4LOGV7MF.parseUid)(href);
+    const uid = (0, import_chunk_WH6EL47O.parseUid)(href);
     const name = text(userLink) || void 0;
     if (!content && uid === void 0 && !name) {
       continue;
@@ -708,9 +708,9 @@ function ensureRuntimeStyle() {
   const style = document.createElement("style");
   style.id = "bili-atelier-blocker-style";
   style.textContent = `
-${import_chunk_4LOGV7MF.actionsCss}
+${import_chunk_WH6EL47O.actionsCss}
 ${import_chunk_GXQB555T.concealCss}
-${import_chunk_4LOGV7MF.foldCss}
+${import_chunk_WH6EL47O.foldCss}
 `;
   document.head.appendChild(style);
 }
@@ -719,7 +719,7 @@ function isAdBlockPlaceholderText(value) {
   return /该内容被.*(?:AdGuard|AdBlock).*插件屏蔽/i.test(compactText2) || /插件屏蔽.*恢复正常内容展示/.test(compactText2);
 }
 function removeHomeAdBlockPlaceholders() {
-  if (!(0, import_chunk_4LOGV7MF.isHomePageLocation)()) {
+  if (!(0, import_chunk_WH6EL47O.isHomePageLocation)()) {
     return;
   }
   const candidates = Array.from(document.querySelectorAll(homeFeedCardSelectors.join(",")));
@@ -822,37 +822,37 @@ function isDiscoveryCard(item) {
   if (item.kind === "video" && !item.el.matches(discoveryVideoSelector)) return false;
   if (item.collection || item.el.closest(".history-record,.action-list-container,.video-pod,.playlist-container--left")) return false;
   const { hostname, pathname } = location;
-  if ((0, import_chunk_4LOGV7MF.isSpacePageLocation)()) return !/\/(favlist|favorite|history|watchlater)(?:\/|$)/.test(pathname);
+  if ((0, import_chunk_WH6EL47O.isSpacePageLocation)()) return !/\/(favlist|favorite|history|watchlater)(?:\/|$)/.test(pathname);
   if (hostname === "t.bilibili.com") return pathname === "/";
   if (hostname === "search.bilibili.com") return true;
   if (hostname !== "www.bilibili.com") return false;
   if (pathname.startsWith("/list/")) return !!item.el.closest(".recommend-list-container,.recommend-list-v1");
-  return (0, import_chunk_4LOGV7MF.isHomePageLocation)() || /^\/(?:video|v|bangumi\/play)\//.test(pathname);
+  return (0, import_chunk_WH6EL47O.isHomePageLocation)() || /^\/(?:video|v|bangumi\/play)\//.test(pathname);
 }
 function startBlocker() {
   let observer = null;
   const observedShadowRoots = /* @__PURE__ */ new WeakSet();
-  const scanComments = (root = document, rules = (0, import_chunk_4LOGV7MF.readRuleSnapshotWithHistoryAliases)(), observeShadows = true) => {
+  const scanComments = (root = document, rules = (0, import_chunk_WH6EL47O.readRuleSnapshotWithHistoryAliases)(), observeShadows = true) => {
     if (observer && observeShadows) {
       observeOpenShadowRoots(root, observer, observedShadowRoots);
     }
     for (const item of collectCommentItems(root)) {
-      const decision = (0, import_chunk_4LOGV7MF.decideBlockableItem)(item, rules);
+      const decision = (0, import_chunk_WH6EL47O.decideBlockableItem)(item, rules);
       if (decision) {
         (0, import_chunk_GXQB555T.hideElement)(item, decision);
       } else {
         (0, import_chunk_GXQB555T.restoreElement)(item);
-        (0, import_chunk_4LOGV7MF.ensureActionButton)(item, scan);
+        (0, import_chunk_WH6EL47O.ensureActionButton)(item, scan);
       }
     }
-    (0, import_chunk_4LOGV7MF.paintNativeHiddenNotes)();
+    (0, import_chunk_WH6EL47O.paintNativeHiddenNotes)();
   };
   const scan = () => {
     (0, import_chunk_GXQB555T.forgetDetached)();
     if (observer) {
       observeOpenShadowRoots(document, observer, observedShadowRoots);
     }
-    const rules = (0, import_chunk_4LOGV7MF.readRuleSnapshotWithHistoryAliases)();
+    const rules = (0, import_chunk_WH6EL47O.readRuleSnapshotWithHistoryAliases)();
     removeHomeAdBlockPlaceholders();
     const items = [
       ...collectDynamicItems(document),
@@ -861,28 +861,28 @@ function startBlocker() {
     ];
     for (const item of items) {
       if (item.el.closest("[data-bili-blocker-ui]") || isHiddenNativeApp2(item.el)) continue;
-      const decision = (0, import_chunk_4LOGV7MF.decideBlockableItem)(item, rules);
+      const decision = (0, import_chunk_WH6EL47O.decideBlockableItem)(item, rules);
       if ((item.kind === "video" || item.kind === "dynamic") && isDiscoveryCard(item)) {
         const seed = item.kind === "dynamic" ? item.content || item.title : item.title || item.content;
-        (0, import_chunk_4LOGV7MF.cardRuleMenu)(item.el, item.kind, seed || "", item.url, item.uid);
+        (0, import_chunk_WH6EL47O.cardRuleMenu)(item.el, item.kind, seed || "", item.url, item.uid);
         const identity = item.bv || item.el.getAttribute("data-did") || [item.uid, item.title, item.content].join("|");
         if (decision?.fold && !item.el.querySelector(":scope > .atelier-rule-toggle")) (0, import_chunk_2DEKNVLQ.recordBlockHistory)(item, decision);
-        (0, import_chunk_4LOGV7MF.foldContent)(item.el, identity, !!decision?.fold);
-      } else if (item.kind === "video") (0, import_chunk_4LOGV7MF.foldContent)(item.el, "", false);
+        (0, import_chunk_WH6EL47O.foldContent)(item.el, identity, !!decision?.fold);
+      } else if (item.kind === "video") (0, import_chunk_WH6EL47O.foldContent)(item.el, "", false);
       if (decision && !decision.fold) {
         (0, import_chunk_GXQB555T.hideElement)(item, decision);
       } else {
         (0, import_chunk_GXQB555T.restoreElement)(item);
-        if (item.kind !== "dynamic") (0, import_chunk_4LOGV7MF.ensureActionButton)(item, scan);
+        if (item.kind !== "dynamic") (0, import_chunk_WH6EL47O.ensureActionButton)(item, scan);
       }
     }
     scanComments(document, rules, false);
-    (0, import_chunk_4LOGV7MF.ensureProfileBlockButtons)(scan);
-    (0, import_chunk_4LOGV7MF.ensureSpaceProfileBlockButton)(scan);
+    (0, import_chunk_WH6EL47O.ensureProfileBlockButtons)(scan);
+    (0, import_chunk_WH6EL47O.ensureSpaceProfileBlockButton)(scan);
   };
   const scheduleScan = debounce(scan, 300);
   window.addEventListener(import_chunk_GXQB555T.blockedVisibilityChangedEvent, scan);
-  (0, import_chunk_4LOGV7MF.onLocalHiddenNoteChange)(import_chunk_4LOGV7MF.paintNativeHiddenNotes);
+  (0, import_chunk_WH6EL47O.onLocalHiddenNoteChange)(import_chunk_WH6EL47O.paintNativeHiddenNotes);
   window.addEventListener("atelier-sync-applied", scheduleScan);
   const start = () => {
     ensureRuntimeStyle();
@@ -967,21 +967,21 @@ function localProfileFromCard(container) {
   const root = container.shadowRoot || container;
   const data = container.__data?.card ?? root.querySelector(".user-card-m-exp.card-loaded")?.__vue__?.userData;
   const links = [...root.querySelectorAll('a[href*="space.bilibili.com/"]')];
-  const link = links.find((link2) => (0, import_chunk_XNB6TDTM.parseLocalFollowInput)(link2.href));
-  const uid = (0, import_chunk_XNB6TDTM.normalizeLocalUid)(data?.mid) || (0, import_chunk_XNB6TDTM.parseLocalFollowInput)(link?.href ?? "") || (0, import_chunk_XNB6TDTM.normalizeLocalUid)(container.getAttribute("data-user-id") || container.getAttribute("data-usercard-mid"));
+  const link = links.find((link2) => (0, import_chunk_ANJWU6BZ.parseLocalFollowInput)(link2.href));
+  const uid = (0, import_chunk_ANJWU6BZ.normalizeLocalUid)(data?.mid) || (0, import_chunk_ANJWU6BZ.parseLocalFollowInput)(link?.href ?? "") || (0, import_chunk_ANJWU6BZ.normalizeLocalUid)(container.getAttribute("data-user-id") || container.getAttribute("data-usercard-mid"));
   if (!uid) return null;
   const name = cleanName(data?.name) || cleanName(root.querySelector(".name,.nickname,.username,.user-name")?.textContent) || cleanName(link?.textContent);
-  const face = (0, import_chunk_XNB6TDTM.safeLocalFace)(data?.face || root.querySelector(".avatar img,.face img,img")?.src);
+  const face = (0, import_chunk_ANJWU6BZ.safeLocalFace)(data?.face || root.querySelector(".avatar img,.face img,img")?.src);
   return { uid, name, face };
 }
 function localProfileFromSpace() {
   if (location.hostname !== "space.bilibili.com") return null;
-  const uid = (0, import_chunk_XNB6TDTM.normalizeLocalUid)(location.pathname.match(/^\/(\d+)(?:\/|$)/)?.[1]);
+  const uid = (0, import_chunk_ANJWU6BZ.normalizeLocalUid)(location.pathname.match(/^\/(\d+)(?:\/|$)/)?.[1]);
   if (!uid) return null;
   const target = document.querySelector("#h-name,.h-name,.n-name,.space-header .name,.h-basic .name,.upinfo-detail__top .nickname,.upinfo-detail__top .name");
   if (!target || target.closest("[data-bili-blocker-ui]")) return null;
   const name = cleanName(target.textContent);
-  const face = (0, import_chunk_XNB6TDTM.safeLocalFace)(document.querySelector("#h-avatar,.h-avatar img,.h-avatar,.space-header .avatar img,.upinfo-avatar img,.upinfo-avatar")?.src);
+  const face = (0, import_chunk_ANJWU6BZ.safeLocalFace)(document.querySelector("#h-avatar,.h-avatar img,.h-avatar,.space-header .avatar img,.upinfo-avatar img,.upinfo-avatar")?.src);
   return { profile: { uid, name, face }, target };
 }
 function observePageDynamics(channel) {
@@ -1028,11 +1028,11 @@ var started = false;
 function startLocalFollowing() {
   if (started) return;
   started = true;
-  (0, import_chunk_XNB6TDTM.startLocalFollowingStore)();
+  (0, import_chunk_ANJWU6BZ.startLocalFollowingStore)();
   const channel = "atelier-local-dynamics-" + crypto.randomUUID();
   window.addEventListener("message", (event) => {
     if (event.origin !== location.origin || event.data?.channel !== channel) return;
-    (0, import_chunk_EPMUOVI7.observeLocalFollowDynamics)({ items: event.data.items });
+    (0, import_chunk_EUBUHGW2.observeLocalFollowDynamics)({ items: event.data.items });
   });
   try {
     (0, import_chunk_2DEKNVLQ.injectPageScript)(`(${observePageDynamics.toString()})(${JSON.stringify(channel)});`);
@@ -1089,19 +1089,19 @@ function startLocalFollowing() {
         event.stopPropagation();
         const current = getProfile();
         if (!current) return;
-        if ((0, import_chunk_XNB6TDTM.localFollowSnapshot)().accounts.some((account) => account.uid === current.uid)) {
-          (0, import_chunk_XNB6TDTM.removeLocalFollow)(current.uid);
+        if ((0, import_chunk_ANJWU6BZ.localFollowSnapshot)().accounts.some((account) => account.uid === current.uid)) {
+          (0, import_chunk_ANJWU6BZ.removeLocalFollow)(current.uid);
           scan();
           feedback.finish("delete");
           return;
         }
         node.disabled = true;
         try {
-          const profile2 = current.name ? current : await new import_chunk_XNB6TDTM.LocalFollowApi().profile(current.uid, new AbortController().signal);
-          const before = JSON.stringify((0, import_chunk_XNB6TDTM.localFollowSnapshot)());
-          (0, import_chunk_XNB6TDTM.addLocalFollow)(profile2);
-          (0, import_chunk_XNB6TDTM.writeLocalFollowCache)(profile2.uid, profile2);
-          if (before !== JSON.stringify((0, import_chunk_XNB6TDTM.localFollowSnapshot)())) feedback.finish("success");
+          const profile2 = current.name ? current : await new import_chunk_ANJWU6BZ.LocalFollowApi().profile(current.uid, new AbortController().signal);
+          const before = JSON.stringify((0, import_chunk_ANJWU6BZ.localFollowSnapshot)());
+          (0, import_chunk_ANJWU6BZ.addLocalFollow)(profile2);
+          (0, import_chunk_ANJWU6BZ.writeLocalFollowCache)(profile2.uid, profile2);
+          if (before !== JSON.stringify((0, import_chunk_ANJWU6BZ.localFollowSnapshot)())) feedback.finish("success");
         } catch (error) {
           node.title = error instanceof Error ? error.message : "\u6DFB\u52A0\u5931\u8D25";
           node.textContent = "\u91CD\u8BD5\u6DFB\u52A0\u672C\u5730\u5173\u6CE8";
@@ -1116,13 +1116,13 @@ function startLocalFollowing() {
       (0, import_chunk_GXQB555T.styleAtelierAction)(node);
     }
     (0, import_chunk_GXQB555T.placeVideoUpAction)(root, node, "follow");
-    const followed = (0, import_chunk_XNB6TDTM.localFollowSnapshot)().accounts.some((account) => account.uid === profile.uid);
+    const followed = (0, import_chunk_ANJWU6BZ.localFollowSnapshot)().accounts.some((account) => account.uid === profile.uid);
     const label = followed ? "\u79FB\u9664\u672C\u5730\u5173\u6CE8" : "\u6DFB\u52A0\u672C\u5730\u5173\u6CE8";
     if (node.textContent !== label) node.textContent = label;
     node.setAttribute("aria-pressed", String(followed));
     if (followed) {
-      const cache = (0, import_chunk_XNB6TDTM.readLocalFollowCache)(profile.uid);
-      if (profile.name && profile.name !== cache.name || profile.face && profile.face !== cache.face) (0, import_chunk_XNB6TDTM.writeLocalFollowCache)(profile.uid, { name: profile.name || cache.name, face: profile.face || cache.face });
+      const cache = (0, import_chunk_ANJWU6BZ.readLocalFollowCache)(profile.uid);
+      if (profile.name && profile.name !== cache.name || profile.face && profile.face !== cache.face) (0, import_chunk_ANJWU6BZ.writeLocalFollowCache)(profile.uid, { name: profile.name || cache.name, face: profile.face || cache.face });
     }
   }
   function scan() {
@@ -1141,10 +1141,10 @@ function startLocalFollowing() {
         }
         attach(actions ?? space.target, () => localProfileFromSpace()?.profile ?? null, actions ?? parent);
       }
-      const followed = (0, import_chunk_XNB6TDTM.localFollowSnapshot)().accounts.some((account) => account.uid === space.profile.uid);
+      const followed = (0, import_chunk_ANJWU6BZ.localFollowSnapshot)().accounts.some((account) => account.uid === space.profile.uid);
       if (followed && lastVisited !== space.profile.uid) {
         lastVisited = space.profile.uid;
-        (0, import_chunk_XNB6TDTM.recordLocalFollowVisit)(lastVisited);
+        (0, import_chunk_ANJWU6BZ.recordLocalFollowVisit)(lastVisited);
       }
       if (!followed) lastVisited = "";
     } else lastVisited = "";
@@ -1161,7 +1161,7 @@ function startLocalFollowing() {
   }
   observer.observe(document.documentElement || document, { childList: true, subtree: true });
   document.addEventListener("DOMContentLoaded", schedule, { once: true });
-  window.addEventListener(import_chunk_XNB6TDTM.localFollowChangedEvent, schedule);
+  window.addEventListener(import_chunk_ANJWU6BZ.localFollowChangedEvent, schedule);
   window.addEventListener("popstate", schedule);
   window.addEventListener("pagehide", () => observer.disconnect(), { once: true });
   window.addEventListener("pageshow", () => {
@@ -1345,7 +1345,7 @@ function startAtelierLauncher() {
   quickSync.append(quickSyncIcon, quickSyncLabel);
   const updateQuickSync = () => {
     try {
-      const s = (0, import_chunk_HITCWYY2.status)();
+      const s = (0, import_chunk_MITP3BZK.status)();
       quickSync.hidden = !s.configured;
       if (!s.configured) return;
       quickSync.disabled = s.busy;
@@ -1376,14 +1376,14 @@ function startAtelierLauncher() {
   };
   quickSync.addEventListener("click", () => {
     toggle(false);
-    const s = (0, import_chunk_HITCWYY2.status)();
+    const s = (0, import_chunk_MITP3BZK.status)();
     if (!s.configured || s.paused) {
       (0, import_chunk_2DEKNVLQ.openAtelier)("sync");
       return;
     }
     const feedback = (0, import_chunk_2DEKNVLQ.soundTask)("start", () => host.isConnected);
-    void (0, import_chunk_HITCWYY2.synchronize)(true).then((result) => {
-      const next = (0, import_chunk_HITCWYY2.status)();
+    void (0, import_chunk_MITP3BZK.synchronize)(true).then((result) => {
+      const next = (0, import_chunk_MITP3BZK.status)();
       if (result === "success") {
         (0, import_chunk_2DEKNVLQ.showInfoLog)("\u4E91\u540C\u6B65\u5B8C\u6210", "success", 2800);
         feedback.finish("complete");
@@ -1400,7 +1400,7 @@ function startAtelierLauncher() {
     });
   });
   window.addEventListener("atelier-sync-status", updateQuickSync);
-  window.addEventListener(import_chunk_HITCWYY2.syncAlertEvent, (event) => {
+  window.addEventListener(import_chunk_MITP3BZK.syncAlertEvent, (event) => {
     const detail = event.detail;
     if (detail?.message) (0, import_chunk_2DEKNVLQ.showInfoLog)(`\u4E91\u540C\u6B65\uFF1A${detail.message}`, detail.tone ?? "warning", 5e3);
   });
@@ -1603,13 +1603,13 @@ var modules = [
       if (typeof GM_registerMenuCommand === "function") GM_registerMenuCommand("Bili Atelier \u97F3\u6548\u8BBE\u7F6E", open);
     }
   },
-  { name: "\u672C\u5730\u5173\u6CE8\u5B58\u50A8", phase: "start", gm: {}, start: import_chunk_XNB6TDTM.startLocalFollowingStore },
+  { name: "\u672C\u5730\u5173\u6CE8\u5B58\u50A8", phase: "start", gm: {}, start: import_chunk_ANJWU6BZ.startLocalFollowingStore },
   {
     name: "\u4E91\u540C\u6B65",
     phase: "start",
     gm: {},
     start() {
-      (0, import_chunk_HITCWYY2.startSync)();
+      (0, import_chunk_MITP3BZK.startSync)();
       if (typeof GM_registerMenuCommand === "function") GM_registerMenuCommand("Bili Atelier \u4E91\u540C\u6B65", () => (0, import_chunk_2DEKNVLQ.openAtelier)("sync"));
     }
   },
@@ -6354,7 +6354,7 @@ __export(stdin_exports, {
   testConnection: () => testConnection
 });
 module.exports = __toCommonJS(stdin_exports);
-var import_chunk_XNB6TDTM = require("./core-blocker-content-editor.js");
+var import_chunk_ANJWU6BZ = require("./core-blocker-content-editor.js");
 var import_chunk_2DEKNVLQ = require("./core-core-bili-endpoints.js");
 var backupSchema = "bili-atelier-backup";
 var backupVersion = 1;
@@ -6464,10 +6464,10 @@ function applyPcPreferences(prefs) {
   }
 }
 async function buildPcBackupSnapshot(kind, now = /* @__PURE__ */ new Date()) {
-  const lf = (0, import_chunk_XNB6TDTM.localFollowSnapshot)();
+  const lf = (0, import_chunk_ANJWU6BZ.localFollowSnapshot)();
   const data = {
     viewed: (0, import_chunk_2DEKNVLQ.readViewedStorage)(),
-    blocker: { rules: (0, import_chunk_XNB6TDTM.exportNonEmptyRuleSnapshot)() },
+    blocker: { rules: (0, import_chunk_ANJWU6BZ.exportNonEmptyRuleSnapshot)() },
     localFollowing: {
       accounts: lf.accounts.map(({ uid, name, face, addedAt, groupIds }) => ({ uid, name, face, addedAt, groupIds: [...groupIds] })),
       groups: lf.groups.map((g) => g.icon !== void 0 ? { id: g.id, name: g.name, icon: g.icon } : { id: g.id, name: g.name })
@@ -6558,16 +6558,16 @@ function expiredBackupFileNames(backups, platform) {
 function applyBackupSnapshotToPc(snapshot) {
   (0, import_chunk_2DEKNVLQ.writeViewedStorage)(snapshot.data.viewed, "overwrite");
   if (snapshot.platform === "pc") {
-    (0, import_chunk_XNB6TDTM.importRuleSnapshot)(snapshot.data.blocker.rules, "overwrite");
+    (0, import_chunk_ANJWU6BZ.importRuleSnapshot)(snapshot.data.blocker.rules, "overwrite");
     applyPcPreferences(snapshot.data.pcPreferences);
   } else {
     const syncedOnly = {
       precise_uid: snapshot.data.blocker.rules.precise_uid ?? [],
       precise_name: snapshot.data.blocker.rules.precise_name ?? []
     };
-    (0, import_chunk_XNB6TDTM.importRuleSnapshot)(syncedOnly, "overwrite");
+    (0, import_chunk_ANJWU6BZ.importRuleSnapshot)(syncedOnly, "overwrite");
   }
-  (0, import_chunk_XNB6TDTM.restoreLocalFollowSnapshot)(snapshot.data.localFollowing);
+  (0, import_chunk_ANJWU6BZ.restoreLocalFollowSnapshot)(snapshot.data.localFollowing);
 }
 var B2_AUTH_TTL_MS = 22 * 60 * 60 * 1e3;
 var B2HttpError = class extends Error {
@@ -6821,41 +6821,41 @@ var dedupeFollowOps = (groups) => {
 var localFollowJournal = {
   directory: "local-following-ops",
   async pull(remote, stopped) {
-    const files = await remote.newFiles(new Set((0, import_chunk_XNB6TDTM.localFollowRecords)().map(([id]) => id)), import_chunk_XNB6TDTM.parseLocalFollowBatch, stopped);
-    if (files) (0, import_chunk_XNB6TDTM.mergeLocalFollowOperations)((0, import_chunk_XNB6TDTM.localFollowKnown)(), ...files.map(([, b]) => b.operations));
+    const files = await remote.newFiles(new Set((0, import_chunk_ANJWU6BZ.localFollowRecords)().map(([id]) => id)), import_chunk_ANJWU6BZ.parseLocalFollowBatch, stopped);
+    if (files) (0, import_chunk_ANJWU6BZ.mergeLocalFollowOperations)((0, import_chunk_ANJWU6BZ.localFollowKnown)(), ...files.map(([, b]) => b.operations));
     return files;
   },
   apply(files) {
-    (0, import_chunk_XNB6TDTM.mergeRemoteLocalFollow)(files);
+    (0, import_chunk_ANJWU6BZ.mergeRemoteLocalFollow)(files);
     const receivedIds = new Set(files.map(([id]) => id));
-    const outbox = (0, import_chunk_XNB6TDTM.readLocalFollowOutbox)();
+    const outbox = (0, import_chunk_ANJWU6BZ.readLocalFollowOutbox)();
     if (outbox.length && receivedIds.size) {
       const remaining = [];
       for (const entry of outbox) {
         if (receivedIds.has(entry.id)) {
-          for (const source of entry.sources) (0, import_chunk_XNB6TDTM.markLocalFollowSent)(source);
+          for (const source of entry.sources) (0, import_chunk_ANJWU6BZ.markLocalFollowSent)(source);
         } else remaining.push(entry);
       }
-      if (remaining.length !== outbox.length) (0, import_chunk_XNB6TDTM.writeLocalFollowOutbox)(remaining);
+      if (remaining.length !== outbox.length) (0, import_chunk_ANJWU6BZ.writeLocalFollowOutbox)(remaining);
     }
   },
   async upload(remote, stopped) {
-    const outbox = (0, import_chunk_XNB6TDTM.readLocalFollowOutbox)();
+    const outbox = (0, import_chunk_ANJWU6BZ.readLocalFollowOutbox)();
     while (outbox.length) {
       if (stopped()) return;
       const entry = outbox[0];
       await remote.upload(entry.id, entry.batch);
-      (0, import_chunk_XNB6TDTM.storeConsolidatedLocalFollowBatch)(entry.id, entry.batch, entry.sources);
+      (0, import_chunk_ANJWU6BZ.storeConsolidatedLocalFollowBatch)(entry.id, entry.batch, entry.sources);
       outbox.shift();
-      (0, import_chunk_XNB6TDTM.writeLocalFollowOutbox)(outbox);
+      (0, import_chunk_ANJWU6BZ.writeLocalFollowOutbox)(outbox);
     }
-    const unsent = (0, import_chunk_XNB6TDTM.localFollowRecords)().filter(([id]) => !(0, import_chunk_XNB6TDTM.localFollowIsSent)(id));
+    const unsent = (0, import_chunk_ANJWU6BZ.localFollowRecords)().filter(([id]) => !(0, import_chunk_ANJWU6BZ.localFollowIsSent)(id));
     if (!unsent.length) return;
     if (unsent.length === 1) {
       if (stopped()) return;
       const [id, b] = unsent[0];
       await remote.upload(id, b);
-      (0, import_chunk_XNB6TDTM.markLocalFollowSent)(id);
+      (0, import_chunk_ANJWU6BZ.markLocalFollowSent)(id);
       return;
     }
     const merged = dedupeFollowOps(unsent.map(([, b]) => b.operations));
@@ -6864,18 +6864,18 @@ var localFollowJournal = {
     for (let i = 0; i < merged.length; i += 1e4) {
       staged.push({
         id: crypto.randomUUID(),
-        batch: (0, import_chunk_XNB6TDTM.localFollowBatch)(merged.slice(i, i + 1e4)),
+        batch: (0, import_chunk_ANJWU6BZ.localFollowBatch)(merged.slice(i, i + 1e4)),
         sources: i + 1e4 >= merged.length ? sources : []
       });
     }
-    (0, import_chunk_XNB6TDTM.writeLocalFollowOutbox)(staged);
+    (0, import_chunk_ANJWU6BZ.writeLocalFollowOutbox)(staged);
     while (staged.length) {
       if (stopped()) return;
       const entry = staged[0];
       await remote.upload(entry.id, entry.batch);
-      (0, import_chunk_XNB6TDTM.storeConsolidatedLocalFollowBatch)(entry.id, entry.batch, entry.sources);
+      (0, import_chunk_ANJWU6BZ.storeConsolidatedLocalFollowBatch)(entry.id, entry.batch, entry.sources);
       staged.shift();
-      (0, import_chunk_XNB6TDTM.writeLocalFollowOutbox)(staged);
+      (0, import_chunk_ANJWU6BZ.writeLocalFollowOutbox)(staged);
     }
   },
   async consolidate(remote, activeIds, stopped, options) {
@@ -6883,7 +6883,7 @@ var localFollowJournal = {
     const maxBatchOps = Math.min(1e4, Math.max(100, options.maxBatchOps));
     const maxFiles = Math.max(2, options.maxFilesPerRound ?? 80);
     if (activeIds.length < threshold) return 0;
-    const localMap = new Map((0, import_chunk_XNB6TDTM.localFollowRecords)());
+    const localMap = new Map((0, import_chunk_ANJWU6BZ.localFollowRecords)());
     const candidates = [];
     for (const id of activeIds) {
       const b = localMap.get(id);
@@ -6896,13 +6896,13 @@ var localFollowJournal = {
     const merged = dedupeFollowOps(candidates.map(([, b]) => b.operations));
     const packed = [];
     for (let i = 0; i < merged.length; i += maxBatchOps) {
-      packed.push([crypto.randomUUID(), (0, import_chunk_XNB6TDTM.localFollowBatch)(merged.slice(i, i + maxBatchOps))]);
+      packed.push([crypto.randomUUID(), (0, import_chunk_ANJWU6BZ.localFollowBatch)(merged.slice(i, i + maxBatchOps))]);
     }
     if (packed.length >= candidates.length) return 0;
     for (const [id, b] of packed) {
       if (stopped()) return 0;
       await remote.upload(id, b);
-      (0, import_chunk_XNB6TDTM.storeConsolidatedLocalFollowBatch)(id, b);
+      (0, import_chunk_ANJWU6BZ.storeConsolidatedLocalFollowBatch)(id, b);
     }
     const hidden = /* @__PURE__ */ new Set();
     let cursor = 0;
@@ -6918,14 +6918,14 @@ var localFollowJournal = {
       }
     };
     await Promise.all(Array.from({ length: Math.min(4, candidates.length) }, worker));
-    (0, import_chunk_XNB6TDTM.pruneHiddenLocalFollowKeys)(hidden);
+    (0, import_chunk_ANJWU6BZ.pruneHiddenLocalFollowKeys)(hidden);
     return hidden.size;
   },
-  pending: import_chunk_XNB6TDTM.localFollowPending
+  pending: import_chunk_ANJWU6BZ.localFollowPending
 };
 var atelierDataSchema = "bili-atelier-data";
 var atelierDataVersion = 1;
-var ruleKeySet = new Set(import_chunk_XNB6TDTM.ruleDefinitions.map((rule) => rule.key));
+var ruleKeySet = new Set(import_chunk_ANJWU6BZ.ruleDefinitions.map((rule) => rule.key));
 function splitLegacyBlockerExport(value) {
   const rules = {};
   const legacySettings = {};
@@ -6945,7 +6945,7 @@ function createAtelierDataPackage(input = {}) {
     exportedAt: (/* @__PURE__ */ new Date()).toISOString(),
     viewed: input.viewed || (0, import_chunk_2DEKNVLQ.readViewedStorage)(),
     blocker: {
-      rules: input.blockerRules || (0, import_chunk_XNB6TDTM.exportNonEmptyRuleSnapshot)(),
+      rules: input.blockerRules || (0, import_chunk_ANJWU6BZ.exportNonEmptyRuleSnapshot)(),
       legacySettings: input.legacySettings
     }
   };
@@ -6953,7 +6953,7 @@ function createAtelierDataPackage(input = {}) {
 function exportAtelierDataPackage() {
   return createAtelierDataPackage({
     viewed: (0, import_chunk_2DEKNVLQ.readViewedStorage)(),
-    blockerRules: (0, import_chunk_XNB6TDTM.exportNonEmptyRuleSnapshot)()
+    blockerRules: (0, import_chunk_ANJWU6BZ.exportNonEmptyRuleSnapshot)()
   });
 }
 function exportViewedDataPackage() {
@@ -6991,12 +6991,12 @@ function normalizeAtelierDataInput(value) {
 function importAtelierDataInput(value, mode) {
   const normalized = normalizeAtelierDataInput(value);
   const viewed = (0, import_chunk_2DEKNVLQ.writeViewedStorage)(normalized.viewed, mode);
-  const rulesResult = (0, import_chunk_XNB6TDTM.importRuleSnapshot)(normalized.blocker.rules, mode);
+  const rulesResult = (0, import_chunk_ANJWU6BZ.importRuleSnapshot)(normalized.blocker.rules, mode);
   return {
     status: true,
     res: `\u5BFC\u5165\u5B8C\u6210\uFF1A\u5DF2\u770B ${viewed.items.length} \u6761\uFF1B${rulesResult.res}`,
     viewed,
-    rules: (0, import_chunk_XNB6TDTM.readRuleSnapshot)()
+    rules: (0, import_chunk_ANJWU6BZ.readRuleSnapshot)()
   };
 }
 var seedId = (key) => `seed:${key}`;
@@ -7062,7 +7062,7 @@ function changes(before, after, known2, uuid) {
 var prefix = "AtelierSync_";
 var recordsPrefix = `${prefix}record_`;
 var outboxKey = `${prefix}outbox`;
-var stores = [import_chunk_2DEKNVLQ.viewedSyncStore, import_chunk_XNB6TDTM.blockedUserSyncStore];
+var stores = [import_chunk_2DEKNVLQ.viewedSyncStore, import_chunk_ANJWU6BZ.blockedUserSyncStore];
 function readOutbox() {
   const raw = GM_getValue(outboxKey, null);
   if (!Array.isArray(raw)) return [];
@@ -7903,7 +7903,7 @@ function downloadBackup() {
   saveJson(viewedJournalBackup(), "atelier-before-sync.json");
 }
 function downloadLocalFollowBackup() {
-  const value = (0, import_chunk_XNB6TDTM.localFollowBackup)();
+  const value = (0, import_chunk_ANJWU6BZ.localFollowBackup)();
   if (value == null) throw new Error("\u672C\u5730\u5173\u6CE8\u5C1A\u672A\u9996\u6B21\u5408\u5E76\uFF0C\u5907\u4EFD\u5C06\u5728\u9996\u6B21\u5408\u5E76\u524D\u4FDD\u5B58");
   saveJson(value, "atelier-local-following-before-sync.json");
 }
@@ -7916,7 +7916,7 @@ function startSync() {
     notify();
     schedulePush();
   });
-  (0, import_chunk_XNB6TDTM.onLocalFollowMutation)(() => {
+  (0, import_chunk_ANJWU6BZ.onLocalFollowMutation)(() => {
     notify();
     schedulePush();
   });
@@ -8032,7 +8032,7 @@ __export(stdin_exports, {
   ruleMenuItems: () => ruleMenuItems
 });
 module.exports = __toCommonJS(stdin_exports);
-var import_chunk_XNB6TDTM = require("./core-blocker-content-editor.js");
+var import_chunk_ANJWU6BZ = require("./core-blocker-content-editor.js");
 var import_chunk_GXQB555T = require("./core-core-config.js");
 var import_chunk_2DEKNVLQ = require("./core-core-bili-endpoints.js");
 var targets = /* @__PURE__ */ new WeakMap();
@@ -8065,8 +8065,8 @@ function ruleMenuItems(card, kind, seed) {
   const selection = window.getSelection();
   const selected = selection && card.contains(selection.anchorNode) && card.contains(selection.focusNode) ? selection.toString().trim() : "";
   return [
-    { label: "\u8BBE\u7F6E\u5C4F\u853D\u89C4\u5219", disabled: !import_chunk_GXQB555T.config.blocker.enabled, action: () => (0, import_chunk_XNB6TDTM.editContentRule)(kind, selected || seed) },
-    { label: "\u7BA1\u7406\u6240\u6709\u5C4F\u853D\u89C4\u5219", disabled: !import_chunk_GXQB555T.config.blocker.enabled, action: () => (0, import_chunk_XNB6TDTM.manageContentRules)(kind) }
+    { label: "\u8BBE\u7F6E\u5C4F\u853D\u89C4\u5219", disabled: !import_chunk_GXQB555T.config.blocker.enabled, action: () => (0, import_chunk_ANJWU6BZ.editContentRule)(kind, selected || seed) },
+    { label: "\u7BA1\u7406\u6240\u6709\u5C4F\u853D\u89C4\u5219", disabled: !import_chunk_GXQB555T.config.blocker.enabled, action: () => (0, import_chunk_ANJWU6BZ.manageContentRules)(kind) }
   ];
 }
 function videoActions(value) {
@@ -8179,10 +8179,10 @@ var checks = {
   ]
 };
 function readRuleSnapshotWithHistoryAliases() {
-  const rules = (0, import_chunk_XNB6TDTM.readRuleSnapshot)();
+  const rules = (0, import_chunk_ANJWU6BZ.readRuleSnapshot)();
   const preciseNameAliases = new Set(rules.precise_name.map((item) => String(item)));
   for (const entry of (0, import_chunk_2DEKNVLQ.readBlockHistory)()) {
-    if (entry.kind !== "comment" || entry.uid === void 0 || !entry.name || (0, import_chunk_XNB6TDTM.exactMatch)(rules.precise_uid, entry.uid) === null) {
+    if (entry.kind !== "comment" || entry.uid === void 0 || !entry.name || (0, import_chunk_ANJWU6BZ.exactMatch)(rules.precise_uid, entry.uid) === null) {
       continue;
     }
     preciseNameAliases.add(entry.name);
@@ -8194,12 +8194,12 @@ function readRuleSnapshotWithHistoryAliases() {
 }
 function blockUser(uid, name, rules) {
   if (uid !== void 0) {
-    const uidMatch = (0, import_chunk_XNB6TDTM.exactMatch)(rules.precise_uid, uid);
+    const uidMatch = (0, import_chunk_ANJWU6BZ.exactMatch)(rules.precise_uid, uid);
     if (uidMatch) {
       return { type: "\u7CBE\u786E UID", matching: uidMatch.matching, ruleKey: "precise_uid", ruleValue: uidMatch.matching };
     }
   }
-  const nameMatch = (0, import_chunk_XNB6TDTM.blockExactFuzzyRegex)(name, {
+  const nameMatch = (0, import_chunk_ANJWU6BZ.blockExactFuzzyRegex)(name, {
     exactRules: rules.precise_name,
     fuzzyRules: rules.name,
     regexRules: rules.nameCanonical,
@@ -8215,10 +8215,10 @@ function blockUser(uid, name, rules) {
 function runCheck(check, item, rules) {
   const value = item[check.field];
   if ("exact" in check) {
-    const match2 = value ? (0, import_chunk_XNB6TDTM.exactMatch)(rules[check.exact], value) : null;
+    const match2 = value ? (0, import_chunk_ANJWU6BZ.exactMatch)(rules[check.exact], value) : null;
     return match2 && { type: check.label, matching: match2.matching, ruleKey: check.exact, ruleValue: match2.matching };
   }
-  const match = (0, import_chunk_XNB6TDTM.blockExactFuzzyRegex)(value, {
+  const match = (0, import_chunk_ANJWU6BZ.blockExactFuzzyRegex)(value, {
     fuzzyRules: rules[check.fuzzy],
     regexRules: rules[check.regex],
     options: { caseInsensitive: true },
@@ -8229,7 +8229,7 @@ function runCheck(check, item, rules) {
   return { type: `${check.label}${match.kind}`, matching: match.matching, ruleKey, ruleValue: match.matching };
 }
 function decideBlockableItem(item, rules) {
-  if (item.uid !== void 0 && (0, import_chunk_XNB6TDTM.exactMatch)(rules.precise_uid_white, item.uid) !== null) {
+  if (item.uid !== void 0 && (0, import_chunk_ANJWU6BZ.exactMatch)(rules.precise_uid_white, item.uid) !== null) {
     return null;
   }
   const userDecision = blockUser(item.uid, item.name, rules);
@@ -8237,7 +8237,7 @@ function decideBlockableItem(item, rules) {
     return userDecision;
   }
   if (item.kind === "video" || item.kind === "dynamic") {
-    return (0, import_chunk_XNB6TDTM.matchContent)(item.kind, item.parts ?? [{ title: item.title, video: true }, { body: item.content, video: item.kind === "video" }], rules);
+    return (0, import_chunk_ANJWU6BZ.matchContent)(item.kind, item.parts ?? [{ title: item.title, video: true }, { body: item.content, video: item.kind === "video" }], rules);
   }
   for (const check of checks[item.kind]) {
     const decision = runCheck(check, item, rules);
@@ -8359,7 +8359,7 @@ function applyManualBlockChoices(item, rescan, choices, type = "\u624B\u52A8\u5C
   let added = 0;
   let primaryChoice;
   for (const choice of choices) {
-    const result = (0, import_chunk_XNB6TDTM.addRuleItem)(choice.key, choice.value);
+    const result = (0, import_chunk_ANJWU6BZ.addRuleItem)(choice.key, choice.value);
     if (result.status) added++;
     if (result.status || result.res === "\u5DF2\u5B58\u5728\u6B64\u5185\u5BB9") {
       const value = result.status && "value" in result ? result.value : choice.value;
@@ -8383,7 +8383,7 @@ function applyManualBlockChoices(item, rescan, choices, type = "\u624B\u52A8\u5C
     } else {
       (0, import_chunk_2DEKNVLQ.recordBlockHistory)(item, manualDecision);
     }
-    (0, import_chunk_2DEKNVLQ.showInfoLog)(`${type}\uFF1A${(0, import_chunk_XNB6TDTM.shortReadableText)((0, import_chunk_2DEKNVLQ.summarizeBlockedItem)(item), 36)}`, "success");
+    (0, import_chunk_2DEKNVLQ.showInfoLog)(`${type}\uFF1A${(0, import_chunk_ANJWU6BZ.shortReadableText)((0, import_chunk_2DEKNVLQ.summarizeBlockedItem)(item), 36)}`, "success");
     rescan();
     if (hideCurrent) {
       (0, import_chunk_GXQB555T.hideElement)(item, manualDecision);
@@ -8551,16 +8551,16 @@ function handleOwnerBlock(user, target, rescan) {
 }
 var userKey = (user) => `${user.uid ?? ""}|${user.name ?? ""}`;
 function ownerBlockedRules(user) {
-  const rules = (0, import_chunk_XNB6TDTM.readRuleSnapshot)();
+  const rules = (0, import_chunk_ANJWU6BZ.readRuleSnapshot)();
   const blockedRules = [];
   if (user.uid !== void 0) {
-    const uidMatch = (0, import_chunk_XNB6TDTM.exactMatch)(rules.precise_uid, user.uid);
+    const uidMatch = (0, import_chunk_ANJWU6BZ.exactMatch)(rules.precise_uid, user.uid);
     if (uidMatch) {
       blockedRules.push({ key: "precise_uid", value: uidMatch.matching });
     }
   }
   if (user.name) {
-    const nameMatch = (0, import_chunk_XNB6TDTM.exactMatch)(rules.precise_name, user.name);
+    const nameMatch = (0, import_chunk_ANJWU6BZ.exactMatch)(rules.precise_name, user.name);
     if (nameMatch) {
       blockedRules.push({ key: "precise_name", value: nameMatch.matching });
     }
@@ -8583,7 +8583,7 @@ function handleOwnerUnblock(user, rescan) {
   if (blockedRules.length === 0) {
     return false;
   }
-  const failures = blockedRules.map((rule) => (0, import_chunk_XNB6TDTM.removeRuleItem)(rule.key, rule.value)).filter((result) => !result.status);
+  const failures = blockedRules.map((rule) => (0, import_chunk_ANJWU6BZ.removeRuleItem)(rule.key, rule.value)).filter((result) => !result.status);
   if (failures.length > 0) {
     alertManualFailure(String(failures[0].res));
     return false;
@@ -8678,7 +8678,7 @@ function ensureProfileBlockButtons(rescan) {
       event.preventDefault();
       event.stopPropagation();
       const feedback = (0, import_chunk_2DEKNVLQ.soundTask)();
-      const result = user.uid !== void 0 ? (0, import_chunk_XNB6TDTM.addRuleItem)("precise_uid", user.uid) : (0, import_chunk_XNB6TDTM.addRuleItem)("precise_name", user.name);
+      const result = user.uid !== void 0 ? (0, import_chunk_ANJWU6BZ.addRuleItem)("precise_uid", user.uid) : (0, import_chunk_ANJWU6BZ.addRuleItem)("precise_name", user.name);
       void (0, import_chunk_2DEKNVLQ.atelierAlert)(String(result.res));
       feedback.finish(result.status ? "success" : result.res === "\u5DF2\u5B58\u5728\u6B64\u5185\u5BB9" ? "click" : "error");
       if (result.status) {
@@ -9371,6 +9371,13 @@ function localFollowWbiQuery(params, key, now = Date.now()) {
   const query = Object.keys(values).sort().map((name) => `${encodeURIComponent(name)}=${encodeURIComponent(values[name].replace(/[!'()*]/g, ""))}`).join("&");
   return `${query}&w_rid=${localFollowMd5(query + key)}`;
 }
+var beijingDay = (now = Date.now()) => new Date(now + 8 * 36e5).toISOString().slice(0, 10);
+var spaceDeviceReqJson = '{"platform":"web","device":"pc","spmid":"333.1387"}';
+function shouldInvalidateWbi(error, raw) {
+  const status = error instanceof import_chunk_2DEKNVLQ.BiliReadError ? error.status : 0;
+  const code = Number(raw?.code);
+  return status === 412 || code === -352 || code === -403 || code === -412 || code === 412;
+}
 function successful(raw) {
   if (!raw || raw.code !== 0 || !raw.data || typeof raw.data !== "object") {
     const code = Number(raw?.code);
@@ -9379,8 +9386,13 @@ function successful(raw) {
   return raw.data;
 }
 var LocalFollowApi = class {
-  constructor(request = localFollowGmRequest) {
+  constructor(request = localFollowGmRequest, now = Date.now) {
     this.request = request;
+    this.now = now;
+    this.key = "";
+    this.keyDay = "";
+  }
+  invalidateSigningKey() {
     this.key = "";
     this.keyDay = "";
   }
@@ -9394,7 +9406,7 @@ var LocalFollowApi = class {
    * read's timeout or stop never fails the others; a failed lookup is
    * forgotten and the next read tries again. */
   async signingKey(signal) {
-    const day = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+    const day = beijingDay(this.now());
     if (this.key && this.keyDay === day) return this.key;
     const lookup = this.keyLookup ??= this.lookupKey(day).finally(() => {
       this.keyLookup = void 0;
@@ -9424,8 +9436,24 @@ var LocalFollowApi = class {
     if (!normalizeLocalUid(uid)) throw new Error("\u65E0\u6548\u8D26\u53F7");
     const key = await this.signingKey(signal);
     if (signal.aborted) throw new DOMException("\u68C0\u67E5\u5DF2\u53D6\u6D88", "AbortError");
-    const query = localFollowWbiQuery({ host_mid: uid, offset, timezone_offset: String((/* @__PURE__ */ new Date()).getTimezoneOffset()), platform: "web", features: localFollowFeatures, web_location: "333.1387" }, key);
-    const data = successful(await this.request(`https://api.bilibili.com/x/polymer/web-dynamic/v1/feed/space?${query}`, signal));
+    const query = localFollowWbiQuery({
+      host_mid: uid,
+      offset,
+      timezone_offset: String((/* @__PURE__ */ new Date()).getTimezoneOffset()),
+      platform: "web",
+      features: localFollowFeatures,
+      web_location: "333.1387",
+      "x-bili-device-req-json": spaceDeviceReqJson
+    }, key, this.now());
+    let raw;
+    try {
+      raw = await this.request(`https://api.bilibili.com/x/polymer/web-dynamic/v1/feed/space?${query}`, signal);
+    } catch (error) {
+      if (shouldInvalidateWbi(error)) this.invalidateSigningKey();
+      throw error;
+    }
+    if (shouldInvalidateWbi(void 0, raw)) this.invalidateSigningKey();
+    const data = successful(raw);
     if (!Array.isArray(data.items)) throw new import_chunk_2DEKNVLQ.BiliReadError("\u52A8\u6001\u9875\u683C\u5F0F\u65E0\u6548\uFF0C\u4FDD\u7559\u5DF2\u6709\u8BB0\u5F55");
     return data;
   }
@@ -9435,12 +9463,21 @@ var LocalFollowApi = class {
     const url = new URL(nativeUrl);
     url.searchParams.set("offset", offset);
     let href = url.href;
-    if (url.searchParams.has("w_rid")) {
+    const signed = url.searchParams.has("w_rid");
+    if (signed) {
       const params = {};
       for (const [name, value] of url.searchParams) if (name !== "w_rid" && name !== "wts") params[name] = value;
-      href = `${url.origin}${url.pathname}?${localFollowWbiQuery(params, await this.signingKey(signal))}`;
+      href = `${url.origin}${url.pathname}?${localFollowWbiQuery(params, await this.signingKey(signal), this.now())}`;
     }
-    const data = successful(await this.request(localFollowApiUrl(href), signal));
+    let raw;
+    try {
+      raw = await this.request(localFollowApiUrl(href), signal);
+    } catch (error) {
+      if (signed && shouldInvalidateWbi(error)) this.invalidateSigningKey();
+      throw error;
+    }
+    if (signed && shouldInvalidateWbi(void 0, raw)) this.invalidateSigningKey();
+    const data = successful(raw);
     if (!Array.isArray(data.items)) throw new import_chunk_2DEKNVLQ.BiliReadError("\u52A8\u6001\u9875\u683C\u5F0F\u65E0\u6548");
     return data;
   }
@@ -10096,7 +10133,7 @@ __export(stdin_exports, {
   sortLocalFollows: () => sortLocalFollows
 });
 module.exports = __toCommonJS(stdin_exports);
-var import_chunk_XNB6TDTM = require("./core-blocker-content-editor.js");
+var import_chunk_ANJWU6BZ = require("./core-blocker-content-editor.js");
 var import_chunk_2DEKNVLQ = require("./core-core-bili-endpoints.js");
 var localReadLimit = 32;
 var localReadTimeout = 8e3;
@@ -10160,17 +10197,17 @@ var kinds = {
 function observeLocalFollowDynamics(raw, onlyUid) {
   const data = raw;
   if (!data || !Array.isArray(data.items)) return;
-  const followed = new Set((0, import_chunk_XNB6TDTM.localFollowSnapshot)().accounts.map((account) => account.uid));
+  const followed = new Set((0, import_chunk_ANJWU6BZ.localFollowSnapshot)().accounts.map((account) => account.uid));
   const updates = /* @__PURE__ */ new Map();
   for (const item of data.items) {
     const kind = kinds[item?.type], author = item?.modules?.module_author;
-    const uid = (0, import_chunk_XNB6TDTM.normalizeLocalUid)(author?.mid), seconds = Number(author?.pub_ts);
+    const uid = (0, import_chunk_ANJWU6BZ.normalizeLocalUid)(author?.mid), seconds = Number(author?.pub_ts);
     if (!kind || !uid || onlyUid && uid !== onlyUid || !followed.has(uid) || !Number.isSafeInteger(seconds) || seconds <= 0 || !Number.isSafeInteger(seconds * 1e3)) continue;
     const record = updates.get(uid) ?? {};
     record[kind] = Math.max(record[kind] ?? 0, seconds * 1e3);
     updates.set(uid, record);
   }
-  for (const [uid, record] of updates) (0, import_chunk_XNB6TDTM.writeLocalFollowCache)(uid, { updates: record });
+  for (const [uid, record] of updates) (0, import_chunk_ANJWU6BZ.writeLocalFollowCache)(uid, { updates: record });
 }
 function latestLocalFollowUpdate(cache, types) {
   const times = types.map((kind) => cache.updates?.[kind]).filter((value) => Number.isSafeInteger(value) && value > 0);
@@ -10178,7 +10215,7 @@ function latestLocalFollowUpdate(cache, types) {
 }
 var names = new Intl.Collator("zh-CN-u-co-pinyin", { sensitivity: "base", numeric: true });
 function sortLocalFollows(accounts, sort, ascending, types, query = "") {
-  const caches = new Map(accounts.map((account) => [account.uid, (0, import_chunk_XNB6TDTM.readLocalFollowCache)(account.uid)]));
+  const caches = new Map(accounts.map((account) => [account.uid, (0, import_chunk_ANJWU6BZ.readLocalFollowCache)(account.uid)]));
   const term = query.trim().toLocaleLowerCase();
   const name = (account) => caches.get(account.uid)?.name || account.name;
   const value = (account) => sort === "added" ? account.addedAt : sort === "viewed" ? caches.get(account.uid)?.viewedAt : latestLocalFollowUpdate(caches.get(account.uid), types);
@@ -10193,7 +10230,7 @@ function sortLocalFollows(accounts, sort, ascending, types, query = "") {
   });
 }
 var LocalFollowChecker = class {
-  constructor(api = new import_chunk_XNB6TDTM.LocalFollowApi(), changed = () => {
+  constructor(api = new import_chunk_ANJWU6BZ.LocalFollowApi(), changed = () => {
   }, limits = {}) {
     this.api = api;
     this.changed = changed;
@@ -10206,7 +10243,7 @@ var LocalFollowChecker = class {
   async check(uids) {
     if (this.state.running) return "skipped";
     const abort = this.abort = new AbortController();
-    const queue = [...new Set(uids)].filter((uid) => (0, import_chunk_XNB6TDTM.normalizeLocalUid)(uid));
+    const queue = [...new Set(uids)].filter((uid) => (0, import_chunk_ANJWU6BZ.normalizeLocalUid)(uid));
     this.state = { running: true, total: queue.length, completed: 0, failed: 0, message: "\u6B63\u5728\u540C\u65F6\u8BFB\u53D6\u5404\u8D26\u53F7\u539F\u59CB\u52A8\u6001\u7B2C\u4E00\u9875" };
     this.changed(this.state);
     try {
@@ -10215,18 +10252,18 @@ var LocalFollowChecker = class {
         keys: queue,
         batch: abort.signal,
         // Removed accounts need no request; no implicit re-add.
-        read: async (uid, signal) => (0, import_chunk_XNB6TDTM.localFollowSnapshot)().accounts.some((account) => account.uid === uid) ? await this.api.dynamic(uid, signal) : null,
+        read: async (uid, signal) => (0, import_chunk_ANJWU6BZ.localFollowSnapshot)().accounts.some((account) => account.uid === uid) ? await this.api.dynamic(uid, signal) : null,
         onValue: (uid, raw) => {
           if (!raw) return;
           observeLocalFollowDynamics(raw, uid);
-          (0, import_chunk_XNB6TDTM.writeLocalFollowCache)(uid, { checkedAt: Date.now(), checkError: "" });
+          (0, import_chunk_ANJWU6BZ.writeLocalFollowCache)(uid, { checkedAt: Date.now(), checkError: "" });
           this.state.completed++;
           this.changed(this.state);
         },
         onError: (uid, error) => {
           this.state.failed++;
           const message = error instanceof Error ? error.message : "\u8BFB\u53D6\u5931\u8D25";
-          (0, import_chunk_XNB6TDTM.writeLocalFollowCache)(uid, { checkError: message });
+          (0, import_chunk_ANJWU6BZ.writeLocalFollowCache)(uid, { checkError: message });
           this.changed(this.state);
           if (error instanceof import_chunk_2DEKNVLQ.BiliReadError && error.stopsBatch) {
             this.state.message = `${message}\uFF1B\u5DF2\u505C\u6B62\u6574\u6279\uFF0C\u8BF7\u7A0D\u540E\u624B\u52A8\u68C0\u67E5`;
