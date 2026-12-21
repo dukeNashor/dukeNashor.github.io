@@ -2,13 +2,14 @@
 // @name         Bili Atelier
 // @name:zh-CN   Bili Atelier - B站精修工作台
 // @namespace    https://github.com/dukeNashor/bili-atelier
-// @version      0.14.7
+// @version      0.15.0
 // @description  一体化 B 站工具箱：已看标记、屏蔽增强、评论区 IP 属地显示。
 // @author       dukeNashor
 // @match        https://www.bilibili.com/*
 // @match        https://search.bilibili.com/*
 // @match        https://space.bilibili.com/*
 // @match        https://t.bilibili.com/*
+// @match        https://live.bilibili.com/*
 // @exclude      https://member.bilibili.com/*
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=bilibili.com
 // @homepageURL  https://dukenashor.github.io/bili-atelier/
@@ -22,6 +23,9 @@
 // @connect      api.bilibili.com
 // @connect      app.bilibili.com
 // @connect      passport.bilibili.com
+// @connect      192.168.42.151
+// @connect      localhost
+// @connect      127.0.0.1
 // @grant        GM_xmlhttpRequest
 // @grant        GM_addValueChangeListener
 // @grant        GM_listValues
@@ -59,18 +63,20 @@
 // @resource     atelier_xpstart_wav https://dukenashor.github.io/bili-atelier/resources/xpstart.d5712a8963eb3e1e181b25649ecff3080ede89c96350eb07e7d7cad429e959ea.wav#sha256=d5712a8963eb3e1e181b25649ecff3080ede89c96350eb07e7d7cad429e959ea
 // @resource     atelier_bliss_night_jpg https://dukenashor.github.io/bili-atelier/resources/bliss-night.14889633de9fbdeb5d8e638edc8e96d4e6657507a5173d85d5edfdf108a8cca7.jpg#sha256=14889633de9fbdeb5d8e638edc8e96d4e6657507a5173d85d5edfdf108a8cca7
 // @resource     atelier_bliss_jpg https://dukenashor.github.io/bili-atelier/resources/bliss.aecf72dc2cb3efd15575f081af8907ff5138d5c342d76b23d3bdb5e4db567720.jpg#sha256=aecf72dc2cb3efd15575f081af8907ff5138d5c342d76b23d3bdb5e4db567720
-// @resource     atelier_mod_atelier_window https://dukenashor.github.io/bili-atelier/modules/atelier-window.aa2774837a9c2440e053724c3cd98e3080fdc023ff53a52046927ce5cd99501a.js#sha256=aa2774837a9c2440e053724c3cd98e3080fdc023ff53a52046927ce5cd99501a
-// @resource     atelier_mod_luna_header https://dukenashor.github.io/bili-atelier/modules/luna-header.b5ab691c0cba109310b6e3cf768b5ce63f87808ada0e91011aa49d8078a6bab6.js#sha256=b5ab691c0cba109310b6e3cf768b5ce63f87808ada0e91011aa49d8078a6bab6
-// @resource     atelier_mod_luna_shared https://dukenashor.github.io/bili-atelier/modules/luna-shared.18f9ba0dcb020e79eb4739ea15e33fa9a8c7623ac9ea7704ffd445fa40099a34.js#sha256=18f9ba0dcb020e79eb4739ea15e33fa9a8c7623ac9ea7704ffd445fa40099a34
-// @resource     atelier_mod_page_feed https://dukenashor.github.io/bili-atelier/modules/page-feed.3a1df0f5a074766c79a86fdcde17e1f32b21895bf0663a08d518aa68c8936101.js#sha256=3a1df0f5a074766c79a86fdcde17e1f32b21895bf0663a08d518aa68c8936101
-// @resource     atelier_mod_page_history https://dukenashor.github.io/bili-atelier/modules/page-history.1807ecb6fe35e13dae816f873ac25abf6d4755a8c33c94c0d3116723e0ae676a.js#sha256=1807ecb6fe35e13dae816f873ac25abf6d4755a8c33c94c0d3116723e0ae676a
-// @resource     atelier_mod_page_space https://dukenashor.github.io/bili-atelier/modules/page-space.e67d507c771c7a4c04a282ad834fdd6b4cfdf17fa699ca5555b842d706583bcb.js#sha256=e67d507c771c7a4c04a282ad834fdd6b4cfdf17fa699ca5555b842d706583bcb
-// @resource     atelier_mod_page_video https://dukenashor.github.io/bili-atelier/modules/page-video.db983b90425915b34184cdee61a6ef83b103ab4abb6ec33f00c954f7c7316522.js#sha256=db983b90425915b34184cdee61a6ef83b103ab4abb6ec33f00c954f7c7316522
-// @resource     atelier_mod_shared_dynamic_list https://dukenashor.github.io/bili-atelier/modules/shared-dynamic-list.3480c0a9395fb39c6a985f4459a46965d06f7f485351f9e72121f1e7413d572d.js#sha256=3480c0a9395fb39c6a985f4459a46965d06f7f485351f9e72121f1e7413d572d
-// @resource     atelier_mod_shared_groups https://dukenashor.github.io/bili-atelier/modules/shared-groups.3688e4c63c6f76a707072e671963352f19ab50e7e1a102c57d3748e4b4708132.js#sha256=3688e4c63c6f76a707072e671963352f19ab50e7e1a102c57d3748e4b4708132
-// @resource     atelier_mod_shared_ip_location https://dukenashor.github.io/bili-atelier/modules/shared-ip-location.659684e04a97348cbc61e8bb4d61e67f7b7cff5c5df0d5f00dc57fe654169b58.js#sha256=659684e04a97348cbc61e8bb4d61e67f7b7cff5c5df0d5f00dc57fe654169b58
+// @resource     atelier_mod_atelier_window https://dukenashor.github.io/bili-atelier/modules/atelier-window.f5b277c1c0b647ee0309f7f3d4c78632e925552f0016f910d215320ef5e8137c.js#sha256=f5b277c1c0b647ee0309f7f3d4c78632e925552f0016f910d215320ef5e8137c
+// @resource     atelier_mod_luna_header https://dukenashor.github.io/bili-atelier/modules/luna-header.cd9fa044a1471de459c117362802851c56eb77189a40ea07650b334ee07fdfc8.js#sha256=cd9fa044a1471de459c117362802851c56eb77189a40ea07650b334ee07fdfc8
+// @resource     atelier_mod_luna_shared https://dukenashor.github.io/bili-atelier/modules/luna-shared.1c1dfe3a891254eb81b3ae5489b8f74ae857b00acaf721eb4925da129b24e5af.js#sha256=1c1dfe3a891254eb81b3ae5489b8f74ae857b00acaf721eb4925da129b24e5af
+// @resource     atelier_mod_page_feed https://dukenashor.github.io/bili-atelier/modules/page-feed.e36c5df74c3ef5aadeac2f3ca6975d34166eeb6a29729dd2e790d58b80d8d7ab.js#sha256=e36c5df74c3ef5aadeac2f3ca6975d34166eeb6a29729dd2e790d58b80d8d7ab
+// @resource     atelier_mod_page_history https://dukenashor.github.io/bili-atelier/modules/page-history.18a4c1a2eccb35beeff6adaca9b58032848d3708ae5ecc820b50820f74cd4623.js#sha256=18a4c1a2eccb35beeff6adaca9b58032848d3708ae5ecc820b50820f74cd4623
+// @resource     atelier_mod_page_space https://dukenashor.github.io/bili-atelier/modules/page-space.2ccb91a8eb65a5a70b267718dbf5bbbc1d6c56d538a3f6cf8c088796ed9c4064.js#sha256=2ccb91a8eb65a5a70b267718dbf5bbbc1d6c56d538a3f6cf8c088796ed9c4064
+// @resource     atelier_mod_page_video https://dukenashor.github.io/bili-atelier/modules/page-video.8cc651acffb79163002d2851a398fc77f1cc1f1fe8b5d8757d5015270f5221f4.js#sha256=8cc651acffb79163002d2851a398fc77f1cc1f1fe8b5d8757d5015270f5221f4
+// @resource     atelier_mod_shared_cast https://dukenashor.github.io/bili-atelier/modules/shared-cast.9467fdb19f3a5a0d12299573e20109bf09fe6405d9b67681991e3371dc62d2e7.js#sha256=9467fdb19f3a5a0d12299573e20109bf09fe6405d9b67681991e3371dc62d2e7
+// @resource     atelier_mod_shared_dynamic_list https://dukenashor.github.io/bili-atelier/modules/shared-dynamic-list.92291f4b5d94f9829db06e83b0973f066010ef8c02cb0c90b8401bc28b940ac9.js#sha256=92291f4b5d94f9829db06e83b0973f066010ef8c02cb0c90b8401bc28b940ac9
+// @resource     atelier_mod_shared_groups https://dukenashor.github.io/bili-atelier/modules/shared-groups.4a1b3b7b1ba0a016f52487c3ab9d499a945aa765109ad1205732a332a9a268e4.js#sha256=4a1b3b7b1ba0a016f52487c3ab9d499a945aa765109ad1205732a332a9a268e4
+// @resource     atelier_mod_shared_ip_location https://dukenashor.github.io/bili-atelier/modules/shared-ip-location.7c5ce87c4cf712361d32a3bca5c5ee0e28a91e1d9d9e544cb6587c684541c64e.js#sha256=7c5ce87c4cf712361d32a3bca5c5ee0e28a91e1d9d9e544cb6587c684541c64e
 // @resource     atelier_mod_shared_layout https://dukenashor.github.io/bili-atelier/modules/shared-layout.6b5d73642ce72a925ebce4971c1017f254ac46b94cb7205f9e9d53ce0d44d729.js#sha256=6b5d73642ce72a925ebce4971c1017f254ac46b94cb7205f9e9d53ce0d44d729
-// @resource     atelier_mod_shared_shell_icon https://dukenashor.github.io/bili-atelier/modules/shared-shell-icon.18ade3580088cb58fca2abec8704df45c0874b848fad3659b32b643f66a020f6.js#sha256=18ade3580088cb58fca2abec8704df45c0874b848fad3659b32b643f66a020f6
+// @resource     atelier_mod_shared_shell_icon https://dukenashor.github.io/bili-atelier/modules/shared-shell-icon.ba4d67e34dd515150c6ac2d789b4716853a932ab86b608324e6a4105792d3078.js#sha256=ba4d67e34dd515150c6ac2d789b4716853a932ab86b608324e6a4105792d3078
+// @resource     atelier_mod_shared_ui_window_drag https://dukenashor.github.io/bili-atelier/modules/shared-ui-window-drag.e5659d6457c215564d2bfe8f420506314cc120c88cc83f888ec6791137820221.js#sha256=e5659d6457c215564d2bfe8f420506314cc120c88cc83f888ec6791137820221
 // @downloadURL  https://dukenashor.github.io/bili-atelier/bili-toolkit.user.js
 // @updateURL    https://dukenashor.github.io/bili-atelier/bili-toolkit.meta.js
 // ==/UserScript==
@@ -130,16 +136,18 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
   mod
 ));
-var import_chunk_MITP3BZK = require("./core-core-data-package.js");
-var import_chunk_EUBUHGW2 = require("./core-local-following-concurrent.js");
-var import_chunk_IQEZRQ3N = require("./core-video-luna-prefs.js");
-var import_chunk_7LZRXQYZ = require("./core-viewed-marker.js");
-var import_chunk_UVWC2GNZ = require("./core-watch-history-prefs.js");
-var import_chunk_535I2I5R = require("./core-space-luna-prefs.js");
-var import_chunk_WH6EL47O = require("./core-blocker-actions.js");
-var import_chunk_ANJWU6BZ = require("./core-blocker-content-editor.js");
-var import_chunk_GXQB555T = require("./core-core-config.js");
-var import_chunk_2DEKNVLQ = require("./core-core-bili-endpoints.js");
+var import_chunk_6MC7UJFK = require("./core-core-data-package.js");
+var import_chunk_4EY5SBXT = require("./core-cast-protocol.js");
+var import_chunk_HSBNQD56 = require("./core-local-following-concurrent.js");
+var import_chunk_VIAU2V6H = require("./core-video-luna-prefs.js");
+var import_chunk_L74S5WVH = require("./core-viewed-marker.js");
+var import_chunk_4KZSGRNI = require("./core-watch-history-prefs.js");
+var import_chunk_3UHBYUZL = require("./core-space-luna-prefs.js");
+var import_chunk_NNERAM7E = require("./core-blocker-actions.js");
+var import_chunk_GUINEFIU = require("./core-blocker-content-editor.js");
+var import_chunk_ZFC6WNI5 = require("./core-core-config.js");
+var import_chunk_AKDU5LI7 = require("./core-core-bili-endpoints.js");
+var import_chunk_CMSEFQFQ = require("./core-core-info-log.js");
 function runAfterVideoPageReady(callback) {
   if (location.hostname !== "www.bilibili.com" || !/^\/(?:video|list|bangumi\/play)\//i.test(location.pathname)) {
     callback();
@@ -459,10 +467,10 @@ function parseRoomId(url) {
   return url?.match(/live\.bilibili\.com\/(?:blanc\/)?(\d+)/i)?.[1] || void 0;
 }
 function getSpaceOwner(root) {
-  if (!(0, import_chunk_WH6EL47O.isSpacePageLocation)()) {
+  if (!(0, import_chunk_NNERAM7E.isSpacePageLocation)()) {
     return { uid: void 0, name: void 0 };
   }
-  const uid = (0, import_chunk_WH6EL47O.parseSpaceProfileUid)();
+  const uid = (0, import_chunk_NNERAM7E.parseSpaceProfileUid)();
   const name = text(first(root, [
     "#h-name",
     ".h-name",
@@ -505,7 +513,7 @@ function getOwner(root) {
   ]);
   const href = attr(ownerLink, "href");
   const name = text(ownerLink?.querySelector?.(".bili-video-card__info--author")) || text(ownerLink?.querySelector?.(".bili-live-card__info--uname")) || text(ownerLink?.querySelector?.(".name")) || text(ownerLink);
-  const uid = (0, import_chunk_WH6EL47O.parseUid)(href) ?? (0, import_chunk_WH6EL47O.parseUid)(attr(ownerLink, "data-usercard-mid")) ?? (0, import_chunk_WH6EL47O.parseUid)(attr(ownerLink, "data-user-id"));
+  const uid = (0, import_chunk_NNERAM7E.parseUid)(href) ?? (0, import_chunk_NNERAM7E.parseUid)(attr(ownerLink, "data-usercard-mid")) ?? (0, import_chunk_NNERAM7E.parseUid)(attr(ownerLink, "data-user-id"));
   return { uid, name: name || void 0 };
 }
 function readCollectionVideoItem(row) {
@@ -596,7 +604,7 @@ function collectDynamicItems(root = document) {
       el: card,
       insertionEl: card,
       name: text(author) || owner.name,
-      uid: (0, import_chunk_WH6EL47O.parseUid)(author?.getAttribute("href")) ?? owner.uid,
+      uid: (0, import_chunk_NNERAM7E.parseUid)(author?.getAttribute("href")) ?? owner.uid,
       parts,
       title: parts.find((p) => p.title)?.title,
       content: parts.find((p) => p.body)?.body
@@ -631,7 +639,7 @@ function collectCommentItems(root = document) {
     ]);
     const content = text(contentEl);
     const href = attr(userLink, "href") || attr(userLink, "data-usercard-mid") || attr(userLink, "data-user-id") || candidate.outerHTML.slice(0, 500);
-    const uid = (0, import_chunk_WH6EL47O.parseUid)(href);
+    const uid = (0, import_chunk_NNERAM7E.parseUid)(href);
     const name = text(userLink) || void 0;
     if (!content && uid === void 0 && !name) {
       continue;
@@ -708,9 +716,9 @@ function ensureRuntimeStyle() {
   const style = document.createElement("style");
   style.id = "bili-atelier-blocker-style";
   style.textContent = `
-${import_chunk_WH6EL47O.actionsCss}
-${import_chunk_GXQB555T.concealCss}
-${import_chunk_WH6EL47O.foldCss}
+${import_chunk_NNERAM7E.actionsCss}
+${import_chunk_ZFC6WNI5.concealCss}
+${import_chunk_NNERAM7E.foldCss}
 `;
   document.head.appendChild(style);
 }
@@ -719,7 +727,7 @@ function isAdBlockPlaceholderText(value) {
   return /该内容被.*(?:AdGuard|AdBlock).*插件屏蔽/i.test(compactText2) || /插件屏蔽.*恢复正常内容展示/.test(compactText2);
 }
 function removeHomeAdBlockPlaceholders() {
-  if (!(0, import_chunk_WH6EL47O.isHomePageLocation)()) {
+  if (!(0, import_chunk_NNERAM7E.isHomePageLocation)()) {
     return;
   }
   const candidates = Array.from(document.querySelectorAll(homeFeedCardSelectors.join(",")));
@@ -734,7 +742,7 @@ function removeHomeAdBlockPlaceholders() {
     cards.add(card);
   }
   for (const card of cards) {
-    (0, import_chunk_GXQB555T.hideRawElement)(card, { type: "\u9996\u9875\u5E7F\u544A\u5C4F\u853D\u5360\u4F4D", matching: "AdGuard/AdBlock" });
+    (0, import_chunk_ZFC6WNI5.hideRawElement)(card, { type: "\u9996\u9875\u5E7F\u544A\u5C4F\u853D\u5360\u4F4D", matching: "AdGuard/AdBlock" });
   }
 }
 function installHistoryShortcut(rescan) {
@@ -751,7 +759,7 @@ function installHistoryShortcut(rescan) {
     }
     event.preventDefault();
     event.stopPropagation();
-    (0, import_chunk_2DEKNVLQ.toggleAtelier)("history");
+    (0, import_chunk_CMSEFQFQ.toggleAtelier)("history");
   }, true);
 }
 function debounce(callback, waitMs) {
@@ -769,7 +777,7 @@ function observeElementShadowRoot(el, observer, observed) {
     return;
   }
   observed.add(shadowRoot);
-  (0, import_chunk_GXQB555T.ensurePageControls)(shadowRoot);
+  (0, import_chunk_ZFC6WNI5.ensurePageControls)(shadowRoot);
   observer.observe(shadowRoot, { childList: true, subtree: true });
   observeOpenShadowRoots(shadowRoot, observer, observed);
 }
@@ -822,37 +830,37 @@ function isDiscoveryCard(item) {
   if (item.kind === "video" && !item.el.matches(discoveryVideoSelector)) return false;
   if (item.collection || item.el.closest(".history-record,.action-list-container,.video-pod,.playlist-container--left")) return false;
   const { hostname, pathname } = location;
-  if ((0, import_chunk_WH6EL47O.isSpacePageLocation)()) return !/\/(favlist|favorite|history|watchlater)(?:\/|$)/.test(pathname);
+  if ((0, import_chunk_NNERAM7E.isSpacePageLocation)()) return !/\/(favlist|favorite|history|watchlater)(?:\/|$)/.test(pathname);
   if (hostname === "t.bilibili.com") return pathname === "/";
   if (hostname === "search.bilibili.com") return true;
   if (hostname !== "www.bilibili.com") return false;
   if (pathname.startsWith("/list/")) return !!item.el.closest(".recommend-list-container,.recommend-list-v1");
-  return (0, import_chunk_WH6EL47O.isHomePageLocation)() || /^\/(?:video|v|bangumi\/play)\//.test(pathname);
+  return (0, import_chunk_NNERAM7E.isHomePageLocation)() || /^\/(?:video|v|bangumi\/play)\//.test(pathname);
 }
 function startBlocker() {
   let observer = null;
   const observedShadowRoots = /* @__PURE__ */ new WeakSet();
-  const scanComments = (root = document, rules = (0, import_chunk_WH6EL47O.readRuleSnapshotWithHistoryAliases)(), observeShadows = true) => {
+  const scanComments = (root = document, rules = (0, import_chunk_NNERAM7E.readRuleSnapshotWithHistoryAliases)(), observeShadows = true) => {
     if (observer && observeShadows) {
       observeOpenShadowRoots(root, observer, observedShadowRoots);
     }
     for (const item of collectCommentItems(root)) {
-      const decision = (0, import_chunk_WH6EL47O.decideBlockableItem)(item, rules);
+      const decision = (0, import_chunk_NNERAM7E.decideBlockableItem)(item, rules);
       if (decision) {
-        (0, import_chunk_GXQB555T.hideElement)(item, decision);
+        (0, import_chunk_ZFC6WNI5.hideElement)(item, decision);
       } else {
-        (0, import_chunk_GXQB555T.restoreElement)(item);
-        (0, import_chunk_WH6EL47O.ensureActionButton)(item, scan);
+        (0, import_chunk_ZFC6WNI5.restoreElement)(item);
+        (0, import_chunk_NNERAM7E.ensureActionButton)(item, scan);
       }
     }
-    (0, import_chunk_WH6EL47O.paintNativeHiddenNotes)();
+    (0, import_chunk_NNERAM7E.paintNativeHiddenNotes)();
   };
   const scan = () => {
-    (0, import_chunk_GXQB555T.forgetDetached)();
+    (0, import_chunk_ZFC6WNI5.forgetDetached)();
     if (observer) {
       observeOpenShadowRoots(document, observer, observedShadowRoots);
     }
-    const rules = (0, import_chunk_WH6EL47O.readRuleSnapshotWithHistoryAliases)();
+    const rules = (0, import_chunk_NNERAM7E.readRuleSnapshotWithHistoryAliases)();
     removeHomeAdBlockPlaceholders();
     const items = [
       ...collectDynamicItems(document),
@@ -861,33 +869,33 @@ function startBlocker() {
     ];
     for (const item of items) {
       if (item.el.closest("[data-bili-blocker-ui]") || isHiddenNativeApp2(item.el)) continue;
-      const decision = (0, import_chunk_WH6EL47O.decideBlockableItem)(item, rules);
+      const decision = (0, import_chunk_NNERAM7E.decideBlockableItem)(item, rules);
       if ((item.kind === "video" || item.kind === "dynamic") && isDiscoveryCard(item)) {
         const seed = item.kind === "dynamic" ? item.content || item.title : item.title || item.content;
-        (0, import_chunk_WH6EL47O.cardRuleMenu)(item.el, item.kind, seed || "", item.url, item.uid);
+        (0, import_chunk_NNERAM7E.cardRuleMenu)(item.el, item.kind, seed || "", item.url, item.uid);
         const identity = item.bv || item.el.getAttribute("data-did") || [item.uid, item.title, item.content].join("|");
-        if (decision?.fold && !item.el.querySelector(":scope > .atelier-rule-toggle")) (0, import_chunk_2DEKNVLQ.recordBlockHistory)(item, decision);
-        (0, import_chunk_WH6EL47O.foldContent)(item.el, identity, !!decision?.fold);
-      } else if (item.kind === "video") (0, import_chunk_WH6EL47O.foldContent)(item.el, "", false);
+        if (decision?.fold && !item.el.querySelector(":scope > .atelier-rule-toggle")) (0, import_chunk_AKDU5LI7.recordBlockHistory)(item, decision);
+        (0, import_chunk_NNERAM7E.foldContent)(item.el, identity, !!decision?.fold);
+      } else if (item.kind === "video") (0, import_chunk_NNERAM7E.foldContent)(item.el, "", false);
       if (decision && !decision.fold) {
-        (0, import_chunk_GXQB555T.hideElement)(item, decision);
+        (0, import_chunk_ZFC6WNI5.hideElement)(item, decision);
       } else {
-        (0, import_chunk_GXQB555T.restoreElement)(item);
-        if (item.kind !== "dynamic") (0, import_chunk_WH6EL47O.ensureActionButton)(item, scan);
+        (0, import_chunk_ZFC6WNI5.restoreElement)(item);
+        if (item.kind !== "dynamic") (0, import_chunk_NNERAM7E.ensureActionButton)(item, scan);
       }
     }
     scanComments(document, rules, false);
-    (0, import_chunk_WH6EL47O.ensureProfileBlockButtons)(scan);
-    (0, import_chunk_WH6EL47O.ensureSpaceProfileBlockButton)(scan);
+    (0, import_chunk_NNERAM7E.ensureProfileBlockButtons)(scan);
+    (0, import_chunk_NNERAM7E.ensureSpaceProfileBlockButton)(scan);
   };
   const scheduleScan = debounce(scan, 300);
-  window.addEventListener(import_chunk_GXQB555T.blockedVisibilityChangedEvent, scan);
-  (0, import_chunk_WH6EL47O.onLocalHiddenNoteChange)(import_chunk_WH6EL47O.paintNativeHiddenNotes);
+  window.addEventListener(import_chunk_ZFC6WNI5.blockedVisibilityChangedEvent, scan);
+  (0, import_chunk_NNERAM7E.onLocalHiddenNoteChange)(import_chunk_NNERAM7E.paintNativeHiddenNotes);
   window.addEventListener("atelier-sync-applied", scheduleScan);
   const start = () => {
     ensureRuntimeStyle();
     if (typeof GM_registerMenuCommand === "function") {
-      GM_registerMenuCommand("Bili Atelier \u5C4F\u853D\u89C4\u5219", () => (0, import_chunk_2DEKNVLQ.openAtelier)("video"));
+      GM_registerMenuCommand("Bili Atelier \u5C4F\u853D\u89C4\u5219", () => (0, import_chunk_CMSEFQFQ.openAtelier)("video"));
     }
     installHistoryShortcut(scan);
     installCommentExpandFastScan(scanComments);
@@ -904,7 +912,7 @@ function startBlocker() {
     observer.observe(document.body, { childList: true, subtree: true });
     scan();
     scheduleStartupScans(scan);
-    (0, import_chunk_GXQB555T.debugLog)("blocker started");
+    (0, import_chunk_ZFC6WNI5.debugLog)("blocker started");
   };
   if (document.body) {
     start();
@@ -920,12 +928,79 @@ function startBlocker() {
   bodyObserver.observe(document, { childList: true, subtree: true });
   window.addEventListener("pagehide", () => observer?.disconnect(), { once: true });
 }
+var LIVE_BTN_ID = "bili-atelier-live-cast-btn";
+var LIVE_STYLE_ID = "bili-atelier-live-cast-style";
+function startLiveCastEntry(onOpenCast) {
+  if (!(0, import_chunk_4EY5SBXT.extractLiveRoomIdFromLocation)(location)) return;
+  const mount = () => {
+    if (document.getElementById(LIVE_BTN_ID) || !document.body) return;
+    (0, import_chunk_CMSEFQFQ.ensureLunaTheme)();
+    if (!document.getElementById(LIVE_STYLE_ID)) {
+      const style = document.createElement("style");
+      style.id = LIVE_STYLE_ID;
+      (0, import_chunk_CMSEFQFQ.setZoomedCss)(
+        style,
+        `${(0, import_chunk_CMSEFQFQ.xpButtonCss)(`#${LIVE_BTN_ID}`)}
+#${LIVE_BTN_ID}{position:fixed;right:20px;bottom:84px;z-index:2147483580;padding:4px 10px!important}`
+      );
+      (document.head || document.documentElement).appendChild(style);
+    }
+    const btn = document.createElement("button");
+    btn.id = LIVE_BTN_ID;
+    btn.type = "button";
+    btn.textContent = "\u6295\u5C4F\u5230\u7535\u89C6";
+    btn.title = "\u5C06\u5F53\u524D B \u7AD9\u76F4\u64AD\u95F4\u6295\u5C4F\u5230\u5C40\u57DF\u7F51\u7535\u89C6\uFF08Bili Atelier\uFF09";
+    btn.setAttribute("data-bili-blocker-ui", "true");
+    btn.addEventListener("click", () => {
+      (0, import_chunk_CMSEFQFQ.sound)("click");
+      onOpenCast();
+    });
+    document.body.appendChild(btn);
+  };
+  if (document.body) {
+    mount();
+    return;
+  }
+  const observer = new MutationObserver(() => {
+    if (document.body) {
+      observer.disconnect();
+      mount();
+    }
+  });
+  observer.observe(document.documentElement || document, { childList: true, subtree: true });
+}
+var started = false;
+async function openCastRemote(options) {
+  try {
+    const mod = await Promise.resolve().then(() => __toESM(require("./shared-cast.js")));
+    mod.openCastWindow(options);
+  } catch (error) {
+    (0, import_chunk_ZFC6WNI5.warnLog)("\u6295\u5C4F\u6A21\u5757\u52A0\u8F7D\u5931\u8D25", error);
+  }
+}
+function startCastModule() {
+  if (started) return;
+  started = true;
+  (0, import_chunk_4EY5SBXT.startCastStorageRelay)();
+  window.addEventListener("atelier-open-cast", (event) => {
+    const detail = event.detail;
+    void openCastRemote(detail);
+  });
+  if (typeof GM_registerMenuCommand === "function") {
+    GM_registerMenuCommand("Bili Atelier \u6295\u5C4F\u5230\u7535\u89C6", () => {
+      void openCastRemote();
+    });
+  }
+  startLiveCastEntry(() => {
+    void openCastRemote();
+  });
+}
 var commentLocationPageWorldSource = '// Shows each comment\'s IP location, `reply_control.location` in Bilibili\'s\n// public reply API, after the comment\'s date. It runs in the page world, where\n// the comment components\' classes are reachable.\n(() => {\n  if (window.__BILI_TOOLKIT_COMMENT_LOCATION__) {\n    return;\n  }\n  window.__BILI_TOOLKIT_COMMENT_LOCATION__ = true;\n\n  const labelClass = "btk-comment-location";\n\n  function locationOf(reply) {\n    const text = reply && reply.reply_control && reply.reply_control.location;\n    return typeof text === "string" ? text.trim() : "";\n  }\n\n  function warn(error) {\n    console.warn("[BiliToolkit] \u8BC4\u8BBA\u533A\u5C5E\u5730\u663E\u793A\u5931\u8D25", error);\n  }\n\n  // Video, \u756A\u5267, \u52A8\u6001, \u4E13\u680F, \u8BFE\u7A0B and UP space pages use the lit <bili-comments>\n  // component. Every comment and reply has an action bar whose `data` is the\n  // reply. Its shadow root starts with the date, and its own stylesheet spaces\n  // each later child 20px apart in the date\'s colour.\n  const actionBarTag = "bili-comment-action-buttons-renderer";\n\n  function labelActionBar(bar) {\n    const root = bar.shadowRoot;\n    const date = root && root.getElementById("pubdate");\n    if (!date) {\n      return;\n    }\n    const text = locationOf(bar.data);\n    let label = root.querySelector(`.${labelClass}`);\n    if (!text) {\n      if (label) label.remove();\n      return;\n    }\n    if (!label) {\n      label = document.createElement("div");\n      label.className = labelClass;\n    }\n    if (label.textContent !== text) label.textContent = text;\n    if (date.nextElementSibling !== label) date.after(label);\n  }\n\n  function labelRenderedActionBars(root) {\n    for (const element of root.querySelectorAll("*")) {\n      if (element.localName === actionBarTag) labelActionBar(element);\n      if (element.shadowRoot) labelRenderedActionBars(element.shadowRoot);\n    }\n  }\n\n  customElements.whenDefined(actionBarTag).then(() => {\n    const proto = customElements.get(actionBarTag).prototype;\n    const updated = proto.updated;\n    // Lit calls updated() after every render, including when a recycled bar\n    // gets another reply.\n    proto.updated = function (...args) {\n      if (typeof updated === "function") updated.apply(this, args);\n      try {\n        labelActionBar(this);\n      } catch (error) {\n        warn(error);\n      }\n    };\n    // Bars rendered before this script ran are labelled now, not at their next update.\n    labelRenderedActionBars(document);\n  }).catch(warn);\n\n  // \u97F3\u9891 pages still use the old bbComment component. Its render methods take\n  // the reply first and return HTML, with the date in <span class="time">.\n  const legacyRenderers = ["_createListCon", "_createTopFoldedListCon", "_createSubFoldedListCon", "_createSubReplyItem"];\n  const legacyDate = new RegExp(`<span class="time">[^<]*</span>(?!<span class="${labelClass}")`);\n  const patchedLegacyComments = new WeakSet();\n\n  function escapeHtml(text) {\n    return text.replace(/[&<>"\']/g, char => `&#${char.charCodeAt(0)};`);\n  }\n\n  function patchLegacyComment(Comment) {\n    const proto = typeof Comment === "function" ? Comment.prototype : null;\n    if (!proto || patchedLegacyComments.has(proto)) {\n      return;\n    }\n    patchedLegacyComments.add(proto);\n    for (const name of legacyRenderers) {\n      const render = proto[name];\n      if (typeof render !== "function") continue;\n      proto[name] = function (reply, ...rest) {\n        const html = render.call(this, reply, ...rest);\n        const text = locationOf(reply);\n        if (!text || typeof html !== "string") {\n          return html;\n        }\n        return html.replace(legacyDate, date => `${date}<span class="${labelClass}">${escapeHtml(text)}</span>`);\n      };\n    }\n  }\n\n  // comment.min.js assigns window.bbComment once it loads.\n  let legacyComment = window.bbComment;\n  patchLegacyComment(legacyComment);\n  Object.defineProperty(window, "bbComment", {\n    configurable: true,\n    get: () => legacyComment,\n    set(value) {\n      legacyComment = value;\n      try {\n        patchLegacyComment(value);\n      } catch (error) {\n        warn(error);\n      }\n    },\n  });\n})();\n';
 var videoHeaderReadySelector = "#biliMainHeader .bili-header, #biliMainHeader .mini-header, .bili-header";
 var isBilibiliVideoPage = () => location.hostname === "www.bilibili.com" && /^\/video\//i.test(location.pathname);
 var isVideoHeaderReady = () => Boolean(document.querySelector(videoHeaderReadySelector));
 function waitForVideoHeader(callback) {
-  if (!import_chunk_GXQB555T.config.commentLocation.videoPageHeaderGate || !isBilibiliVideoPage() || isVideoHeaderReady()) {
+  if (!import_chunk_ZFC6WNI5.config.commentLocation.videoPageHeaderGate || !isBilibiliVideoPage() || isVideoHeaderReady()) {
     callback();
     return;
   }
@@ -936,7 +1011,7 @@ function waitForVideoHeader(callback) {
     done = true;
     observer.disconnect();
     if (timeoutId) window.clearTimeout(timeoutId);
-    (0, import_chunk_GXQB555T.debugLog)(`comment-location video header gate released: ${reason}`);
+    (0, import_chunk_ZFC6WNI5.debugLog)(`comment-location video header gate released: ${reason}`);
     callback();
   };
   const check = () => {
@@ -945,19 +1020,19 @@ function waitForVideoHeader(callback) {
   const observer = new MutationObserver(check);
   observer.observe(document.documentElement || document, { childList: true, subtree: true });
   document.addEventListener("DOMContentLoaded", check, { once: true });
-  timeoutId = window.setTimeout(() => finish("timeout"), import_chunk_GXQB555T.config.commentLocation.videoPageHeaderGateTimeoutMs);
+  timeoutId = window.setTimeout(() => finish("timeout"), import_chunk_ZFC6WNI5.config.commentLocation.videoPageHeaderGateTimeoutMs);
 }
 var injected = false;
 function startCommentLocation() {
-  if (!(0, import_chunk_2DEKNVLQ.readInterfacePrefs)().ipLocation) return;
+  if (!(0, import_chunk_CMSEFQFQ.readInterfacePrefs)().ipLocation) return;
   waitForVideoHeader(() => {
     if (injected) return;
     injected = true;
     try {
-      (0, import_chunk_2DEKNVLQ.injectPageScript)(commentLocationPageWorldSource);
-      (0, import_chunk_GXQB555T.debugLog)("comment-location injected");
+      (0, import_chunk_AKDU5LI7.injectPageScript)(commentLocationPageWorldSource);
+      (0, import_chunk_ZFC6WNI5.debugLog)("comment-location injected");
     } catch (error) {
-      (0, import_chunk_GXQB555T.warnLog)("\u8BC4\u8BBA\u533A\u5C5E\u5730\u6A21\u5757\u6CE8\u5165\u5931\u8D25", error);
+      (0, import_chunk_ZFC6WNI5.warnLog)("\u8BC4\u8BBA\u533A\u5C5E\u5730\u6A21\u5757\u6CE8\u5165\u5931\u8D25", error);
     }
   });
 }
@@ -967,21 +1042,21 @@ function localProfileFromCard(container) {
   const root = container.shadowRoot || container;
   const data = container.__data?.card ?? root.querySelector(".user-card-m-exp.card-loaded")?.__vue__?.userData;
   const links = [...root.querySelectorAll('a[href*="space.bilibili.com/"]')];
-  const link = links.find((link2) => (0, import_chunk_ANJWU6BZ.parseLocalFollowInput)(link2.href));
-  const uid = (0, import_chunk_ANJWU6BZ.normalizeLocalUid)(data?.mid) || (0, import_chunk_ANJWU6BZ.parseLocalFollowInput)(link?.href ?? "") || (0, import_chunk_ANJWU6BZ.normalizeLocalUid)(container.getAttribute("data-user-id") || container.getAttribute("data-usercard-mid"));
+  const link = links.find((link2) => (0, import_chunk_GUINEFIU.parseLocalFollowInput)(link2.href));
+  const uid = (0, import_chunk_GUINEFIU.normalizeLocalUid)(data?.mid) || (0, import_chunk_GUINEFIU.parseLocalFollowInput)(link?.href ?? "") || (0, import_chunk_GUINEFIU.normalizeLocalUid)(container.getAttribute("data-user-id") || container.getAttribute("data-usercard-mid"));
   if (!uid) return null;
   const name = cleanName(data?.name) || cleanName(root.querySelector(".name,.nickname,.username,.user-name")?.textContent) || cleanName(link?.textContent);
-  const face = (0, import_chunk_ANJWU6BZ.safeLocalFace)(data?.face || root.querySelector(".avatar img,.face img,img")?.src);
+  const face = (0, import_chunk_GUINEFIU.safeLocalFace)(data?.face || root.querySelector(".avatar img,.face img,img")?.src);
   return { uid, name, face };
 }
 function localProfileFromSpace() {
   if (location.hostname !== "space.bilibili.com") return null;
-  const uid = (0, import_chunk_ANJWU6BZ.normalizeLocalUid)(location.pathname.match(/^\/(\d+)(?:\/|$)/)?.[1]);
+  const uid = (0, import_chunk_GUINEFIU.normalizeLocalUid)(location.pathname.match(/^\/(\d+)(?:\/|$)/)?.[1]);
   if (!uid) return null;
   const target = document.querySelector("#h-name,.h-name,.n-name,.space-header .name,.h-basic .name,.upinfo-detail__top .nickname,.upinfo-detail__top .name");
   if (!target || target.closest("[data-bili-blocker-ui]")) return null;
   const name = cleanName(target.textContent);
-  const face = (0, import_chunk_ANJWU6BZ.safeLocalFace)(document.querySelector("#h-avatar,.h-avatar img,.h-avatar,.space-header .avatar img,.upinfo-avatar img,.upinfo-avatar")?.src);
+  const face = (0, import_chunk_GUINEFIU.safeLocalFace)(document.querySelector("#h-avatar,.h-avatar img,.h-avatar,.space-header .avatar img,.upinfo-avatar img,.upinfo-avatar")?.src);
   return { profile: { uid, name, face }, target };
 }
 function observePageDynamics(channel) {
@@ -1024,26 +1099,26 @@ function observePageDynamics(channel) {
     return send.apply(this, args);
   };
 }
-var started = false;
+var started2 = false;
 function startLocalFollowing() {
-  if (started) return;
-  started = true;
-  (0, import_chunk_ANJWU6BZ.startLocalFollowingStore)();
+  if (started2) return;
+  started2 = true;
+  (0, import_chunk_GUINEFIU.startLocalFollowingStore)();
   const channel = "atelier-local-dynamics-" + crypto.randomUUID();
   window.addEventListener("message", (event) => {
     if (event.origin !== location.origin || event.data?.channel !== channel) return;
-    (0, import_chunk_EUBUHGW2.observeLocalFollowDynamics)({ items: event.data.items });
+    (0, import_chunk_HSBNQD56.observeLocalFollowDynamics)({ items: event.data.items });
   });
   try {
-    (0, import_chunk_2DEKNVLQ.injectPageScript)(`(${observePageDynamics.toString()})(${JSON.stringify(channel)});`);
+    (0, import_chunk_AKDU5LI7.injectPageScript)(`(${observePageDynamics.toString()})(${JSON.stringify(channel)});`);
   } catch {
   }
   if (location.hostname === "t.bilibili.com") {
     void Promise.resolve().then(() => __toESM(require("./page-feed.js"))).then((m) => m.startLocalFeed()).catch((error) => {
-      (0, import_chunk_GXQB555T.warnLog)("\u52A8\u6001\u9875\u6A21\u5757\u52A0\u8F7D\u5931\u8D25", error);
+      (0, import_chunk_ZFC6WNI5.warnLog)("\u52A8\u6001\u9875\u6A21\u5757\u52A0\u8F7D\u5931\u8D25", error);
     });
   }
-  if (typeof GM_registerMenuCommand === "function") GM_registerMenuCommand("Bili Atelier \u672C\u5730\u5173\u6CE8", () => (0, import_chunk_2DEKNVLQ.openAtelier)("following"));
+  if (typeof GM_registerMenuCommand === "function") GM_registerMenuCommand("Bili Atelier \u672C\u5730\u5173\u6CE8", () => (0, import_chunk_CMSEFQFQ.openAtelier)("following"));
   let queued = false, lastVisited = "";
   const roots = /* @__PURE__ */ new WeakSet();
   const isHiddenNativeApp3 = (el) => {
@@ -1084,24 +1159,24 @@ function startLocalFollowing() {
       node.setAttribute("data-atelier-local-ui", "");
       node.style.cssText = "display:inline-flex;align-items:center;margin:3px 6px";
       node.addEventListener("click", async (event) => {
-        const feedback = (0, import_chunk_2DEKNVLQ.soundTask)(void 0, () => !!node?.isConnected);
+        const feedback = (0, import_chunk_CMSEFQFQ.soundTask)(void 0, () => !!node?.isConnected);
         event.preventDefault();
         event.stopPropagation();
         const current = getProfile();
         if (!current) return;
-        if ((0, import_chunk_ANJWU6BZ.localFollowSnapshot)().accounts.some((account) => account.uid === current.uid)) {
-          (0, import_chunk_ANJWU6BZ.removeLocalFollow)(current.uid);
+        if ((0, import_chunk_GUINEFIU.localFollowSnapshot)().accounts.some((account) => account.uid === current.uid)) {
+          (0, import_chunk_GUINEFIU.removeLocalFollow)(current.uid);
           scan();
           feedback.finish("delete");
           return;
         }
         node.disabled = true;
         try {
-          const profile2 = current.name ? current : await new import_chunk_ANJWU6BZ.LocalFollowApi().profile(current.uid, new AbortController().signal);
-          const before = JSON.stringify((0, import_chunk_ANJWU6BZ.localFollowSnapshot)());
-          (0, import_chunk_ANJWU6BZ.addLocalFollow)(profile2);
-          (0, import_chunk_ANJWU6BZ.writeLocalFollowCache)(profile2.uid, profile2);
-          if (before !== JSON.stringify((0, import_chunk_ANJWU6BZ.localFollowSnapshot)())) feedback.finish("success");
+          const profile2 = current.name ? current : await new import_chunk_GUINEFIU.LocalFollowApi().profile(current.uid, new AbortController().signal);
+          const before = JSON.stringify((0, import_chunk_GUINEFIU.localFollowSnapshot)());
+          (0, import_chunk_GUINEFIU.addLocalFollow)(profile2);
+          (0, import_chunk_GUINEFIU.writeLocalFollowCache)(profile2.uid, profile2);
+          if (before !== JSON.stringify((0, import_chunk_GUINEFIU.localFollowSnapshot)())) feedback.finish("success");
         } catch (error) {
           node.title = error instanceof Error ? error.message : "\u6DFB\u52A0\u5931\u8D25";
           node.textContent = "\u91CD\u8BD5\u6DFB\u52A0\u672C\u5730\u5173\u6CE8";
@@ -1113,21 +1188,21 @@ function startLocalFollowing() {
       });
       if (target.matches("#action,.user") || target === root) target.appendChild(node);
       else target.insertAdjacentElement("afterend", node);
-      (0, import_chunk_GXQB555T.styleAtelierAction)(node);
+      (0, import_chunk_ZFC6WNI5.styleAtelierAction)(node);
     }
-    (0, import_chunk_GXQB555T.placeVideoUpAction)(root, node, "follow");
-    const followed = (0, import_chunk_ANJWU6BZ.localFollowSnapshot)().accounts.some((account) => account.uid === profile.uid);
+    (0, import_chunk_ZFC6WNI5.placeVideoUpAction)(root, node, "follow");
+    const followed = (0, import_chunk_GUINEFIU.localFollowSnapshot)().accounts.some((account) => account.uid === profile.uid);
     const label = followed ? "\u79FB\u9664\u672C\u5730\u5173\u6CE8" : "\u6DFB\u52A0\u672C\u5730\u5173\u6CE8";
     if (node.textContent !== label) node.textContent = label;
     node.setAttribute("aria-pressed", String(followed));
     if (followed) {
-      const cache = (0, import_chunk_ANJWU6BZ.readLocalFollowCache)(profile.uid);
-      if (profile.name && profile.name !== cache.name || profile.face && profile.face !== cache.face) (0, import_chunk_ANJWU6BZ.writeLocalFollowCache)(profile.uid, { name: profile.name || cache.name, face: profile.face || cache.face });
+      const cache = (0, import_chunk_GUINEFIU.readLocalFollowCache)(profile.uid);
+      if (profile.name && profile.name !== cache.name || profile.face && profile.face !== cache.face) (0, import_chunk_GUINEFIU.writeLocalFollowCache)(profile.uid, { name: profile.name || cache.name, face: profile.face || cache.face });
     }
   }
   function scan() {
     if (!document.body) return;
-    (0, import_chunk_2DEKNVLQ.ensureLunaTheme)();
+    (0, import_chunk_CMSEFQFQ.ensureLunaTheme)();
     const space = localProfileFromSpace();
     if (space) {
       const parent = space.target.parentElement;
@@ -1141,10 +1216,10 @@ function startLocalFollowing() {
         }
         attach(actions ?? space.target, () => localProfileFromSpace()?.profile ?? null, actions ?? parent);
       }
-      const followed = (0, import_chunk_ANJWU6BZ.localFollowSnapshot)().accounts.some((account) => account.uid === space.profile.uid);
+      const followed = (0, import_chunk_GUINEFIU.localFollowSnapshot)().accounts.some((account) => account.uid === space.profile.uid);
       if (followed && lastVisited !== space.profile.uid) {
         lastVisited = space.profile.uid;
-        (0, import_chunk_ANJWU6BZ.recordLocalFollowVisit)(lastVisited);
+        (0, import_chunk_GUINEFIU.recordLocalFollowVisit)(lastVisited);
       }
       if (!followed) lastVisited = "";
     } else lastVisited = "";
@@ -1161,7 +1236,7 @@ function startLocalFollowing() {
   }
   observer.observe(document.documentElement || document, { childList: true, subtree: true });
   document.addEventListener("DOMContentLoaded", schedule, { once: true });
-  window.addEventListener(import_chunk_ANJWU6BZ.localFollowChangedEvent, schedule);
+  window.addEventListener(import_chunk_GUINEFIU.localFollowChangedEvent, schedule);
   window.addEventListener("popstate", schedule);
   window.addEventListener("pagehide", () => observer.disconnect(), { once: true });
   window.addEventListener("pageshow", () => {
@@ -1182,8 +1257,8 @@ function startAtelierLauncher() {
     observer.observe(document.documentElement || document, { childList: true, subtree: true });
     return;
   }
-  (0, import_chunk_2DEKNVLQ.ensureLunaTheme)();
-  (0, import_chunk_2DEKNVLQ.startBiliThemeSync)();
+  (0, import_chunk_CMSEFQFQ.ensureLunaTheme)();
+  (0, import_chunk_AKDU5LI7.startBiliThemeSync)();
   const host = document.createElement("div");
   host.id = "atelier-launcher";
   host.setAttribute("data-bili-blocker-ui", "");
@@ -1195,7 +1270,7 @@ function startAtelierLauncher() {
   button.setAttribute("aria-expanded", "false");
   button.title = "Atelier \xB7 \u62D6\u52A8\u53EF\u8C03\u6574\u4F4D\u7F6E";
   const image = document.createElement("img");
-  image.src = import_chunk_2DEKNVLQ.atelierIcons.tv;
+  image.src = import_chunk_CMSEFQFQ.atelierIcons.tv;
   image.alt = "";
   image.draggable = false;
   button.append(image);
@@ -1225,18 +1300,18 @@ function startAtelierLauncher() {
     }
     if (focus) (open ? navigable()[0] : button)?.focus();
   };
-  for (const area of import_chunk_2DEKNVLQ.atelierAreas) {
+  for (const area of import_chunk_CMSEFQFQ.atelierAreas) {
     const entry = document.createElement("button");
     entry.type = "button";
     entry.className = "xp-menu-item";
     entry.setAttribute("role", "menuitem");
     const icon = document.createElement("img");
-    icon.src = import_chunk_2DEKNVLQ.atelierIcons[area.id];
+    icon.src = import_chunk_CMSEFQFQ.atelierIcons[area.id];
     icon.alt = "";
     entry.append(icon, document.createTextNode(area.label));
     entry.addEventListener("click", () => {
       toggle(false);
-      (0, import_chunk_2DEKNVLQ.openAtelier)(area.id);
+      (0, import_chunk_CMSEFQFQ.openAtelier)(area.id);
     });
     menu.append(entry);
     entries.push(entry);
@@ -1255,7 +1330,7 @@ function startAtelierLauncher() {
   const night = checkItem("\u591C\u95F4\u6A21\u5F0F");
   night.item.addEventListener("click", () => {
     toggle(false);
-    void (0, import_chunk_2DEKNVLQ.toggleBiliNight)();
+    void (0, import_chunk_AKDU5LI7.toggleBiliNight)();
   });
   const skinSwitch = document.createElement("button");
   skinSwitch.type = "button";
@@ -1267,43 +1342,58 @@ function startAtelierLauncher() {
   const skinSwitchLabel = document.createElement("span");
   skinSwitch.append(skinSwitchIcon, skinSwitchLabel);
   skinSwitch.addEventListener("click", () => {
-    const next = (0, import_chunk_2DEKNVLQ.readUiPreferences)().skin === "aero" ? "xp" : "aero";
+    const next = (0, import_chunk_CMSEFQFQ.readUiPreferences)().skin === "aero" ? "xp" : "aero";
     toggle(false);
-    (0, import_chunk_2DEKNVLQ.saveUiPreferences)({ skin: next });
-    (0, import_chunk_2DEKNVLQ.sound)("select");
+    (0, import_chunk_CMSEFQFQ.saveUiPreferences)({ skin: next });
+    (0, import_chunk_CMSEFQFQ.sound)("select");
   });
   const pageMode = document.createElement("button");
   pageMode.type = "button";
   pageMode.className = "xp-menu-item";
   pageMode.setAttribute("role", "menuitem");
-  const pageModeIcon = (0, import_chunk_2DEKNVLQ.bindSkinIcon)(document.createElement("img"), import_chunk_2DEKNVLQ.atelierIcons.app);
+  const pageModeIcon = (0, import_chunk_CMSEFQFQ.bindSkinIcon)(document.createElement("img"), import_chunk_CMSEFQFQ.atelierIcons.app);
   pageModeIcon.alt = "";
   const pageModeLabel = document.createElement("span");
   pageMode.append(pageModeIcon, pageModeLabel);
   pageMode.addEventListener("click", () => {
-    const mode = (0, import_chunk_2DEKNVLQ.currentPageMode)();
+    const mode = (0, import_chunk_AKDU5LI7.currentPageMode)();
     toggle(false);
     if (!mode) return;
     if (mode.native()) {
       mode.setNative(false);
       return;
     }
-    void (0, import_chunk_2DEKNVLQ.atelierConfirm)("\u786E\u5B9A\u5207\u6362\u5230 B \u7AD9\u539F\u751F\u754C\u9762\u5417\uFF1F\u8FD9\u4F1A\u5237\u65B0\u5F53\u524D\u9875\u9762\uFF0C\u540E\u7EED\u53EF\u5728\u5FEB\u6377\u83DC\u5355\u4E2D\u968F\u65F6\u5207\u56DE\u3002", "\u5207\u6362\u81F3\u539F\u751F\u9875\u9762").then((ok) => {
-      if (ok && (0, import_chunk_2DEKNVLQ.currentPageMode)() === mode && !mode.native()) mode.setNative(true);
+    void (0, import_chunk_AKDU5LI7.atelierConfirm)("\u786E\u5B9A\u5207\u6362\u5230 B \u7AD9\u539F\u751F\u754C\u9762\u5417\uFF1F\u8FD9\u4F1A\u5237\u65B0\u5F53\u524D\u9875\u9762\uFF0C\u540E\u7EED\u53EF\u5728\u5FEB\u6377\u83DC\u5355\u4E2D\u968F\u65F6\u5207\u56DE\u3002", "\u5207\u6362\u81F3\u539F\u751F\u9875\u9762").then((ok) => {
+      if (ok && (0, import_chunk_AKDU5LI7.currentPageMode)() === mode && !mode.native()) mode.setNative(true);
     });
   });
+  const castItem = document.createElement("button");
+  castItem.type = "button";
+  castItem.className = "xp-menu-item";
+  castItem.setAttribute("role", "menuitem");
+  const castIcon = (0, import_chunk_CMSEFQFQ.bindSkinIcon)(document.createElement("img"), import_chunk_CMSEFQFQ.atelierIcons.tv);
+  castIcon.alt = "";
+  const castLabel = document.createElement("span");
+  castLabel.textContent = "\u6295\u5C4F\u5230\u7535\u89C6";
+  castItem.title = "\u901A\u8FC7\u5C40\u57DF\u7F51\u624B\u673A\u6865\u63A5\u5C06\u5F53\u524D\u89C6\u9891\u6216\u76F4\u64AD\u95F4\u6295\u5C4F\u5230\u7535\u89C6";
+  castItem.append(castIcon, castLabel);
+  castItem.addEventListener("click", () => {
+    toggle(false);
+    (0, import_chunk_CMSEFQFQ.sound)("click");
+    window.dispatchEvent(new CustomEvent("atelier-open-cast"));
+  });
   function updatePageItems() {
-    const loggedIn = (0, import_chunk_2DEKNVLQ.biliLoggedIn)(), dark = (0, import_chunk_2DEKNVLQ.isNightMode)();
+    const loggedIn = (0, import_chunk_AKDU5LI7.biliLoggedIn)(), dark = (0, import_chunk_AKDU5LI7.isNightMode)();
     night.item.disabled = false;
-    night.item.title = loggedIn ? "" : import_chunk_2DEKNVLQ.guestNightHint;
+    night.item.title = loggedIn ? "" : import_chunk_AKDU5LI7.guestNightHint;
     night.item.setAttribute("aria-checked", String(dark));
     night.mark.classList.toggle("checked", dark);
-    const skin = (0, import_chunk_2DEKNVLQ.readUiPreferences)().skin;
+    const skin = (0, import_chunk_CMSEFQFQ.readUiPreferences)().skin;
     const targetSkin = skin === "aero" ? "xp" : "aero";
-    (0, import_chunk_2DEKNVLQ.bindFixedSkinIcon)(skinSwitchIcon, "data", targetSkin);
+    (0, import_chunk_CMSEFQFQ.bindFixedSkinIcon)(skinSwitchIcon, "data", targetSkin);
     skinSwitchLabel.textContent = targetSkin === "aero" ? "\u5207\u6362\u81F3 Win7 Aero" : "\u5207\u6362\u81F3 XP Luna";
     skinSwitch.title = targetSkin === "aero" ? "\u7ACB\u5373\u5207\u6362\u5230 Windows 7 (Aero) \u76AE\u80A4" : "\u7ACB\u5373\u5207\u6362\u5230 Windows XP (Luna) \u76AE\u80A4";
-    const mode = (0, import_chunk_2DEKNVLQ.currentPageMode)();
+    const mode = (0, import_chunk_AKDU5LI7.currentPageMode)();
     const skinLabel = skin === "aero" ? "Aero" : "Luna";
     pageMode.hidden = !mode;
     pageModeLabel.textContent = mode?.native() ? `${skinLabel} \u9875\u9762` : "\u539F\u751F\u9875\u9762";
@@ -1311,9 +1401,9 @@ function startAtelierLauncher() {
   }
   const pageSeparator = document.createElement("div");
   pageSeparator.className = "xp-menu-separator";
-  menu.append(pageSeparator, night.item, skinSwitch, pageMode);
-  entries.push(night.item, skinSwitch, pageMode);
-  window.addEventListener(import_chunk_2DEKNVLQ.pageModeChanged, updatePageItems);
+  menu.append(pageSeparator, castItem, night.item, skinSwitch, pageMode);
+  entries.push(castItem, night.item, skinSwitch, pageMode);
+  window.addEventListener(import_chunk_AKDU5LI7.pageModeChanged, updatePageItems);
   document.addEventListener("biliThemeChange", updatePageItems);
   updatePageItems();
   const visibility = document.createElement("button");
@@ -1325,27 +1415,27 @@ function startAtelierLauncher() {
   check.setAttribute("aria-hidden", "true");
   visibility.append(check, document.createTextNode("\u4E34\u65F6\u663E\u793A\u88AB\u5C4F\u853D\u9879"));
   const updateVisibility = () => {
-    visibility.setAttribute("aria-checked", String((0, import_chunk_GXQB555T.isShowingBlocked)()));
-    check.classList.toggle("checked", (0, import_chunk_GXQB555T.isShowingBlocked)());
+    visibility.setAttribute("aria-checked", String((0, import_chunk_ZFC6WNI5.isShowingBlocked)()));
+    check.classList.toggle("checked", (0, import_chunk_ZFC6WNI5.isShowingBlocked)());
   };
   visibility.addEventListener("click", () => {
-    (0, import_chunk_GXQB555T.toggleBlockedVisibility)();
+    (0, import_chunk_ZFC6WNI5.toggleBlockedVisibility)();
     toggle(false);
   });
-  window.addEventListener(import_chunk_GXQB555T.blockedVisibilityChangedEvent, updateVisibility);
+  window.addEventListener(import_chunk_ZFC6WNI5.blockedVisibilityChangedEvent, updateVisibility);
   updateVisibility();
   const quickSync = document.createElement("button");
   quickSync.type = "button";
   quickSync.className = "xp-menu-item";
   quickSync.setAttribute("role", "menuitem");
   quickSync.dataset.atelierQuickSync = "true";
-  const quickSyncIcon = (0, import_chunk_2DEKNVLQ.bindSkinIcon)(document.createElement("img"), import_chunk_2DEKNVLQ.atelierIcons.data);
+  const quickSyncIcon = (0, import_chunk_CMSEFQFQ.bindSkinIcon)(document.createElement("img"), import_chunk_CMSEFQFQ.atelierIcons.data);
   quickSyncIcon.alt = "";
   const quickSyncLabel = document.createElement("span");
   quickSync.append(quickSyncIcon, quickSyncLabel);
   const updateQuickSync = () => {
     try {
-      const s = (0, import_chunk_MITP3BZK.status)();
+      const s = (0, import_chunk_6MC7UJFK.status)();
       quickSync.hidden = !s.configured;
       if (!s.configured) return;
       quickSync.disabled = s.busy;
@@ -1376,22 +1466,22 @@ function startAtelierLauncher() {
   };
   quickSync.addEventListener("click", () => {
     toggle(false);
-    const s = (0, import_chunk_MITP3BZK.status)();
+    const s = (0, import_chunk_6MC7UJFK.status)();
     if (!s.configured || s.paused) {
-      (0, import_chunk_2DEKNVLQ.openAtelier)("sync");
+      (0, import_chunk_CMSEFQFQ.openAtelier)("sync");
       return;
     }
-    const feedback = (0, import_chunk_2DEKNVLQ.soundTask)("start", () => host.isConnected);
-    void (0, import_chunk_MITP3BZK.synchronize)(true).then((result) => {
-      const next = (0, import_chunk_MITP3BZK.status)();
+    const feedback = (0, import_chunk_CMSEFQFQ.soundTask)("start", () => host.isConnected);
+    void (0, import_chunk_6MC7UJFK.synchronize)(true).then((result) => {
+      const next = (0, import_chunk_6MC7UJFK.status)();
       if (result === "success") {
-        (0, import_chunk_2DEKNVLQ.showInfoLog)("\u4E91\u540C\u6B65\u5B8C\u6210", "success", 2800);
+        (0, import_chunk_CMSEFQFQ.showInfoLog)("\u4E91\u540C\u6B65\u5B8C\u6210", "success", 2800);
         feedback.finish("complete");
       } else if (result === "skipped") {
-        (0, import_chunk_2DEKNVLQ.showInfoLog)(next.lastNote ? `\u4E91\u540C\u6B65\u5DF2\u8DF3\u8FC7\uFF1A${next.lastNote}` : "\u4E91\u540C\u6B65\u5DF2\u8DF3\u8FC7\uFF0C\u8BF7\u67E5\u770B\u540C\u6B65\u8BBE\u7F6E", "warning", 3600);
+        (0, import_chunk_CMSEFQFQ.showInfoLog)(next.lastNote ? `\u4E91\u540C\u6B65\u5DF2\u8DF3\u8FC7\uFF1A${next.lastNote}` : "\u4E91\u540C\u6B65\u5DF2\u8DF3\u8FC7\uFF0C\u8BF7\u67E5\u770B\u540C\u6B65\u8BBE\u7F6E", "warning", 3600);
         feedback.finish("warning");
       } else if (result === "error") {
-        (0, import_chunk_2DEKNVLQ.showInfoLog)(`\u4E91\u540C\u6B65\u5931\u8D25\uFF1A${next.error || "\u8BF7\u68C0\u67E5\u7F51\u7EDC\u6216\u914D\u7F6E"}`, "error", 4800);
+        (0, import_chunk_CMSEFQFQ.showInfoLog)(`\u4E91\u540C\u6B65\u5931\u8D25\uFF1A${next.error || "\u8BF7\u68C0\u67E5\u7F51\u7EDC\u6216\u914D\u7F6E"}`, "error", 4800);
         feedback.finish("error");
       } else {
         feedback.finish("cancel");
@@ -1400,27 +1490,27 @@ function startAtelierLauncher() {
     });
   });
   window.addEventListener("atelier-sync-status", updateQuickSync);
-  window.addEventListener(import_chunk_MITP3BZK.syncAlertEvent, (event) => {
+  window.addEventListener(import_chunk_6MC7UJFK.syncAlertEvent, (event) => {
     const detail = event.detail;
-    if (detail?.message) (0, import_chunk_2DEKNVLQ.showInfoLog)(`\u4E91\u540C\u6B65\uFF1A${detail.message}`, detail.tone ?? "warning", 5e3);
+    if (detail?.message) (0, import_chunk_CMSEFQFQ.showInfoLog)(`\u4E91\u540C\u6B65\uFF1A${detail.message}`, detail.tone ?? "warning", 5e3);
   });
   updateQuickSync();
   const separator = document.createElement("div");
   separator.className = "xp-menu-separator";
   menu.append(separator, visibility, quickSync);
   entries.push(visibility, quickSync);
-  let { edge, y } = (0, import_chunk_2DEKNVLQ.readLauncherPos)();
-  const unit = () => (0, import_chunk_2DEKNVLQ.zoomOf)(host);
+  let { edge, y } = (0, import_chunk_CMSEFQFQ.readLauncherPos)();
+  const unit = () => (0, import_chunk_CMSEFQFQ.zoomOf)(host);
   const position = () => {
     const z = unit();
     host.dataset.edge = edge;
     host.style.left = edge === "left" ? "6px" : "auto";
     host.style.right = edge === "right" ? "6px" : "auto";
-    (0, import_chunk_2DEKNVLQ.placeFixed)(host, { top: Math.max(6 * z, Math.min(innerHeight - 54 * z, y * (innerHeight - 48 * z))) });
+    (0, import_chunk_CMSEFQFQ.placeFixed)(host, { top: Math.max(6 * z, Math.min(innerHeight - 54 * z, y * (innerHeight - 48 * z))) });
   };
   const syncLauncherPos = () => {
     if (drag) return;
-    ({ edge, y } = (0, import_chunk_2DEKNVLQ.readLauncherPos)());
+    ({ edge, y } = (0, import_chunk_CMSEFQFQ.readLauncherPos)());
     position();
   };
   let drag, suppressClick = false;
@@ -1436,7 +1526,7 @@ function startAtelierLauncher() {
     const z = unit();
     toggle(false);
     host.style.right = "auto";
-    (0, import_chunk_2DEKNVLQ.placeFixed)(host, { left: Math.max(0, Math.min(innerWidth - 48 * z, event.clientX - 24 * z)), top: Math.max(6 * z, Math.min(innerHeight - 54 * z, drag.top + event.clientY - drag.y)) });
+    (0, import_chunk_CMSEFQFQ.placeFixed)(host, { left: Math.max(0, Math.min(innerWidth - 48 * z, event.clientX - 24 * z)), top: Math.max(6 * z, Math.min(innerHeight - 54 * z, drag.top + event.clientY - drag.y)) });
   });
   const release = (event) => {
     if (!drag || drag.id !== event.pointerId) return;
@@ -1444,7 +1534,7 @@ function startAtelierLauncher() {
     if (drag.moved && event.type !== "pointercancel") {
       edge = event.clientX < innerWidth / 2 ? "left" : "right";
       y = Math.max(0, Math.min(1, (drag.top + event.clientY - drag.y) / Math.max(1, innerHeight - 48 * unit())));
-      (0, import_chunk_2DEKNVLQ.saveLauncherPos)({ edge, y });
+      (0, import_chunk_CMSEFQFQ.saveLauncherPos)({ edge, y });
     }
     drag = void 0;
     position();
@@ -1459,7 +1549,7 @@ function startAtelierLauncher() {
       suppressClick = false;
       return;
     }
-    (0, import_chunk_2DEKNVLQ.sound)("menu");
+    (0, import_chunk_CMSEFQFQ.sound)("menu");
     toggle(menu.hidden, true);
   });
   host.addEventListener("keydown", (event) => {
@@ -1487,14 +1577,14 @@ function startAtelierLauncher() {
     toggle(false);
   });
   window.addEventListener("resize", position);
-  window.addEventListener(import_chunk_2DEKNVLQ.appearanceChanged, () => {
+  window.addEventListener(import_chunk_CMSEFQFQ.appearanceChanged, () => {
     updatePageItems();
     syncLauncherPos();
   });
   window.addEventListener("atelier-reset-launcher", syncLauncherPos);
   host.append(menu, button);
   document.body.append(host);
-  (0, import_chunk_2DEKNVLQ.observeCrispText)(menu);
+  (0, import_chunk_CMSEFQFQ.observeCrispText)(menu);
   position();
 }
 var hasGmStorage = () => [typeof GM_getValue, typeof GM_setValue, typeof GM_deleteValue, typeof GM_listValues].every((type) => type === "function");
@@ -1504,18 +1594,18 @@ function loadAtelierWindow() {
     m.startAtelierWindow();
   }).catch((error) => {
     atelierWindowLoader = null;
-    (0, import_chunk_GXQB555T.warnLog)("Atelier \u7BA1\u7406\u7A97\u53E3\u52A0\u8F7D\u5931\u8D25", error);
+    (0, import_chunk_ZFC6WNI5.warnLog)("Atelier \u7BA1\u7406\u7A97\u53E3\u52A0\u8F7D\u5931\u8D25", error);
     throw error;
   });
 }
 function registerLazyAtelierWindow() {
-  (0, import_chunk_2DEKNVLQ.registerAtelierNavigation)({
+  (0, import_chunk_CMSEFQFQ.registerAtelierNavigation)({
     open: (section) => {
-      void loadAtelierWindow().then(() => (0, import_chunk_2DEKNVLQ.openAtelier)(section)).catch(() => {
+      void loadAtelierWindow().then(() => (0, import_chunk_CMSEFQFQ.openAtelier)(section)).catch(() => {
       });
     },
     toggle: (section) => {
-      void loadAtelierWindow().then(() => (0, import_chunk_2DEKNVLQ.toggleAtelier)(section)).catch(() => {
+      void loadAtelierWindow().then(() => (0, import_chunk_CMSEFQFQ.toggleAtelier)(section)).catch(() => {
       });
     }
   });
@@ -1525,10 +1615,10 @@ function loadVideoLuna() {
     m.mountVideoLuna();
   }).catch((error) => {
     try {
-      (0, import_chunk_IQEZRQ3N.showNativePage)();
+      (0, import_chunk_VIAU2V6H.showNativePage)();
     } catch {
     }
-    (0, import_chunk_GXQB555T.warnLog)("Luna \u89C6\u9891\u9875\u542F\u52A8\u5931\u8D25", error);
+    (0, import_chunk_ZFC6WNI5.warnLog)("Luna \u89C6\u9891\u9875\u542F\u52A8\u5931\u8D25", error);
   });
 }
 function loadWatchHistory() {
@@ -1536,10 +1626,10 @@ function loadWatchHistory() {
     m.mountWatchHistory();
   }).catch((error) => {
     try {
-      (0, import_chunk_UVWC2GNZ.showNativeHistory)();
+      (0, import_chunk_4KZSGRNI.showNativeHistory)();
     } catch {
     }
-    (0, import_chunk_GXQB555T.warnLog)("\u89C2\u770B\u5386\u53F2\u542F\u52A8\u5931\u8D25", error);
+    (0, import_chunk_ZFC6WNI5.warnLog)("\u89C2\u770B\u5386\u53F2\u542F\u52A8\u5931\u8D25", error);
   });
 }
 function loadSpaceLuna() {
@@ -1547,10 +1637,10 @@ function loadSpaceLuna() {
     m.startSpaceLuna();
   }).catch((error) => {
     try {
-      (0, import_chunk_535I2I5R.showNativeSpace)();
+      (0, import_chunk_3UHBYUZL.showNativeSpace)();
     } catch {
     }
-    (0, import_chunk_GXQB555T.warnLog)("Luna UP \u7A7A\u95F4\u542F\u52A8\u5931\u8D25", error);
+    (0, import_chunk_ZFC6WNI5.warnLog)("Luna UP \u7A7A\u95F4\u542F\u52A8\u5931\u8D25", error);
   });
 }
 function whenHeadExists(name, callback) {
@@ -1558,17 +1648,17 @@ function whenHeadExists(name, callback) {
     try {
       callback();
     } catch (error) {
-      (0, import_chunk_GXQB555T.warnLog)(`${name}\u542F\u52A8\u5931\u8D25`, error);
+      (0, import_chunk_ZFC6WNI5.warnLog)(`${name}\u542F\u52A8\u5931\u8D25`, error);
     }
   };
   if (document.head) {
     run();
     return;
   }
-  let started2 = false;
+  let started3 = false;
   const start = () => {
-    if (started2) return;
-    started2 = true;
+    if (started3) return;
+    started3 = true;
     observer.disconnect();
     run();
   };
@@ -1581,95 +1671,96 @@ function whenHeadExists(name, callback) {
 var modules = [
   // 设置 › 界面's opacities and switches, before anything draws.
   { name: "\u754C\u9762\u8BBE\u7F6E", phase: "start", gm: {}, start() {
-    (0, import_chunk_2DEKNVLQ.startInterfacePrefs)();
-    (0, import_chunk_2DEKNVLQ.relayUiPreferences)();
+    (0, import_chunk_CMSEFQFQ.startInterfacePrefs)();
+    (0, import_chunk_CMSEFQFQ.relayUiPreferences)();
   } },
   // The Luna player page hides the blocks it replaces before Bilibili's page
   // renders, with a head stylesheet only; the windows come after hydration.
-  { name: "Luna \u89C6\u9891\u9875\u9884\u5907", phase: "start", gm: {}, start: import_chunk_IQEZRQ3N.prepareVideoLuna },
+  { name: "Luna \u89C6\u9891\u9875\u9884\u5907", phase: "start", gm: {}, start: import_chunk_VIAU2V6H.prepareVideoLuna },
   // The same for 观看历史: Bilibili's page is hidden before it renders.
-  { name: "\u89C2\u770B\u5386\u53F2\u9884\u5907", phase: "start", gm: {}, start: import_chunk_UVWC2GNZ.prepareWatchHistory },
+  { name: "\u89C2\u770B\u5386\u53F2\u9884\u5907", phase: "start", gm: {}, start: import_chunk_4KZSGRNI.prepareWatchHistory },
   // The same for UP 空间: Bilibili's page is hidden before it renders.
-  { name: "Luna UP \u7A7A\u95F4\u9884\u5907", phase: "start", gm: {}, start: import_chunk_535I2I5R.prepareSpaceLuna },
+  { name: "Luna UP \u7A7A\u95F4\u9884\u5907", phase: "start", gm: {}, start: import_chunk_3UHBYUZL.prepareSpaceLuna },
   { name: "Atelier \u7A97\u53E3", phase: "start", gm: {}, start: registerLazyAtelierWindow },
   {
     name: "\u97F3\u6548",
     phase: "start",
     gm: {},
     start() {
-      (0, import_chunk_2DEKNVLQ.startSounds)();
-      const open = () => (0, import_chunk_2DEKNVLQ.openAtelier)("sounds");
+      (0, import_chunk_CMSEFQFQ.startSounds)();
+      const open = () => (0, import_chunk_CMSEFQFQ.openAtelier)("sounds");
       window.addEventListener("atelier-open-sounds", open);
       if (typeof GM_registerMenuCommand === "function") GM_registerMenuCommand("Bili Atelier \u97F3\u6548\u8BBE\u7F6E", open);
     }
   },
-  { name: "\u672C\u5730\u5173\u6CE8\u5B58\u50A8", phase: "start", gm: {}, start: import_chunk_ANJWU6BZ.startLocalFollowingStore },
+  { name: "\u672C\u5730\u5173\u6CE8\u5B58\u50A8", phase: "start", gm: {}, start: import_chunk_GUINEFIU.startLocalFollowingStore },
   {
     name: "\u4E91\u540C\u6B65",
     phase: "start",
     gm: {},
     start() {
-      (0, import_chunk_MITP3BZK.startSync)();
-      if (typeof GM_registerMenuCommand === "function") GM_registerMenuCommand("Bili Atelier \u4E91\u540C\u6B65", () => (0, import_chunk_2DEKNVLQ.openAtelier)("sync"));
+      (0, import_chunk_6MC7UJFK.startSync)();
+      if (typeof GM_registerMenuCommand === "function") GM_registerMenuCommand("Bili Atelier \u4E91\u540C\u6B65", () => (0, import_chunk_CMSEFQFQ.openAtelier)("sync"));
     }
   },
-  { name: "\u8BC4\u8BBA\u533A\u5C5E\u5730\u6A21\u5757", phase: "start", enabled: import_chunk_GXQB555T.config.commentLocation.enabled, start: startCommentLocation },
+  { name: "\u8BC4\u8BBA\u533A\u5C5E\u5730\u6A21\u5757", phase: "start", enabled: import_chunk_ZFC6WNI5.config.commentLocation.enabled && location.hostname !== "live.bilibili.com", start: startCommentLocation },
   {
     name: "Luna \u89C6\u9891\u9875",
     phase: "page",
     gm: {},
     start() {
-      (0, import_chunk_IQEZRQ3N.registerVideoPageMode)(() => {
+      (0, import_chunk_VIAU2V6H.registerVideoPageMode)(() => {
         void loadVideoLuna();
       });
-      if ((0, import_chunk_IQEZRQ3N.isLunaVideoLocation)() && (0, import_chunk_IQEZRQ3N.videoLunaEnabled)()) void loadVideoLuna();
+      if ((0, import_chunk_VIAU2V6H.isLunaVideoLocation)() && (0, import_chunk_VIAU2V6H.videoLunaEnabled)()) void loadVideoLuna();
     },
-    recover: import_chunk_IQEZRQ3N.showNativePage
+    recover: import_chunk_VIAU2V6H.showNativePage
   },
   {
     name: "\u89C2\u770B\u5386\u53F2",
     phase: "page",
     gm: {},
     start() {
-      (0, import_chunk_UVWC2GNZ.registerWatchHistoryMode)();
-      if ((0, import_chunk_UVWC2GNZ.isHistoryLocation)() && (0, import_chunk_UVWC2GNZ.historyLunaEnabled)()) void loadWatchHistory();
+      (0, import_chunk_4KZSGRNI.registerWatchHistoryMode)();
+      if ((0, import_chunk_4KZSGRNI.isHistoryLocation)() && (0, import_chunk_4KZSGRNI.historyLunaEnabled)()) void loadWatchHistory();
     },
-    recover: import_chunk_UVWC2GNZ.showNativeHistory
+    recover: import_chunk_4KZSGRNI.showNativeHistory
   },
   {
     name: "Luna UP \u7A7A\u95F4",
     phase: "page",
     gm: {},
     start() {
-      (0, import_chunk_535I2I5R.registerSpacePageMode)();
-      if ((0, import_chunk_535I2I5R.spaceRoute)() && (0, import_chunk_535I2I5R.spaceLunaEnabled)()) void loadSpaceLuna();
+      (0, import_chunk_3UHBYUZL.registerSpacePageMode)();
+      if ((0, import_chunk_3UHBYUZL.spaceRoute)() && (0, import_chunk_3UHBYUZL.spaceLunaEnabled)()) void loadSpaceLuna();
     },
-    recover: import_chunk_535I2I5R.showNativeSpace
+    recover: import_chunk_3UHBYUZL.showNativeSpace
   },
   { name: "\u7535\u89C6\u5165\u53E3", phase: "page", gm: {}, start() {
-    (0, import_chunk_2DEKNVLQ.startBiliThemeSync)();
+    (0, import_chunk_AKDU5LI7.startBiliThemeSync)();
     startAtelierLauncher();
+    startCastModule();
   } },
-  { name: "\u672C\u5730\u5173\u6CE8", phase: "page", gm: {}, start: () => whenHeadExists("\u672C\u5730\u5173\u6CE8", startLocalFollowing) },
-  { name: "\u5DF2\u770B\u6A21\u5757", phase: "page", gm: { missing: "\u5DF2\u770B\u6A21\u5757\u9700\u8981 GM_* \u5B58\u50A8\u6743\u9650\uFF0C\u5F53\u524D\u73AF\u5883\u4E0D\u53EF\u7528\u3002" }, enabled: import_chunk_GXQB555T.config.viewedMarker.enabled, start: () => whenHeadExists("\u5DF2\u770B\u6A21\u5757", import_chunk_7LZRXQYZ.startViewedMarker) },
-  { name: "\u5C4F\u853D\u6A21\u5757", phase: "page", gm: { missing: "\u5C4F\u853D\u6A21\u5757\u9700\u8981 GM_* \u5B58\u50A8\u6743\u9650\uFF0C\u5F53\u524D\u73AF\u5883\u4E0D\u53EF\u7528\u3002" }, enabled: import_chunk_GXQB555T.config.blocker.enabled, start: startBlocker }
+  { name: "\u672C\u5730\u5173\u6CE8", phase: "page", enabled: location.hostname !== "live.bilibili.com", gm: {}, start: () => whenHeadExists("\u672C\u5730\u5173\u6CE8", startLocalFollowing) },
+  { name: "\u5DF2\u770B\u6A21\u5757", phase: "page", gm: { missing: "\u5DF2\u770B\u6A21\u5757\u9700\u8981 GM_* \u5B58\u50A8\u6743\u9650\uFF0C\u5F53\u524D\u73AF\u5883\u4E0D\u53EF\u7528\u3002" }, enabled: import_chunk_ZFC6WNI5.config.viewedMarker.enabled && location.hostname !== "live.bilibili.com", start: () => whenHeadExists("\u5DF2\u770B\u6A21\u5757", import_chunk_L74S5WVH.startViewedMarker) },
+  { name: "\u5C4F\u853D\u6A21\u5757", phase: "page", gm: { missing: "\u5C4F\u853D\u6A21\u5757\u9700\u8981 GM_* \u5B58\u50A8\u6743\u9650\uFF0C\u5F53\u524D\u73AF\u5883\u4E0D\u53EF\u7528\u3002" }, enabled: import_chunk_ZFC6WNI5.config.blocker.enabled && location.hostname !== "live.bilibili.com", start: startBlocker }
 ];
 function startAll(phase) {
   for (const module2 of modules) {
     if (module2.phase !== phase || module2.enabled === false) continue;
     if (module2.gm && !hasGmStorage()) {
-      if (module2.gm.missing) (0, import_chunk_GXQB555T.warnLog)(module2.gm.missing);
+      if (module2.gm.missing) (0, import_chunk_ZFC6WNI5.warnLog)(module2.gm.missing);
       continue;
     }
     try {
       module2.start();
-      (0, import_chunk_GXQB555T.debugLog)(`${module2.name} started`);
+      (0, import_chunk_ZFC6WNI5.debugLog)(`${module2.name} started`);
     } catch (error) {
       try {
         module2.recover?.();
       } catch {
       }
-      (0, import_chunk_GXQB555T.warnLog)(`${module2.name}\u542F\u52A8\u5931\u8D25`, error);
+      (0, import_chunk_ZFC6WNI5.warnLog)(`${module2.name}\u542F\u52A8\u5931\u8D25`, error);
     }
   }
 }
@@ -1677,6 +1768,3078 @@ startAll("start");
 runAfterVideoPageReady(() => startAll("page"));
   },
   "./core-core-bili-endpoints.js"(require, module, exports) {
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+var stdin_exports = {};
+__export(stdin_exports, {
+  BiliActionError: () => BiliActionError,
+  BiliReadError: () => BiliReadError,
+  allowedRead: () => allowedRead,
+  atelierAlert: () => atelierAlert,
+  atelierConfirm: () => atelierConfirm,
+  atelierDialog: () => atelierDialog,
+  atelierPrompt: () => atelierPrompt,
+  biliLoggedIn: () => biliLoggedIn,
+  button: () => button,
+  currentPageMode: () => currentPageMode,
+  downloadJson: () => downloadJson,
+  element: () => element,
+  endpoints: () => endpoints,
+  entryRuleReferences: () => entryRuleReferences,
+  guestNightHint: () => guestNightHint,
+  headerBottomCss: () => headerBottomCss,
+  headerHeight: () => headerHeight,
+  headerHeightVar: () => headerHeightVar,
+  headerScreenHeight: () => headerScreenHeight,
+  historyChangedEvent: () => historyChangedEvent,
+  icon: () => icon,
+  injectPageScript: () => injectPageScript,
+  isBvid: () => isBvid,
+  isLegacyViewedExport: () => isLegacyViewedExport,
+  isNightMode: () => isNightMode,
+  isViewedId: () => isViewedId,
+  lunaHeaderAttribute: () => lunaHeaderAttribute,
+  nameKey: () => nameKey,
+  normalizeLegacyViewedExport: () => normalizeLegacyViewedExport,
+  notifyBlockHistoryChanged: () => notifyBlockHistoryChanged,
+  notifyPageModeChanged: () => notifyPageModeChanged,
+  pageModeChanged: () => pageModeChanged,
+  parseViewedId: () => parseViewedId,
+  prepareLunaHeader: () => prepareLunaHeader,
+  readBlockHistory: () => readBlockHistory,
+  readViewedGroup: () => readViewedGroup,
+  readViewedStorage: () => readViewedStorage,
+  recordBlockHistory: () => recordBlockHistory,
+  registerPageMode: () => registerPageMode,
+  removeHistoryByRules: () => removeHistoryByRules,
+  sameKeys: () => sameKeys,
+  startBiliThemeSync: () => startBiliThemeSync,
+  summarizeBlockedItem: () => summarizeBlockedItem,
+  switchNightMode: () => switchNightMode,
+  toggleBiliNight: () => toggleBiliNight,
+  uidKey: () => uidKey,
+  validKey: () => validKey,
+  viewedGroup: () => viewedGroup,
+  viewedIdFromBvid: () => viewedIdFromBvid,
+  viewedIdFromHref: () => viewedIdFromHref,
+  viewedSyncStore: () => viewedSyncStore,
+  writeBlockHistory: () => writeBlockHistory,
+  writeViewedGroup: () => writeViewedGroup,
+  writeViewedStorage: () => writeViewedStorage
+});
+module.exports = __toCommonJS(stdin_exports);
+var import_chunk_CMSEFQFQ = require("./core-core-info-log.js");
+var pending = Promise.resolve();
+function atelierDialog(options) {
+  const run = () => new Promise((resolve) => {
+    (0, import_chunk_CMSEFQFQ.ensureLunaTheme)();
+    const before = document.activeElement;
+    const dialog = document.createElement("dialog");
+    dialog.className = "atelier-dialog xp-window";
+    dialog.setAttribute("data-bili-blocker-ui", "");
+    const caption = document.createElement("header");
+    caption.className = "xp-caption";
+    const heading = document.createElement("h2");
+    heading.id = "atelier-dialog-title";
+    heading.textContent = options.title;
+    const dismiss = document.createElement("button");
+    dismiss.type = "button";
+    dismiss.className = "xp-caption-button";
+    dismiss.dataset.kind = "close";
+    dismiss.setAttribute("aria-label", "\u5173\u95ED");
+    dismiss.title = "\u5173\u95ED";
+    caption.append(heading, dismiss);
+    dialog.setAttribute("aria-labelledby", heading.id);
+    const message = document.createElement("p");
+    message.textContent = options.message;
+    const body = document.createElement("div");
+    body.className = "atelier-dialog-body";
+    body.append(message);
+    let input;
+    if (options.input !== void 0) {
+      input = document.createElement(options.multiline ? "textarea" : "input");
+      input.value = options.input;
+      input.readOnly = !!options.readOnly;
+      input.setAttribute("aria-label", options.title);
+      body.append(input);
+    }
+    const actions = document.createElement("div");
+    actions.className = "atelier-dialog-actions";
+    let settled = false;
+    const cleanupPixels = (0, import_chunk_CMSEFQFQ.observeCrispText)(dialog);
+    dismiss.addEventListener("click", () => {
+      (0, import_chunk_CMSEFQFQ.sound)("close");
+      finish(null);
+    });
+    const finish = (result2) => {
+      if (settled) return;
+      settled = true;
+      cleanupPixels();
+      dialog.remove();
+      if (before?.isConnected) before.focus();
+      resolve(result2);
+    };
+    const add = (label, value, parent = actions) => {
+      const button2 = document.createElement("button");
+      button2.type = "button";
+      button2.className = "atelier-control";
+      button2.textContent = label;
+      button2.addEventListener("click", () => {
+        (0, import_chunk_CMSEFQFQ.sound)("click");
+        finish(value());
+      });
+      parent.append(button2);
+      return button2;
+    };
+    if (options.choices) {
+      const choices = document.createElement("div");
+      choices.className = "atelier-dialog-choices";
+      for (const choice of options.choices) add(choice.label, () => choice.value, choices);
+      body.append(choices);
+    } else add(options.confirmLabel || (options.readOnly || options.alert ? "\u5173\u95ED" : "\u786E\u5B9A"), () => input?.value ?? "ok");
+    if (!options.alert && !options.readOnly) add(options.cancelLabel || "\u53D6\u6D88", () => null);
+    dialog.append(caption, body, actions);
+    dialog.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      (0, import_chunk_CMSEFQFQ.sound)("close");
+      finish(null);
+    });
+    dialog.addEventListener("keydown", (event) => {
+      event.stopPropagation();
+      if (event.key === "Escape") {
+        event.preventDefault();
+        (0, import_chunk_CMSEFQFQ.sound)("close");
+        finish(null);
+      }
+      if (event.key === "Enter" && event.target === input && !options.multiline) {
+        event.preventDefault();
+        (0, import_chunk_CMSEFQFQ.sound)("click");
+        finish(input.value);
+      }
+    });
+    document.body.append(dialog);
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+    (0, import_chunk_CMSEFQFQ.sound)("open");
+    (input || dialog.querySelector("button"))?.focus();
+    if (options.readOnly) input?.select();
+  });
+  const result = pending.then(run, run);
+  pending = result;
+  return result;
+}
+async function atelierConfirm(message, title = "\u786E\u8BA4\u64CD\u4F5C") {
+  return await atelierDialog({ title, message }) !== null;
+}
+function atelierAlert(message, title = "\u64CD\u4F5C\u63D0\u793A") {
+  return atelierDialog({ title, message, alert: true });
+}
+function atelierPrompt(message, value = "", readOnly = false) {
+  return atelierDialog({ title: readOnly ? "\u5BFC\u51FA\u6570\u636E" : "\u5BFC\u5165\u6570\u636E", message, input: value, multiline: true, readOnly });
+}
+function openBlockingModal(options) {
+  (0, import_chunk_CMSEFQFQ.ensureLunaTheme)();
+  const before = document.activeElement;
+  const dialog = document.createElement("dialog");
+  dialog.className = "atelier-dialog atelier-blocking-dialog xp-window";
+  dialog.setAttribute("data-bili-blocker-ui", "");
+  dialog.setAttribute("role", "alertdialog");
+  dialog.setAttribute("aria-modal", "true");
+  dialog.setAttribute("aria-busy", "true");
+  dialog.tabIndex = -1;
+  const caption = document.createElement("header");
+  caption.className = "xp-caption";
+  const heading = document.createElement("h2");
+  heading.id = `atelier-blocking-title-${Math.random().toString(36).slice(2, 8)}`;
+  heading.textContent = options.title;
+  caption.append(heading);
+  dialog.setAttribute("aria-labelledby", heading.id);
+  const body = document.createElement("div");
+  body.className = "atelier-dialog-body";
+  const message = document.createElement("p");
+  message.textContent = options.message;
+  const progress = document.createElement("div");
+  progress.className = "xp-progress atelier-blocking-progress";
+  progress.setAttribute("data-marquee", "");
+  progress.setAttribute("role", "progressbar");
+  progress.setAttribute("aria-label", options.title);
+  progress.append(document.createElement("i"));
+  body.append(message, progress);
+  dialog.append(caption, body);
+  const blockCancel = (event) => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  };
+  const blockKey = (event) => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  };
+  const blockPointer = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+  };
+  dialog.addEventListener("cancel", blockCancel);
+  dialog.addEventListener("keydown", blockKey);
+  dialog.addEventListener("pointerdown", blockPointer);
+  dialog.addEventListener("click", blockPointer);
+  window.addEventListener("keydown", blockKey, true);
+  const cleanupPixels = (0, import_chunk_CMSEFQFQ.observeCrispText)(dialog);
+  (document.body || document.documentElement).append(dialog);
+  if (typeof dialog.showModal === "function") {
+    try {
+      dialog.showModal();
+    } catch {
+      dialog.setAttribute("open", "");
+    }
+  } else {
+    dialog.setAttribute("open", "");
+  }
+  dialog.focus?.();
+  let closed = false;
+  return {
+    update(nextMessage) {
+      if (!closed) message.textContent = nextMessage;
+    },
+    close() {
+      if (closed) return;
+      closed = true;
+      window.removeEventListener("keydown", blockKey, true);
+      dialog.removeEventListener("cancel", blockCancel);
+      dialog.removeEventListener("keydown", blockKey);
+      dialog.removeEventListener("pointerdown", blockPointer);
+      dialog.removeEventListener("click", blockPointer);
+      cleanupPixels();
+      if (typeof dialog.close === "function" && dialog.open) {
+        try {
+          dialog.close();
+        } catch {
+        }
+      }
+      dialog.remove();
+      if (before?.isConnected) before.focus();
+    }
+  };
+}
+function injectPageScript(source) {
+  const script = document.createElement("script");
+  script.textContent = source;
+  script.setAttribute("data-bili-toolkit", "comment-location");
+  (document.documentElement || document.head || document.body).appendChild(script);
+  script.remove();
+}
+var BiliReadError = class extends Error {
+  constructor(message, status = 0) {
+    super(message);
+    this.status = status;
+  }
+  get stopsBatch() {
+    return this.status === 412 || this.status === 429;
+  }
+};
+var BiliActionError = class extends Error {
+  constructor(message, code = 0) {
+    super(message);
+    this.code = code;
+  }
+  /** Risk control wants a captcha or a human check: only the page can do that. */
+  get needsVerification() {
+    return [-352, -412, 412, 12015, 12016, 12025].includes(this.code) || /验证|风控|异常/.test(this.message);
+  }
+};
+var api = "api.bilibili.com";
+var nav = "/x/web-interface/nav";
+var card = "/x/web-interface/card";
+var replyReads = ["/x/v2/reply/main", "/x/v2/reply/reply", "/x/v2/reply/report/metadata", "/x/emote/user/panel/web"];
+var followReads = [card, nav, "/x/polymer/web-dynamic/v1/portal", "/x/polymer/web-dynamic/v1/feed/space", "/x/polymer/web-dynamic/v1/feed/all", "/x/relation/followings", ...replyReads];
+var replyWrites = {
+  reply: ["/x/v2/reply/add", "form", "body", 0],
+  "reply-like": ["/x/v2/reply/action", "form", "body", 0],
+  "reply-hate": ["/x/v2/reply/hate", "form", "body", 0],
+  "reply-delete": ["/x/v2/reply/del", "form", "body", 0],
+  "reply-report": ["/x/v2/reply/report", "form", "body", 0],
+  upload: ["/x/dynamic/feed/draw/upload_bfs", "file", "body", 0]
+};
+var feedWrites = {
+  like: ["/x/dynamic/feed/dyn/thumb", "json", "query", 0],
+  follow: ["/x/relation/modify", "form", "body", 0],
+  "follow-tags": ["/x/relation/tags/addUsers", "form", "body", 0],
+  "forward-check": ["/x/dynamic/feed/create/submit_check", "json", "query", 0],
+  forward: ["/x/dynamic/feed/create/dyn", "json", "query", 0],
+  ...replyWrites
+};
+var endpoints = {
+  space: {
+    reads: {
+      [api]: [
+        nav,
+        card,
+        ...replyReads,
+        "/x/relation",
+        "/x/relation/stat",
+        "/x/relation/tags",
+        "/x/relation/tag/user",
+        "/x/relation/followings",
+        "/x/relation/fans",
+        "/x/space/wbi/acc/info",
+        "/x/space/upstat",
+        "/x/space/notice",
+        "/x/space/masterpiece",
+        "/x/space/top/arc",
+        "/x/space/wbi/arc/search",
+        "/x/polymer/web-space/seasons_series_list",
+        "/x/polymer/web-dynamic/v1/feed/space",
+        "/x/polymer/web-dynamic/v1/feed/space/search"
+      ]
+    },
+    writes: {
+      ...feedWrites,
+      watchlater: ["/x/v2/history/toview/add", "form", "body", 0]
+    }
+  },
+  /** Requests with the browser's cookies from any page: local follow checks. */
+  gm: { reads: { [api]: followReads }, writes: {} },
+  /** The drawn 动态 feed on t.bilibili.com. */
+  feed: {
+    // A commenter's card: whether, and how, the viewer follows them, and their groups.
+    reads: {
+      [api]: [...followReads, "/x/relation", "/x/relation/tags", "/x/relation/tag/user"],
+      // 正在直播: whether local follows are live, a batch of UIDs at a time.
+      "api.live.bilibili.com": ["/room/v1/Room/get_status_info_by_uids"]
+    },
+    writes: feedWrites
+  },
+  /** The Luna player pages: video, /list/ and 番剧. */
+  video: {
+    reads: {
+      [api]: [
+        nav,
+        "/x/web-interface/archive/relation",
+        card,
+        "/x/v3/fav/folder/created/list-all",
+        // 相关推荐's publish times, a batch of archives at a time.
+        "/x/v3/fav/resource/infos",
+        // 进度条缩略图雪碧图与时间戳索引。
+        "/x/player/videoshot",
+        "/x/relation",
+        "/x/relation/relations",
+        "/x/relation/tags",
+        "/x/relation/tag/user",
+        ...replyReads,
+        // 番剧: a whole season with its sections and the viewer's 追番 and progress;
+        // its episodes' counts; the 新番时间表 for the next episode.
+        "/pgc/view/web/season",
+        "/pgc/view/web/ep/list",
+        "/pgc/web/timeline"
+      ],
+      // The 高能进度条's counts, read without cookies.
+      "bvc.bilivideo.com": ["/pbp/data"]
+    },
+    writes: {
+      like: ["/x/web-interface/archive/like", "form", "body", 1],
+      coin: ["/x/web-interface/coin/add", "form", "body", 1],
+      triple: ["/x/web-interface/archive/like/triple", "form", "body", 1],
+      fav: ["/x/v3/fav/resource/deal", "form", "body", 0],
+      "fav-folder": ["/x/v3/fav/folder/add", "form", "body", 0],
+      follow: ["/x/relation/modify", "form", "body", 0],
+      "follow-tags": ["/x/relation/tags/addUsers", "form", "body", 0],
+      watchlater: ["/x/v2/history/toview/add", "form", "body", 0],
+      "season-fav": ["/x/v3/fav/season/fav", "form", "body", 0],
+      "season-unfav": ["/x/v3/fav/season/unfav", "form", "body", 0],
+      ...replyWrites,
+      // The 番剧 page sends these with every field in the query string.
+      "pgc-follow-add": ["/pgc/web/follow/add", "form", "query", 0],
+      "pgc-follow-del": ["/pgc/web/follow/del", "form", "query", 0],
+      "pgc-follow-status": ["/pgc/web/follow/status/update", "form", "query", 0],
+      "pgc-triple": ["/pgc/season/episode/like/triple", "form", "query", 0]
+    }
+  },
+  /** The drawn 观看历史 page: what Bilibili's own history page reads and sends. */
+  history: {
+    reads: { [api]: ["/x/web-interface/history/cursor", "/x/web-interface/history/search", "/x/v2/history/shadow"] },
+    writes: {
+      "history-delete": ["/x/v2/history/delete", "form", "body", 0],
+      "history-clear": ["/x/v2/history/clear", "form", "body", 0],
+      "history-pause": ["/x/v2/history/shadow/set", "form", "body", 0],
+      watchlater: ["/x/v2/history/toview/add", "form", "body", 0]
+    }
+  },
+  /** The IE6 header: what Bilibili's own header reads. */
+  header: {
+    reads: {
+      [api]: [
+        nav,
+        "/x/web-interface/dynamic/entrance",
+        "/x/web-interface/suggest",
+        "/x/web-interface/history/cursor",
+        "/x/v2/history/toview/web",
+        "/x/v3/fav/folder/list4navigate",
+        "/x/v3/fav/resource/list4navigate"
+      ],
+      "api.vc.bilibili.com": ["/link_setting/v1/link_setting/get", "/x/im/web/msgfeed/unread", "/session_svr/v1/session_svr/single_unread"]
+    },
+    writes: {}
+  }
+};
+function allowedRead(permissions, value, message = "\u65E0\u6548\u7684\u53EA\u8BFB\u63A5\u53E3") {
+  let url;
+  try {
+    url = new URL(value);
+  } catch {
+    throw new BiliReadError(message);
+  }
+  const paths = Object.prototype.hasOwnProperty.call(permissions.reads, url.hostname) ? permissions.reads[url.hostname] : [];
+  if (url.protocol !== "https:" || url.port || url.username || url.password || !paths.includes(url.pathname)) throw new BiliReadError(message);
+  return url.href;
+}
+var headerHeightVar = "--atelier-header-h";
+function headerHeight() {
+  const raw = document.documentElement.style.getPropertyValue(headerHeightVar), value = parseFloat(raw);
+  return raw && Number.isFinite(value) && value >= 0 ? value : 64;
+}
+function headerScreenHeight() {
+  return headerHeight() * (0, import_chunk_CMSEFQFQ.zoomOf)(document.body);
+}
+var headerBottomCss = `var(${headerHeightVar}, 64px)`;
+var guestNightHint = "\u672A\u767B\u5F55\u65F6 B \u7AD9\u539F\u751F\u754C\u9762\u5237\u65B0\u540E\u4E0D\u4FDD\u7559\u591C\u95F4\u6A21\u5F0F";
+var themeCssPattern = /\/(?:light|dark)((?:_[^/?#]*)?\.css(?:\?[^#]*)?)$/;
+var fallbackMapId = "atelier-bili-theme-map";
+var defaultMinModalMs = 250;
+var defaultTimeoutMs = 4e3;
+var dispatchingThemeChange = 0;
+var inFlight = null;
+var syncStarted = false;
+function biliTheme() {
+  return document.cookie.match(/(?:^|;\s*)theme_style=(dark|light)(?:;|$)/)?.[1] === "dark" ? "dark" : "light";
+}
+var biliLoggedIn = () => /(?:^|;\s*)DedeUserID=\d+/.test(document.cookie);
+var isNightMode = () => (0, import_chunk_CMSEFQFQ.appearanceState)().dark;
+function delay(ms) {
+  if (ms <= 0) return Promise.resolve();
+  return new Promise((resolve) => {
+    window.setTimeout(resolve, ms);
+  });
+}
+function withTimeout(work, ms) {
+  if (ms <= 0) return work;
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (value) => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timer);
+      resolve(value);
+    };
+    const timer = window.setTimeout(() => finish(), ms);
+    work.then((value) => finish(value), () => finish());
+  });
+}
+function nextPaint() {
+  const raf = typeof requestAnimationFrame === "function" ? requestAnimationFrame : (fn) => window.setTimeout(fn, 0);
+  return new Promise((resolve) => {
+    raf(() => {
+      raf(() => resolve());
+    });
+  });
+}
+function waitStylesheet(link, apply, timeoutMs) {
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      window.clearTimeout(timer);
+      link.removeEventListener("load", finish);
+      link.removeEventListener("error", finish);
+      resolve();
+    };
+    link.addEventListener("load", finish, { once: true });
+    link.addEventListener("error", finish, { once: true });
+    const timer = window.setTimeout(finish, timeoutMs);
+    apply();
+  });
+}
+function syncStylesheet(theme, timeoutMs) {
+  const fallbackHref = `//s1.hdslb.com/bfs/seed/jinkela/short/bili-theme/${theme}_all.css`;
+  const head = document.head || document.documentElement;
+  const existing = document.getElementById("__css-map__");
+  if (existing && existing.tagName === "LINK") {
+    const link = existing;
+    const currentHref = link.getAttribute("href") || link.href || "";
+    if (themeCssPattern.test(currentHref)) {
+      document.getElementById(fallbackMapId)?.remove();
+      const nextHref = currentHref.replace(themeCssPattern, (_, suffix) => `/${theme}${suffix}`);
+      if (nextHref === currentHref) return Promise.resolve();
+      return waitStylesheet(link, () => {
+        link.href = nextHref;
+      }, timeoutMs);
+    }
+    let extra = document.getElementById(fallbackMapId);
+    if (extra && extra.tagName === "LINK") {
+      const currentExtra = extra.getAttribute("href") || extra.href || "";
+      if (currentExtra.endsWith(`/${theme}_all.css`)) return Promise.resolve();
+      return waitStylesheet(extra, () => {
+        extra.href = fallbackHref;
+      }, timeoutMs);
+    }
+    extra = Object.assign(document.createElement("link"), { id: fallbackMapId, rel: "stylesheet" });
+    return waitStylesheet(extra, () => {
+      extra.href = fallbackHref;
+      head.append(extra);
+    }, timeoutMs);
+  }
+  if (existing) {
+    let extra = document.getElementById(fallbackMapId);
+    if (extra && extra.tagName === "LINK") {
+      const currentExtra = extra.getAttribute("href") || extra.href || "";
+      if (currentExtra.endsWith(`/${theme}_all.css`)) return Promise.resolve();
+      return waitStylesheet(extra, () => {
+        extra.href = fallbackHref;
+      }, timeoutMs);
+    }
+    extra = Object.assign(document.createElement("link"), { id: fallbackMapId, rel: "stylesheet" });
+    return waitStylesheet(extra, () => {
+      extra.href = fallbackHref;
+      head.append(extra);
+    }, timeoutMs);
+  }
+  const map = Object.assign(document.createElement("link"), { id: "__css-map__", rel: "stylesheet" });
+  return waitStylesheet(map, () => {
+    map.href = fallbackHref;
+    head.insertBefore(map, head.firstChild);
+  }, timeoutMs);
+}
+function setBiliTheme(theme, timeoutMs = defaultTimeoutMs) {
+  document.cookie = "theme_style=; path=/; max-age=0";
+  if (typeof location !== "undefined" && location.pathname && location.pathname !== "/") {
+    document.cookie = `theme_style=; path=${location.pathname}; max-age=0`;
+  }
+  document.cookie = `theme_style=${theme}; domain=.bilibili.com; path=/; max-age=${365 * 86400}`;
+  const sheetReady = syncStylesheet(theme, timeoutMs);
+  const filter = document.getElementById("__css-map-filter__");
+  if (filter) {
+    const text = (filter.textContent ?? "").trim(), bare = text.replace(/^[/*]+|[*/]+$/g, "");
+    if (theme === "dark") filter.textContent = bare;
+    else if (!text.startsWith("/*")) filter.textContent = `/*${bare}*/`;
+  }
+  try {
+    injectPageScript(`(${pageThemeSwitch.toString()})(${JSON.stringify(theme)});`);
+  } catch {
+  }
+  document.documentElement.classList.toggle("bili_dark", theme === "dark");
+  if (document.documentElement.hasAttribute("data-theme")) document.documentElement.setAttribute("data-theme", theme);
+  if (document.body?.hasAttribute("data-theme")) document.body.setAttribute("data-theme", theme);
+  dispatchingThemeChange++;
+  try {
+    document.dispatchEvent(new CustomEvent("biliThemeChange", { detail: { theme }, bubbles: true, cancelable: true }));
+  } finally {
+    dispatchingThemeChange--;
+  }
+  return sheetReady;
+}
+function switchNightMode(theme, options = {}) {
+  if (inFlight) return inFlight;
+  const showModal = options.modal !== false;
+  const minDurationMs = options.minDurationMs ?? defaultMinModalMs;
+  const timeoutMs = options.timeoutMs ?? defaultTimeoutMs;
+  const task = (async () => {
+    const modal = showModal ? openBlockingModal({
+      title: "\u6B63\u5728\u5207\u6362\u5916\u89C2",
+      message: theme === "dark" ? "\u6B63\u5728\u5207\u6362\u81F3\u591C\u95F4\u6A21\u5F0F\uFF0C\u8BF7\u7A0D\u5019\u2026" : "\u6B63\u5728\u5207\u6362\u81F3\u6D45\u8272\u6A21\u5F0F\uFF0C\u8BF7\u7A0D\u5019\u2026"
+    }) : null;
+    try {
+      (0, import_chunk_CMSEFQFQ.saveUiPreferences)({ theme });
+      const sheetReady = setBiliTheme(theme, timeoutMs);
+      if (modal) {
+        await withTimeout(
+          Promise.all([sheetReady, (0, import_chunk_CMSEFQFQ.waitForAppearanceReady)(), nextPaint(), delay(minDurationMs)]),
+          timeoutMs
+        );
+      } else {
+        await withTimeout(sheetReady, timeoutMs);
+      }
+    } finally {
+      if (inFlight === task) inFlight = null;
+      modal?.close();
+    }
+  })();
+  inFlight = task;
+  return task;
+}
+function toggleBiliNight(options = {}) {
+  const next = (0, import_chunk_CMSEFQFQ.appearanceState)().dark ? "light" : "dark";
+  return switchNightMode(next, { modal: true, ...options });
+}
+function nativeMatches(theme) {
+  const dark = theme === "dark";
+  if (document.documentElement.classList.contains("bili_dark") !== dark) return false;
+  if (biliLoggedIn() && biliTheme() !== theme) return false;
+  if (!biliLoggedIn() && !dark && biliTheme() === "dark") return false;
+  const map = document.getElementById("__css-map__");
+  const targetPattern = new RegExp(`/${theme}(?:_[^/?#]*)?\\.css(?:\\?[^#]*)?$`);
+  if (map && map.tagName === "LINK") {
+    const href = map.getAttribute("href") || map.href || "";
+    if (themeCssPattern.test(href)) {
+      if (!targetPattern.test(href)) return false;
+    } else {
+      const extra = document.getElementById(fallbackMapId);
+      const extraHref = extra?.getAttribute("href") || extra?.href || "";
+      if (dark && !targetPattern.test(extraHref)) return false;
+      if (!dark && extra && !targetPattern.test(extraHref)) return false;
+    }
+  } else {
+    const extra = document.getElementById(fallbackMapId);
+    const extraHref = extra?.getAttribute("href") || extra?.href || "";
+    if (dark && !targetPattern.test(extraHref)) return false;
+    if (!dark && extra && !targetPattern.test(extraHref)) return false;
+  }
+  return true;
+}
+function syncExplicitNativeTheme() {
+  if (inFlight) return;
+  const pref = (0, import_chunk_CMSEFQFQ.readUiPreferences)().theme;
+  if (pref !== "light" && pref !== "dark") return;
+  if (!nativeMatches(pref)) void setBiliTheme(pref);
+}
+function startBiliThemeSync() {
+  if (syncStarted || typeof document === "undefined" || typeof window === "undefined") return;
+  syncStarted = true;
+  syncExplicitNativeTheme();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", syncExplicitNativeTheme, { once: true });
+  }
+  window.addEventListener(import_chunk_CMSEFQFQ.appearanceChanged, (event) => {
+    if (event?.detail?.remote) syncExplicitNativeTheme();
+  });
+  document.addEventListener("biliThemeChange", (event) => {
+    if (dispatchingThemeChange > 0 || inFlight) return;
+    const external = event?.detail?.theme;
+    if (external !== "light" && external !== "dark") return;
+    const pref = (0, import_chunk_CMSEFQFQ.readUiPreferences)().theme;
+    if ((pref === "light" || pref === "dark") && pref !== external) {
+      (0, import_chunk_CMSEFQFQ.saveUiPreferences)({ theme: external });
+    }
+  });
+}
+function pageThemeSwitch(theme) {
+  const app = document.getElementById("app")?.__vue__;
+  if (typeof app?.themeSwitchHandler === "function") app.themeSwitchHandler(theme);
+}
+var pageModeChanged = "atelier-page-mode-changed";
+var mode = null;
+function registerPageMode(next) {
+  mode = next;
+  window.dispatchEvent(new Event(pageModeChanged));
+}
+var currentPageMode = () => mode;
+var notifyPageModeChanged = () => window.dispatchEvent(new Event(pageModeChanged));
+var strict = /^(?:1[0-9A-Za-z]{9}(?:-[1-9][0-9]*)?|(?:ep|ss)[1-9][0-9]*)$/;
+var isViewedId = (value) => typeof value === "string" && strict.test(value);
+var withoutBv = (value) => value.trim().replace(/^BV/i, "");
+function parseViewedId(value) {
+  if (typeof value !== "string") return null;
+  const id = withoutBv(value);
+  return strict.test(id) ? id : null;
+}
+function viewedIdFromBvid(bvid, part) {
+  const body = String(bvid ?? "");
+  return parseViewedId(part && Number.isSafeInteger(part) && part > 0 ? `${body}-${part}` : body) ?? "";
+}
+function viewedGroup(value) {
+  const id = String(value ?? "");
+  if (/^(ep|ss)[1-9][0-9]*$/.test(id)) return `${id.slice(0, 2)}${id.slice(-1)}`;
+  if (id.length < 5) return "";
+  if (id.startsWith("ep") || id.startsWith("ss")) return `${id.slice(0, 2)}${id.slice(-1)}`;
+  if (id.length === 10 || id.length > 10 && id.indexOf("-") === 10) return id.charAt(1);
+  return "";
+}
+function parseStoredViewedId(value) {
+  const id = withoutBv(String(value || ""));
+  return id && viewedGroup(id) ? id : null;
+}
+var alphabet = "FcwAPNKTMug3GV5Lj7EJnHpWsx4tb8haYeviqBz6rkCy12mUSDQX9RdoZf";
+function bvidFromAid(aid) {
+  if (!Number.isSafeInteger(aid) || aid <= 0 || aid >= 2 ** 51) return "";
+  let rest = (BigInt(aid) | 1n << 51n) ^ 23442827791579n;
+  const digits = [];
+  for (let i = 0; i < 9; i++) {
+    digits.unshift(alphabet[Number(rest % 58n)]);
+    rest /= 58n;
+  }
+  [digits[0], digits[6]] = [digits[6], digits[0]];
+  [digits[1], digits[4]] = [digits[4], digits[1]];
+  return "BV1" + digits.join("");
+}
+var bvidPattern = /^BV1[0-9A-Za-z]{9}$/i;
+var isBvid = (value) => typeof value === "string" && bvidPattern.test(value);
+function viewedIdFromHref(href) {
+  if (!href) return "";
+  let url;
+  try {
+    url = new URL(href, location.href);
+  } catch {
+    return "";
+  }
+  const host = url.hostname;
+  if (host === "b23.tv") {
+    const code = url.pathname.split("/")[1];
+    return isBvid(code) ? viewedIdFromBvid(code) : "";
+  }
+  if (!/(^|\.)bilibili\.com$/.test(host)) return "";
+  const [, section, value = ""] = url.pathname.split("/");
+  if (section === "video") {
+    if (isBvid(value)) return viewedIdFromBvid(value);
+    const av = /^av(\d+)$/i.exec(value);
+    return av ? viewedIdFromBvid(bvidFromAid(Number(av[1]))) : "";
+  }
+  if (section === "list") {
+    const bvid = url.searchParams.get("bvid");
+    return isBvid(bvid) ? viewedIdFromBvid(bvid) : "";
+  }
+  if (section === "bangumi") {
+    const episode = /^\/bangumi\/play\/((?:ep|ss)[1-9]\d*)\/?$/.exec(url.pathname);
+    return episode ? episode[1] : "";
+  }
+  return "";
+}
+var viewedKey = (id) => `v:${id}`;
+var uidKey = (uid) => `u:${String(uid).trim()}`;
+var nameKey = (name) => `n:${String(name).trim().toLowerCase()}`;
+function validKey(key) {
+  const value = key.slice(2);
+  if (key.startsWith("v:")) return isViewedId(value);
+  if (key.startsWith("u:")) return /^[1-9][0-9]*$/.test(value) && Number.isSafeInteger(Number(value));
+  return key.startsWith("n:") && value.length > 0 && value === value.trim().toLowerCase();
+}
+var sameKeys = (a, b) => a.size === b.size && [...a].every((key) => b.has(key));
+function groupViewedItems(values) {
+  const groups = {};
+  const seen = /* @__PURE__ */ new Set();
+  for (const value of values) {
+    const id = parseStoredViewedId(value);
+    if (!id || seen.has(id)) {
+      continue;
+    }
+    seen.add(id);
+    const groupId = viewedGroup(id);
+    if (!groups[groupId]) {
+      groups[groupId] = [];
+    }
+    groups[groupId].push(id);
+  }
+  return groups;
+}
+function flattenViewedGroups(groups) {
+  const items = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const value of Object.values(groups)) {
+    if (!Array.isArray(value)) {
+      continue;
+    }
+    for (const item of value) {
+      const id = parseStoredViewedId(item);
+      if (!id || seen.has(id)) {
+        continue;
+      }
+      seen.add(id);
+      items.push(id);
+    }
+  }
+  return items;
+}
+function viewedGroupStorageKey(groupId) {
+  return `BiliViewed_${groupId}`;
+}
+function listViewedGroupKeys() {
+  if (typeof GM_listValues !== "function") {
+    return [];
+  }
+  return GM_listValues().filter((key) => String(key).startsWith("BiliViewed_"));
+}
+function readViewedGroup(groupId, fallback = null) {
+  return GM_getValue(viewedGroupStorageKey(groupId), fallback);
+}
+var journal;
+var keysOf = (values) => new Set((Array.isArray(values) ? values : []).map(String).filter(isViewedId).map(viewedKey));
+function writeViewedGroup(groupId, values) {
+  journal?.(keysOf(readViewedGroup(groupId, [])), keysOf(values));
+  GM_setValue(viewedGroupStorageKey(groupId), values);
+}
+function putGroups(groups, mode2) {
+  if (mode2 === "overwrite") for (const key of listViewedGroupKeys()) GM_deleteValue(key);
+  for (const [groupId, values] of Object.entries(groups)) GM_setValue(viewedGroupStorageKey(groupId), values);
+}
+function readViewedStorage() {
+  const groups = {};
+  for (const key of listViewedGroupKeys()) {
+    const groupId = String(key).slice("BiliViewed_".length);
+    groups[groupId] = flattenViewedGroups({ [groupId]: readViewedGroup(groupId, []) });
+  }
+  return { items: flattenViewedGroups(groups), groups };
+}
+function writeViewedStorage(snapshot, mode2) {
+  const incomingItems = snapshot.items?.length ? snapshot.items : snapshot.groups ? flattenViewedGroups(snapshot.groups) : [];
+  const currentItems = mode2 === "append" ? readViewedStorage().items : [];
+  const groups = groupViewedItems(currentItems.concat(incomingItems));
+  journal?.(keysOf(readViewedStorage().items), keysOf(flattenViewedGroups(groups)));
+  putGroups(groups, mode2);
+  return { items: flattenViewedGroups(groups), groups };
+}
+var viewedSyncStore = {
+  keys: () => keysOf(readViewedStorage().items),
+  applySync(desired) {
+    const wanted = new Set([...desired].filter((key) => key.startsWith("v:")));
+    if (sameKeys(wanted, viewedSyncStore.keys())) return false;
+    const unsyncable = readViewedStorage().items.filter((id) => !isViewedId(id));
+    putGroups(groupViewedItems([...unsyncable, ...[...wanted].map((key) => key.slice(2))]), "overwrite");
+    return true;
+  },
+  setJournal(next) {
+    journal = next;
+  }
+};
+function isLegacyViewedExport(value) {
+  return !!value && typeof value === "object" && Object.keys(value).some((key) => key.startsWith("BiliViewed_"));
+}
+function normalizeLegacyViewedExport(value) {
+  const groups = {};
+  for (const [key, items] of Object.entries(value)) {
+    if (!key.startsWith("BiliViewed_") || !Array.isArray(items)) {
+      continue;
+    }
+    const groupId = key.slice("BiliViewed_".length);
+    groups[groupId] = flattenViewedGroups({ [groupId]: items });
+  }
+  return { items: flattenViewedGroups(groups), groups };
+}
+function element(tag, className = "", text = "") {
+  const node = document.createElement(tag);
+  node.className = className;
+  node.textContent = text;
+  return node;
+}
+function icon(src, size = 28) {
+  const image = element("img");
+  image.alt = "";
+  image.width = image.height = size;
+  return (0, import_chunk_CMSEFQFQ.bindSkinIcon)(image, src);
+}
+function button(text, action, className = "luna-button") {
+  const node = element("button", className, text);
+  node.type = "button";
+  node.addEventListener("click", () => {
+    (0, import_chunk_CMSEFQFQ.sound)("click");
+    action();
+  });
+  return node;
+}
+function downloadJson(value, fileName) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(value, null, 2)], { type: "application/json;charset=utf-8" }));
+  const link = element("a");
+  link.href = url;
+  link.download = fileName;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1e3);
+}
+var historyChangedEvent = "bili-atelier-block-history-changed";
+var historyStorageKey = "BiliAtelier_BlockHistory";
+var historyLimit = 200;
+function summarizeBlockedItem(item) {
+  return item.title || item.content || item.liveTitle || item.name || item.bv || item.roomId || item.partition || "\u672A\u77E5\u5185\u5BB9";
+}
+function detailBlockedItem(item) {
+  const parts = [];
+  if (item.name) {
+    parts.push(`\u7528\u6237\uFF1A${item.name}`);
+  }
+  if (item.uid !== void 0) {
+    parts.push(`UID\uFF1A${item.uid}`);
+  }
+  if (item.bv) {
+    parts.push(`BV\uFF1A${item.bv}`);
+  }
+  if (item.roomId) {
+    parts.push(`\u76F4\u64AD\u95F4\uFF1A${item.roomId}`);
+  }
+  return parts.join(" / ");
+}
+function readBlockHistory() {
+  const value = GM_getValue(historyStorageKey, []);
+  if (!Array.isArray(value)) {
+    return [];
+  }
+  return value.filter((entry) => entry && typeof entry === "object" && typeof entry.id === "string").slice(0, historyLimit);
+}
+function writeBlockHistory(history) {
+  GM_setValue(historyStorageKey, history.slice(0, historyLimit));
+}
+function notifyBlockHistoryChanged() {
+  document.dispatchEvent(new CustomEvent(historyChangedEvent));
+}
+function decisionRuleReferences(decision) {
+  if (decision.linkedRules?.length) {
+    return decision.linkedRules;
+  }
+  if (decision.ruleKey && decision.ruleValue !== void 0) {
+    return [{ key: decision.ruleKey, value: decision.ruleValue }];
+  }
+  return [];
+}
+function ruleIdentity(rules) {
+  return rules.map((rule) => `${rule.key}=${String(rule.value)}`).sort().join("&");
+}
+function createHistoryId(item, decision) {
+  const identity = ruleIdentity(decisionRuleReferences(decision));
+  if (identity) {
+    return [item.kind, identity].join("|");
+  }
+  return [
+    item.kind,
+    decision.ruleKey || decision.type,
+    String(decision.ruleValue ?? decision.matching)
+  ].join("|");
+}
+function entryRuleReferences(entry) {
+  if (entry.linkedRules?.length) {
+    return entry.linkedRules;
+  }
+  if (entry.ruleKey && entry.ruleValue !== void 0) {
+    return [{ key: entry.ruleKey, value: entry.ruleValue }];
+  }
+  return [];
+}
+function entryMatchesRule(entry, ruleKey, normalizedValue) {
+  return entryRuleReferences(entry).some((rule) => {
+    return rule.key === ruleKey && String(rule.value) === normalizedValue;
+  });
+}
+function isDuplicateHistoryEntry(entry, kind, id, rules) {
+  if (entry.id === id) {
+    return true;
+  }
+  if (entry.kind !== kind || rules.length === 0) {
+    return false;
+  }
+  const existingRules = entryRuleReferences(entry);
+  return existingRules.some((existingRule) => {
+    return rules.some((rule) => existingRule.key === rule.key && String(existingRule.value) === String(rule.value));
+  });
+}
+function recordBlockHistory(item, decision) {
+  const id = createHistoryId(item, decision);
+  const history = readBlockHistory();
+  const rules = decisionRuleReferences(decision);
+  if (history.some((entry2) => isDuplicateHistoryEntry(entry2, item.kind, id, rules))) {
+    return;
+  }
+  const entry = {
+    id,
+    timestamp: Date.now(),
+    kind: item.kind,
+    type: decision.type,
+    matching: decision.matching,
+    ruleKey: decision.ruleKey,
+    ruleValue: decision.ruleValue,
+    linkedRules: decision.linkedRules,
+    uid: item.uid,
+    name: item.name,
+    title: item.title?.slice(0, 160),
+    content: item.content?.slice(0, 220),
+    bv: item.bv,
+    liveTitle: item.liveTitle?.slice(0, 160),
+    roomId: item.roomId,
+    partition: item.partition,
+    summary: summarizeBlockedItem(item).slice(0, 140),
+    detail: detailBlockedItem(item),
+    url: location.href
+  };
+  writeBlockHistory([entry, ...history]);
+  notifyBlockHistoryChanged();
+}
+function removeHistoryByRules(rules) {
+  writeBlockHistory(readBlockHistory().filter((entry) => {
+    return !rules.some((rule) => entryMatchesRule(entry, rule.key, String(rule.value)));
+  }));
+}
+var lunaHeaderAttribute = "data-luna-header";
+var on = `html[${lunaHeaderAttribute}]`;
+var lunaHeaderHideCss = `
+${on} :is(#biliMainHeader,#bili-header-container){height:var(${headerHeightVar},88px)!important;min-height:0!important}
+${on} :is(#biliMainHeader,#bili-header-container) .bili-header{visibility:hidden!important}
+`;
+function prepareLunaHeader() {
+  document.documentElement.setAttribute(lunaHeaderAttribute, "");
+  if (document.getElementById("atelier-header-hide")) return;
+  const style = document.createElement("style");
+  style.id = "atelier-header-hide";
+  style.textContent = lunaHeaderHideCss;
+  (document.head || document.documentElement).append(style);
+}
+  },
+  "./core-core-config.js"(require, module, exports) {
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+var stdin_exports = {};
+__export(stdin_exports, {
+  blockedVisibilityChangedEvent: () => blockedVisibilityChangedEvent,
+  closeMenu: () => closeMenu,
+  concealCss: () => concealCss,
+  concealedElements: () => concealedElements,
+  config: () => config,
+  debugLog: () => debugLog,
+  ensurePageControls: () => ensurePageControls,
+  forgetDetached: () => forgetDetached,
+  hideElement: () => hideElement,
+  hideRawElement: () => hideRawElement,
+  isHiddenElement: () => isHiddenElement,
+  isShowingBlocked: () => isShowingBlocked,
+  isViewedVideo: () => isViewedVideo,
+  openMenu: () => openMenu,
+  placeVideoUpAction: () => placeVideoUpAction,
+  restoreElement: () => restoreElement,
+  setViewedVideo: () => setViewedVideo,
+  setViewedVideos: () => setViewedVideos,
+  styleAtelierAction: () => styleAtelierAction,
+  toggleBlockedVisibility: () => toggleBlockedVisibility,
+  toggleViewedVideo: () => toggleViewedVideo,
+  viewedLookup: () => viewedLookup,
+  viewedMarksChanged: () => viewedMarksChanged,
+  warnLog: () => warnLog
+});
+module.exports = __toCommonJS(stdin_exports);
+var import_chunk_AKDU5LI7 = require("./core-core-bili-endpoints.js");
+var import_chunk_CMSEFQFQ = require("./core-core-info-log.js");
+var config = {
+  viewedMarker: {
+    enabled: true
+  },
+  commentLocation: {
+    enabled: true,
+    videoPageHeaderGate: true,
+    videoPageHeaderGateTimeoutMs: 3e3
+  },
+  blocker: {
+    enabled: true
+  },
+  debug: false
+};
+function debugLog(...args) {
+  if (config.debug) {
+    console.debug("[BiliToolkit]", ...args);
+  }
+}
+function warnLog(...args) {
+  console.warn("[BiliToolkit]", ...args);
+}
+var viewedMarksChanged = "atelier-viewed-marks-changed";
+var groupOf = (id) => (0, import_chunk_AKDU5LI7.isViewedId)(id) ? (0, import_chunk_AKDU5LI7.viewedGroup)(id) : "";
+function viewedLookup() {
+  const groups = /* @__PURE__ */ new Map();
+  return (id) => {
+    const group = groupOf(id);
+    if (!group) return false;
+    let set = groups.get(group);
+    if (!set) {
+      const values = (0, import_chunk_AKDU5LI7.readViewedGroup)(group, []);
+      set = new Set(Array.isArray(values) ? values.map(String) : []);
+      groups.set(group, set);
+    }
+    return set.has(id);
+  };
+}
+var isViewedVideo = (id) => viewedLookup()(id);
+function setViewedVideos(ids, viewed) {
+  const byGroup = /* @__PURE__ */ new Map();
+  const seen = /* @__PURE__ */ new Set();
+  for (const id of ids) {
+    if (seen.has(id)) continue;
+    const group = groupOf(id);
+    if (!group) continue;
+    seen.add(id);
+    let list = byGroup.get(group);
+    if (!list) {
+      list = [];
+      byGroup.set(group, list);
+    }
+    list.push(id);
+  }
+  const changedIds = [];
+  for (const [group, groupIds] of byGroup) {
+    const stored = (0, import_chunk_AKDU5LI7.readViewedGroup)(group, null), values = Array.isArray(stored) ? stored.map(String) : [];
+    const present = new Set(values);
+    if (viewed) {
+      const added = groupIds.filter((id) => !present.has(id));
+      if (!added.length) continue;
+      (0, import_chunk_AKDU5LI7.writeViewedGroup)(group, [...added.slice().reverse(), ...values]);
+      changedIds.push(...added);
+    } else {
+      const removed = groupIds.filter((id) => present.has(id));
+      if (!removed.length) continue;
+      const drop = new Set(removed);
+      (0, import_chunk_AKDU5LI7.writeViewedGroup)(group, values.filter((value) => !drop.has(value)));
+      changedIds.push(...removed);
+    }
+  }
+  if (!changedIds.length) return 0;
+  window.dispatchEvent(new CustomEvent(viewedMarksChanged, { detail: { ids: changedIds, viewed } }));
+  return changedIds.length;
+}
+function setViewedVideo(id, viewed) {
+  const group = groupOf(id);
+  if (!group) return false;
+  const stored = (0, import_chunk_AKDU5LI7.readViewedGroup)(group, null), values = Array.isArray(stored) ? stored.map(String) : [];
+  const present = values.includes(id);
+  if (present === viewed) return false;
+  (0, import_chunk_AKDU5LI7.writeViewedGroup)(group, viewed ? [id, ...values] : values.filter((value) => value !== id));
+  window.dispatchEvent(new CustomEvent(viewedMarksChanged, { detail: { id, viewed } }));
+  return true;
+}
+function toggleViewedVideo(id) {
+  const viewed = !isViewedVideo(id), changed = setViewedVideo(id, viewed);
+  (0, import_chunk_CMSEFQFQ.showInfoLog)((viewed ? "\u5DF2\u6807\u8BB0\u5DF2\u770B\uFF1A" : "\u5DF2\u6807\u8BB0\u672A\u770B\uFF1A") + id, "success");
+  (0, import_chunk_CMSEFQFQ.sound)("click");
+  return viewed;
+}
+var clearMenuEvents;
+var openMenuHost = null;
+var openMenuAnchor = null;
+function closeMenu() {
+  clearMenuEvents?.();
+  clearMenuEvents = void 0;
+  openMenuHost?.remove();
+  openMenuHost = null;
+  openMenuAnchor?.removeAttribute("data-menu-open");
+  openMenuAnchor?.setAttribute("aria-expanded", "false");
+  openMenuAnchor = null;
+}
+function swallowClick(target) {
+  const swallow = (event) => {
+    event.stopImmediatePropagation();
+    event.preventDefault();
+    done();
+  };
+  const done = () => {
+    target.removeEventListener("click", swallow, true);
+    window.clearTimeout(timer);
+  };
+  target.addEventListener("click", swallow, true);
+  const timer = window.setTimeout(done, 600);
+}
+function openMenu(items, at) {
+  closeMenu();
+  (0, import_chunk_CMSEFQFQ.ensureLunaTheme)();
+  const anchor = at instanceof HTMLElement ? at : null;
+  if (anchor) {
+    openMenuAnchor = anchor;
+    anchor.setAttribute("data-menu-open", "");
+    anchor.setAttribute("aria-expanded", "true");
+  }
+  const host = (0, import_chunk_AKDU5LI7.element)("div", "vl-menu-host");
+  host.setAttribute("data-bili-blocker-ui", "true");
+  const menu = host.appendChild((0, import_chunk_AKDU5LI7.element)("div", "xp-menu vl-menu"));
+  menu.setAttribute("role", "menu");
+  const buttons = [];
+  for (const item of items) {
+    if (item === "separator") {
+      menu.append((0, import_chunk_AKDU5LI7.element)("div", "xp-menu-separator"));
+      continue;
+    }
+    const button = menu.appendChild((0, import_chunk_AKDU5LI7.element)("button", "xp-menu-item"));
+    button.type = "button";
+    button.setAttribute("role", item.checked === void 0 ? "menuitem" : item.radio ? "menuitemradio" : "menuitemcheckbox");
+    if (item.checked !== void 0) button.setAttribute("aria-checked", String(item.checked));
+    button.append((0, import_chunk_AKDU5LI7.element)("span", "vl-menu-check", item.checked ? item.radio ? "\u2022" : "\u2713" : ""), (0, import_chunk_AKDU5LI7.element)("span", item.bold ? "vl-menu-default" : "", item.label));
+    button.disabled = !!item.disabled;
+    if (item.title) button.title = item.title;
+    button.addEventListener("click", () => {
+      closeMenu();
+      (0, import_chunk_CMSEFQFQ.sound)("click");
+      item.action?.();
+    });
+    buttons.push(button);
+  }
+  (document.fullscreenElement ?? document.body).append(host);
+  openMenuHost = host;
+  const releasePixels = (0, import_chunk_CMSEFQFQ.observeCrispText)(menu);
+  const rect = anchor?.getBoundingClientRect(), point = rect ? { x: rect.left, y: rect.bottom } : at;
+  const width = (0, import_chunk_CMSEFQFQ.screenWidth)(menu), height = (0, import_chunk_CMSEFQFQ.screenHeight)(menu);
+  const across = document.documentElement.clientWidth || innerWidth, down = document.documentElement.clientHeight || innerHeight;
+  (0, import_chunk_CMSEFQFQ.placeFixed)(menu, { left: Math.max(2, Math.min(point.x, across - width - 2)), top: point.y + height > down - 2 ? Math.max(2, (rect ? rect.top : point.y) - height) : point.y });
+  (0, import_chunk_CMSEFQFQ.sound)("menu");
+  const close = (event) => {
+    if (event.type === "pointerdown" && host.contains(event.target)) return;
+    if (event.type === "pointerdown" && anchor?.contains(event.target)) swallowClick(anchor);
+    closeMenu();
+  };
+  const key = (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeMenu();
+    }
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const live = buttons.filter((button) => !button.disabled), index = live.indexOf(document.activeElement);
+      live[(index + (event.key === "ArrowUp" ? -1 : 1) + live.length) % live.length]?.focus();
+    }
+  };
+  const stop = () => {
+    releasePixels();
+    document.removeEventListener("pointerdown", close, true);
+    window.removeEventListener("scroll", close, true);
+    window.removeEventListener("resize", close);
+    document.removeEventListener("keydown", key, true);
+  };
+  clearMenuEvents = stop;
+  window.setTimeout(() => {
+    if (openMenuHost !== host) return;
+    document.addEventListener("pointerdown", close, true);
+    window.addEventListener("scroll", close, true);
+    window.addEventListener("resize", close);
+    document.addEventListener("keydown", key, true);
+  }, 0);
+  buttons.find((button) => !button.disabled)?.focus({ preventScroll: true });
+}
+var roots = /* @__PURE__ */ new WeakSet();
+var WeakRefCtor = globalThis.WeakRef;
+var shadowStyles = /* @__PURE__ */ new Set();
+var listening = false;
+function syncShadowStyles() {
+  const css = (0, import_chunk_CMSEFQFQ.currentControlCss)();
+  for (const ref of shadowStyles) {
+    const style = ref.deref();
+    if (!style) {
+      shadowStyles.delete(ref);
+      continue;
+    }
+    if (style.textContent !== css) style.textContent = css;
+  }
+}
+function ensurePageControls(root = document) {
+  (0, import_chunk_CMSEFQFQ.ensureLunaTheme)();
+  if (!listening) {
+    listening = true;
+    window.addEventListener(import_chunk_CMSEFQFQ.skinDriverChanged, syncShadowStyles);
+  }
+  if (root instanceof ShadowRoot && !root.querySelector("style[data-atelier-page-controls]")) {
+    const style = document.createElement("style");
+    style.setAttribute("data-atelier-page-controls", "");
+    style.textContent = (0, import_chunk_CMSEFQFQ.currentControlCss)();
+    root.append(style);
+    shadowStyles.add(WeakRefCtor ? new WeakRefCtor(style) : { deref: () => style });
+  }
+  if (roots.has(root)) return;
+  roots.add(root);
+  (0, import_chunk_CMSEFQFQ.observeCrispText)(root instanceof Document ? root.documentElement : root, ".atelier-control");
+}
+function styleAtelierAction(button) {
+  button.classList.add("atelier-control");
+  const root = button.getRootNode();
+  ensurePageControls(root instanceof ShadowRoot ? root : document);
+}
+function placeVideoUpAction(root, button, kind) {
+  const container = root instanceof HTMLElement ? root : root instanceof ShadowRoot ? root.host : null;
+  if (!container?.matches(".up-panel-container")) return false;
+  const message = root.querySelector('.message,a[href*="message.bilibili.com"]');
+  if (!message) return false;
+  const block = root.querySelector(".bili-blocker-profile-action");
+  const anchor = kind === "follow" && block?.parentElement === message.parentElement && message.nextElementSibling === block ? block : message;
+  if (anchor.nextElementSibling !== button) anchor.insertAdjacentElement("afterend", button);
+  button.style.margin = "0 0 0 8px";
+  button.style.flex = "0 0 auto";
+  if (kind === "block") {
+    const follow = root.querySelector(".atelier-local-follow-action");
+    if (follow && button.nextElementSibling !== follow) button.insertAdjacentElement("afterend", follow);
+  }
+  return true;
+}
+var showingBlocked = false;
+var blockedVisibilityChangedEvent = "atelier-blocked-visibility-changed";
+function isShowingBlocked() {
+  return showingBlocked;
+}
+function toggleBlockedVisibility() {
+  showingBlocked = !showingBlocked;
+  document.documentElement.toggleAttribute("data-atelier-show-blocked", showingBlocked);
+  for (const el of hiddenElements) {
+    if (el.isConnected) applyBlockedVisibility(el);
+    else hiddenElements.delete(el);
+  }
+  window.dispatchEvent(new Event(blockedVisibilityChangedEvent));
+}
+var hiddenAttribute = "data-bili-blocker-hidden";
+var previousDisplayAttribute = "data-bili-blocker-previous-display";
+var previousDisplayPriorityAttribute = "data-bili-blocker-previous-display-priority";
+var hiddenElements = /* @__PURE__ */ new Set();
+var concealCss = `[${hiddenAttribute}="true"]:not([data-bili-blocker-revealed]){display:none!important}
+[data-bili-blocker-revealed]{outline:1px dashed #a33024;outline-offset:-1px}`;
+var isHiddenElement = (el) => el.getAttribute(hiddenAttribute) === "true";
+var concealedElements = () => hiddenElements;
+function forgetDetached() {
+  for (const el of hiddenElements) if (!el.isConnected) hiddenElements.delete(el);
+}
+function hideRawElement(el, decision) {
+  const newlyHidden = el.getAttribute(hiddenAttribute) !== "true";
+  if (newlyHidden) {
+    el.setAttribute(previousDisplayAttribute, el.style.getPropertyValue("display") || "");
+    el.setAttribute(previousDisplayPriorityAttribute, el.style.getPropertyPriority("display") || "");
+  }
+  el.setAttribute(hiddenAttribute, "true");
+  hiddenElements.add(el);
+  applyBlockedVisibility(el);
+  el.title = `Bili Atelier \u5DF2\u5C4F\u853D\uFF1A${decision.type} ${decision.matching}`;
+  return newlyHidden;
+}
+function applyBlockedVisibility(el) {
+  el.toggleAttribute("data-bili-blocker-revealed", isShowingBlocked());
+  if (isShowingBlocked()) {
+    el.style.removeProperty("display");
+    const previous = el.getAttribute(previousDisplayAttribute);
+    if (previous) el.style.setProperty("display", previous, el.getAttribute(previousDisplayPriorityAttribute) || "");
+  } else el.style.setProperty("display", "none", "important");
+}
+function hideElement(item, decision) {
+  const newlyHidden = hideRawElement(item.el, decision);
+  if (newlyHidden && decision.ruleKey) {
+    (0, import_chunk_AKDU5LI7.recordBlockHistory)(item, decision);
+  }
+  debugLog("blocked", item.kind, decision, item);
+}
+function restoreElement(item) {
+  const el = item.el;
+  if (el.getAttribute(hiddenAttribute) !== "true") {
+    return;
+  }
+  const previousDisplay = el.getAttribute(previousDisplayAttribute) || "";
+  const previousDisplayPriority = el.getAttribute(previousDisplayPriorityAttribute) || "";
+  el.removeAttribute(hiddenAttribute);
+  hiddenElements.delete(el);
+  el.removeAttribute("data-bili-blocker-revealed");
+  el.removeAttribute(previousDisplayAttribute);
+  el.removeAttribute(previousDisplayPriorityAttribute);
+  el.style.removeProperty("display");
+  if (previousDisplay) {
+    el.style.setProperty("display", previousDisplay, previousDisplayPriority);
+  }
+}
+  },
+  "./core-core-data-package.js"(require, module, exports) {
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+var stdin_exports = {};
+__export(stdin_exports, {
+  DEFAULT_PULL_INTERVAL_MINUTES: () => DEFAULT_PULL_INTERVAL_MINUTES,
+  PULL_INTERVAL_OPTIONS: () => PULL_INTERVAL_OPTIONS,
+  applyBackupSnapshotToPc: () => applyBackupSnapshotToPc,
+  backupSchema: () => backupSchema,
+  buildPcBackupSnapshot: () => buildPcBackupSnapshot,
+  createCloudBackupNow: () => createCloudBackupNow,
+  downloadBackup: () => downloadBackup,
+  downloadCloudBackup: () => downloadCloudBackup,
+  downloadFullLocalBackup: () => downloadFullLocalBackup,
+  downloadLocalFollowBackup: () => downloadLocalFollowBackup,
+  exportAtelierDataPackage: () => exportAtelierDataPackage,
+  exportViewedDataPackage: () => exportViewedDataPackage,
+  fetchCloudBackups: () => fetchCloudBackups,
+  getConfig: () => getConfig,
+  getPullIntervalMinutes: () => getPullIntervalMinutes,
+  importAtelierDataInput: () => importAtelierDataInput,
+  parseBackupSnapshot: () => parseBackupSnapshot,
+  parseConfig: () => parseConfig,
+  paused: () => paused,
+  restoreFromCloudBackup: () => restoreFromCloudBackup,
+  saveConfig: () => saveConfig,
+  setPaused: () => setPaused,
+  setPullIntervalMinutes: () => setPullIntervalMinutes,
+  startSync: () => startSync,
+  status: () => status,
+  syncAlertEvent: () => syncAlertEvent,
+  synchronize: () => synchronize,
+  testConnection: () => testConnection
+});
+module.exports = __toCommonJS(stdin_exports);
+var import_chunk_GUINEFIU = require("./core-blocker-content-editor.js");
+var import_chunk_AKDU5LI7 = require("./core-core-bili-endpoints.js");
+var backupSchema = "bili-atelier-backup";
+var backupVersion = 1;
+var DAILY_BACKUP_RETENTION = 30;
+var MANUAL_BACKUP_RETENTION = 10;
+var backupFilePattern = /^(pc|android)-(?:(\d{4}-\d{2}-\d{2})|(manual|pre-restore)-(\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}Z)-[0-9a-f]{8})\.json$/;
+function parseBackupFilename(name) {
+  const m = backupFilePattern.exec(name);
+  if (!m) return null;
+  const platform = m[1];
+  if (m[2]) return { platform, kind: "daily", stamp: m[2] };
+  return { platform, kind: m[3], stamp: m[4] };
+}
+function formatUtcDate(date = /* @__PURE__ */ new Date()) {
+  return date.toISOString().slice(0, 10);
+}
+function formatBackupFilename(platform, kind, now = /* @__PURE__ */ new Date(), randomHex) {
+  if (kind === "daily") return `${platform}-${formatUtcDate(now)}.json`;
+  const stamp = now.toISOString().slice(0, 19).replace(/:/g, "-") + "Z";
+  const suffix = (randomHex || crypto.randomUUID().replace(/-/g, "").slice(0, 8)).toLowerCase();
+  return `${platform}-${kind}-${stamp}-${suffix}.json`;
+}
+function canonicalJson(value) {
+  if (value === null || typeof value !== "object") return JSON.stringify(value);
+  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`;
+  const keys = Object.keys(value).filter((k) => value[k] !== void 0).sort();
+  return `{${keys.map((k) => `${JSON.stringify(k)}:${canonicalJson(value[k])}`).join(",")}}`;
+}
+async function sha256Hex(text) {
+  const bytes = new TextEncoder().encode(text);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+function readPcPreferences() {
+  if (typeof GM_getValue !== "function") return {};
+  const prefs = {};
+  const ui = GM_getValue("BiliAtelier_UI", null);
+  if (ui && typeof ui === "object" && !Array.isArray(ui)) prefs.ui = ui;
+  const iface = GM_getValue("BiliAtelier_Interface", null);
+  if (iface && typeof iface === "object" && !Array.isArray(iface)) prefs.interface = iface;
+  const sounds = GM_getValue("AtelierSounds_preferences", null);
+  if (sounds && typeof sounds === "object" && !Array.isArray(sounds)) prefs.sounds = sounds;
+  const videoLuna = GM_getValue("BiliAtelier_VideoLuna", null);
+  if (videoLuna && typeof videoLuna === "object" && typeof videoLuna.enabled === "boolean") prefs.videoLuna = videoLuna.enabled;
+  const videoCover = GM_getValue("BiliAtelier_VideoCover", null);
+  if (videoCover && typeof videoCover === "object" && typeof videoCover.enabled === "boolean") prefs.videoCover = videoCover.enabled;
+  const videoInfoRight = GM_getValue("BiliAtelier_VideoInfoRight", null);
+  if (videoInfoRight && typeof videoInfoRight === "object" && typeof videoInfoRight.enabled === "boolean") prefs.videoInfoRight = videoInfoRight.enabled;
+  const spaceLuna = GM_getValue("BiliAtelier_SpaceLuna", null);
+  if (typeof spaceLuna === "boolean") prefs.spaceLuna = spaceLuna;
+  const spaceView = GM_getValue("BiliAtelier_SpaceUploadView", null);
+  if (spaceView === "grid" || spaceView === "list") prefs.spaceUploadView = spaceView;
+  const spaceCols = GM_getValue("BiliAtelier_SpaceMaxCols", null);
+  if (typeof spaceCols === "number" && Number.isInteger(spaceCols) && spaceCols >= 2 && spaceCols <= 8) prefs.spaceMaxCols = spaceCols;
+  const historyLuna = GM_getValue("BiliAtelier_HistoryLuna", null);
+  if (historyLuna && typeof historyLuna === "object" && typeof historyLuna.enabled === "boolean") prefs.historyLuna = historyLuna.enabled;
+  const pixelScale = GM_getValue("BiliAtelier_PixelScale", null);
+  if (pixelScale && typeof pixelScale === "object" && !Array.isArray(pixelScale)) prefs.pixelScale = pixelScale;
+  const pullInterval = GM_getValue("AtelierSync_pullIntervalMinutes", null);
+  if (typeof pullInterval === "number" && Number.isInteger(pullInterval) && pullInterval >= 1 && pullInterval <= 1440) {
+    prefs.syncPullIntervalMinutes = pullInterval;
+  }
+  return prefs;
+}
+function applyPcPreferences(prefs) {
+  if (!prefs || typeof GM_setValue !== "function") return;
+  const emit = (name) => {
+    try {
+      window.dispatchEvent(new Event(name));
+    } catch {
+    }
+  };
+  if (prefs.ui && typeof prefs.ui === "object" && !Array.isArray(prefs.ui)) {
+    GM_setValue("BiliAtelier_UI", prefs.ui);
+    emit("atelier-appearance-changed");
+  }
+  if (prefs.interface && typeof prefs.interface === "object" && !Array.isArray(prefs.interface)) {
+    GM_setValue("BiliAtelier_Interface", prefs.interface);
+    emit("atelier-interface-changed");
+  }
+  if (prefs.sounds && typeof prefs.sounds === "object" && !Array.isArray(prefs.sounds)) {
+    GM_setValue("AtelierSounds_preferences", prefs.sounds);
+    emit("atelier-sound-preferences-changed");
+  }
+  if (typeof prefs.videoLuna === "boolean") GM_setValue("BiliAtelier_VideoLuna", { enabled: prefs.videoLuna });
+  if (typeof prefs.videoCover === "boolean") {
+    GM_setValue("BiliAtelier_VideoCover", { enabled: prefs.videoCover });
+    emit("atelier-video-cover-changed");
+  }
+  if (typeof prefs.videoInfoRight === "boolean") {
+    GM_setValue("BiliAtelier_VideoInfoRight", { enabled: prefs.videoInfoRight });
+    emit("atelier-video-info-right-changed");
+  }
+  if (typeof prefs.spaceLuna === "boolean") GM_setValue("BiliAtelier_SpaceLuna", prefs.spaceLuna);
+  if (prefs.spaceUploadView === "grid" || prefs.spaceUploadView === "list") GM_setValue("BiliAtelier_SpaceUploadView", prefs.spaceUploadView);
+  if (typeof prefs.spaceMaxCols === "number" && Number.isInteger(prefs.spaceMaxCols) && prefs.spaceMaxCols >= 2 && prefs.spaceMaxCols <= 8) {
+    GM_setValue("BiliAtelier_SpaceMaxCols", prefs.spaceMaxCols);
+  }
+  if (typeof prefs.historyLuna === "boolean") GM_setValue("BiliAtelier_HistoryLuna", { enabled: prefs.historyLuna });
+  if (prefs.pixelScale && typeof prefs.pixelScale === "object" && !Array.isArray(prefs.pixelScale)) {
+    GM_setValue("BiliAtelier_PixelScale", prefs.pixelScale);
+    emit("atelier-pixel-scale-changed");
+  }
+  if (typeof prefs.syncPullIntervalMinutes === "number" && Number.isInteger(prefs.syncPullIntervalMinutes) && prefs.syncPullIntervalMinutes >= 1 && prefs.syncPullIntervalMinutes <= 1440) {
+    GM_setValue("AtelierSync_pullIntervalMinutes", prefs.syncPullIntervalMinutes);
+    emit("atelier-sync-status");
+  }
+}
+async function buildPcBackupSnapshot(kind, now = /* @__PURE__ */ new Date()) {
+  const lf = (0, import_chunk_GUINEFIU.localFollowSnapshot)();
+  const data = {
+    viewed: (0, import_chunk_AKDU5LI7.readViewedStorage)(),
+    blocker: { rules: (0, import_chunk_GUINEFIU.exportNonEmptyRuleSnapshot)() },
+    localFollowing: {
+      accounts: lf.accounts.map(({ uid, name, face, addedAt, groupIds }) => ({ uid, name, face, addedAt, groupIds: [...groupIds] })),
+      groups: lf.groups.map((g) => g.icon !== void 0 ? { id: g.id, name: g.name, icon: g.icon } : { id: g.id, name: g.name })
+    },
+    pcPreferences: readPcPreferences()
+  };
+  const contentHash = await sha256Hex(canonicalJson(data));
+  return {
+    schema: backupSchema,
+    version: backupVersion,
+    platform: "pc",
+    kind,
+    createdAt: now.toISOString(),
+    contentHash,
+    data
+  };
+}
+function parseBackupSnapshot(input) {
+  const raw = input;
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("\u5907\u4EFD\u5185\u5BB9\u5FC5\u987B\u662F JSON \u5BF9\u8C61");
+  if (raw.schema !== backupSchema || raw.version !== backupVersion) throw new Error("\u4E0D\u652F\u6301\u7684\u4E91\u7AEF\u5907\u4EFD\u683C\u5F0F\u6216\u7248\u672C");
+  if (raw.platform !== "pc" && raw.platform !== "android") throw new Error("\u5907\u4EFD\u5E73\u53F0\u5B57\u6BB5\u65E0\u6548");
+  if (raw.kind !== "daily" && raw.kind !== "manual" && raw.kind !== "pre-restore") throw new Error("\u5907\u4EFD\u7C7B\u578B\u5B57\u6BB5\u65E0\u6548");
+  if (typeof raw.createdAt !== "string" || !raw.createdAt) throw new Error("\u5907\u4EFD\u65F6\u95F4\u5B57\u6BB5\u65E0\u6548");
+  if (typeof raw.contentHash !== "string" || !/^[0-9a-f]{64}$/i.test(raw.contentHash)) throw new Error("\u5907\u4EFD\u6821\u9A8C\u54C8\u5E0C\u65E0\u6548");
+  const data = raw.data;
+  if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("\u5907\u4EFD\u7F3A\u5C11 data \u5B57\u6BB5");
+  const viewedRaw = data.viewed && typeof data.viewed === "object" ? data.viewed : {};
+  const items = Array.isArray(viewedRaw.items) ? viewedRaw.items.filter((v) => typeof v === "string") : [];
+  const groups = viewedRaw.groups && typeof viewedRaw.groups === "object" && !Array.isArray(viewedRaw.groups) ? viewedRaw.groups : {};
+  const blockerRaw = data.blocker && typeof data.blocker === "object" ? data.blocker : {};
+  const rules = blockerRaw.rules && typeof blockerRaw.rules === "object" && !Array.isArray(blockerRaw.rules) ? blockerRaw.rules : {};
+  const lfRaw = data.localFollowing && typeof data.localFollowing === "object" ? data.localFollowing : {};
+  const accounts = Array.isArray(lfRaw.accounts) ? lfRaw.accounts.filter((a) => !!a && typeof a === "object").map((a) => ({
+    uid: String(a.uid ?? "").trim(),
+    name: String(a.name ?? ""),
+    face: String(a.face ?? ""),
+    addedAt: typeof a.addedAt === "number" && Number.isSafeInteger(a.addedAt) ? a.addedAt : 0,
+    groupIds: Array.isArray(a.groupIds) ? a.groupIds.filter((g) => typeof g === "string") : []
+  })) : [];
+  const lfGroups = Array.isArray(lfRaw.groups) ? lfRaw.groups.filter((g) => !!g && typeof g === "object").map((g) => {
+    const base = { id: String(g.id ?? ""), name: String(g.name ?? "") };
+    return typeof g.icon === "number" && Number.isInteger(g.icon) ? { ...base, icon: g.icon } : base;
+  }) : [];
+  const pcPreferences = data.pcPreferences && typeof data.pcPreferences === "object" && !Array.isArray(data.pcPreferences) ? data.pcPreferences : void 0;
+  return {
+    schema: backupSchema,
+    version: backupVersion,
+    platform: raw.platform,
+    kind: raw.kind,
+    createdAt: raw.createdAt,
+    contentHash: raw.contentHash.toLowerCase(),
+    data: {
+      viewed: { items, groups },
+      blocker: { rules },
+      localFollowing: { accounts, groups: lfGroups },
+      ...pcPreferences ? { pcPreferences } : {}
+    }
+  };
+}
+function listRemoteBackups(entries, prefix3) {
+  const base = `${prefix3}backups/`;
+  const list = [];
+  for (const entry of entries) {
+    if (!entry.fileName.startsWith(base)) continue;
+    const shortName = entry.fileName.slice(base.length);
+    const parsed = parseBackupFilename(shortName);
+    if (!parsed) continue;
+    list.push({
+      ...parsed,
+      fileName: entry.fileName,
+      fileId: entry.fileId,
+      shortName,
+      size: entry.contentLength ?? 0,
+      uploadTimestamp: entry.uploadTimestamp ?? 0
+    });
+  }
+  return list.sort((a, b) => b.stamp.localeCompare(a.stamp) || b.shortName.localeCompare(a.shortName));
+}
+function expiredBackupFileNames(backups, platform) {
+  const daily = backups.filter((b) => b.platform === platform && b.kind === "daily").sort((a, b) => b.stamp.localeCompare(a.stamp));
+  const manual = backups.filter((b) => b.platform === platform && b.kind !== "daily").sort((a, b) => b.stamp.localeCompare(a.stamp) || b.shortName.localeCompare(a.shortName));
+  return [
+    ...daily.slice(DAILY_BACKUP_RETENTION).map((b) => b.fileName),
+    ...manual.slice(MANUAL_BACKUP_RETENTION).map((b) => b.fileName)
+  ];
+}
+function applyBackupSnapshotToPc(snapshot) {
+  (0, import_chunk_AKDU5LI7.writeViewedStorage)(snapshot.data.viewed, "overwrite");
+  if (snapshot.platform === "pc") {
+    (0, import_chunk_GUINEFIU.importRuleSnapshot)(snapshot.data.blocker.rules, "overwrite");
+    applyPcPreferences(snapshot.data.pcPreferences);
+  } else {
+    const syncedOnly = {
+      precise_uid: snapshot.data.blocker.rules.precise_uid ?? [],
+      precise_name: snapshot.data.blocker.rules.precise_name ?? []
+    };
+    (0, import_chunk_GUINEFIU.importRuleSnapshot)(syncedOnly, "overwrite");
+  }
+  (0, import_chunk_GUINEFIU.restoreLocalFollowSnapshot)(snapshot.data.localFollowing);
+}
+var B2_AUTH_TTL_MS = 22 * 60 * 60 * 1e3;
+var B2HttpError = class extends Error {
+  constructor(status2, message, code) {
+    super(message);
+    this.status = status2;
+    this.code = code;
+    this.name = "B2HttpError";
+  }
+};
+function parseConfig(input) {
+  const c = input;
+  if (!c || c.schema !== "bili-atelier-b2-config" || c.version !== 1 || ![c.keyId, c.applicationKey, c.bucketId].every((v) => typeof v === "string" && /^[A-Za-z0-9]+$/.test(v)) || typeof c.prefix !== "string" || !/^[A-Za-z0-9_-]+\/$/.test(c.prefix)) throw new Error("\u8BF7\u586B\u5199\u6709\u6548\u7684 Key ID\u3001\u5E94\u7528\u5BC6\u94A5\u3001Bucket ID \u548C\u76EE\u5F55\uFF08\u4F8B\u5982 atelier/\uFF09");
+  return { schema: c.schema, version: c.version, keyId: c.keyId, applicationKey: c.applicationKey, bucketId: c.bucketId, prefix: c.prefix };
+}
+function b2Url(value) {
+  const u = new URL(value);
+  if (u.protocol !== "https:" || !["backblazeb2.com", "backblaze.com"].some((domain) => u.hostname.endsWith(`.${domain}`)) || u.port || u.username || u.password) throw new Error("B2 \u8FD4\u56DE\u4E86\u4E0D\u5B89\u5168\u7684\u670D\u52A1\u5730\u5740");
+  return value;
+}
+var gmRequest = (url, method, headers, data) => new Promise((resolve, reject) => {
+  GM_xmlhttpRequest({
+    url: b2Url(url),
+    method,
+    headers,
+    data,
+    anonymous: true,
+    timeout: 2e4,
+    onload: (r) => {
+      if (r.responseText?.length > 32 * 1024 * 1024) {
+        reject(new Error("\u540C\u6B65\u6587\u4EF6\u8D85\u8FC7 32 MB\uFF0C\u672A\u5E94\u7528"));
+        return;
+      }
+      if (r.finalUrl) {
+        try {
+          b2Url(r.finalUrl);
+        } catch (e) {
+          reject(e);
+          return;
+        }
+      }
+      if (r.status < 200 || r.status >= 300) {
+        let code;
+        try {
+          const body = JSON.parse(r.responseText);
+          if (typeof body?.code === "string") code = body.code;
+        } catch {
+        }
+        reject(new B2HttpError(r.status, `B2 HTTP ${r.status}\uFF1A${r.status === 401 ? "\u5BC6\u94A5\u65E0\u6548\u6216\u5DF2\u8FC7\u671F" : r.status === 403 ? "\u6743\u9650\u4E0D\u8DB3\u6216\u8FBE\u5230\u7528\u91CF\u4E0A\u9650" : "\u8BF7\u6C42\u5931\u8D25\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5"}`, code));
+        return;
+      }
+      try {
+        resolve(JSON.parse(r.responseText));
+      } catch {
+        reject(new Error("B2 \u8FD4\u56DE\u4E86\u65E0\u6548 JSON"));
+      }
+    },
+    onerror: () => reject(new Error("B2 \u7F51\u7EDC\u8FDE\u63A5\u5931\u8D25")),
+    ontimeout: () => reject(new Error("B2 \u8FDE\u63A5\u8D85\u65F6"))
+  });
+});
+function validCachedAuth(cached, config, now) {
+  if (!cached || cached.keyId !== config.keyId || cached.bucketId !== config.bucketId || cached.prefix !== config.prefix) return null;
+  if (typeof cached.authorizationToken !== "string" || !cached.authorizationToken) return null;
+  if (typeof cached.obtainedAt !== "number" || !Number.isFinite(cached.obtainedAt) || now - cached.obtainedAt >= B2_AUTH_TTL_MS || cached.obtainedAt > now + 6e4) return null;
+  try {
+    b2Url(cached.apiUrl);
+    b2Url(cached.downloadUrl);
+    return cached;
+  } catch {
+    return null;
+  }
+}
+var B2 = class {
+  constructor(config, request = gmRequest, options = {}) {
+    this.config = config;
+    this.request = request;
+    this.options = options;
+    this.auth = null;
+    this.uploadTarget = null;
+    this.now = options.now ?? (() => Date.now());
+  }
+  meter(cls) {
+    this.options.onUsage?.(cls);
+  }
+  invalidateAuth() {
+    this.auth = null;
+    this.uploadTarget = null;
+    this.options.authCache?.write(null);
+  }
+  async ensureAuthorized(force = false) {
+    if (!force) {
+      const current = validCachedAuth(this.auth, this.config, this.now());
+      if (current) {
+        this.auth = current;
+        return;
+      }
+      const cached = validCachedAuth(this.options.authCache?.read(), this.config, this.now());
+      if (cached) {
+        this.auth = cached;
+        return;
+      }
+    }
+    await this.authorize();
+  }
+  async authorize() {
+    this.meter("C");
+    const raw = await this.request("https://api.backblazeb2.com/b2api/v4/b2_authorize_account", "GET", { Authorization: `Basic ${btoa(`${this.config.keyId}:${this.config.applicationKey}`)}` });
+    const api = raw.apiInfo.storageApi;
+    b2Url(api.apiUrl);
+    b2Url(api.downloadUrl);
+    const allowed = api.allowed;
+    if (!["listFiles", "readFiles", "writeFiles"].every((p) => allowed.capabilities.includes(p)) || allowed.buckets && !allowed.buckets.some((b) => b.id === this.config.bucketId) || allowed.namePrefix && !this.config.prefix.startsWith(allowed.namePrefix)) throw new Error("\u5E94\u7528\u5BC6\u94A5\u9700\u8981\u76EE\u6807\u76EE\u5F55\u7684 listFiles\u3001readFiles\u3001writeFiles \u6743\u9650");
+    this.auth = {
+      keyId: this.config.keyId,
+      bucketId: this.config.bucketId,
+      prefix: this.config.prefix,
+      authorizationToken: raw.authorizationToken,
+      apiUrl: api.apiUrl,
+      downloadUrl: api.downloadUrl,
+      obtainedAt: this.now()
+    };
+    this.uploadTarget = null;
+    this.options.authCache?.write(this.auth);
+  }
+  async withAuth(run) {
+    await this.ensureAuthorized(false);
+    try {
+      return await run();
+    } catch (error) {
+      if (error instanceof B2HttpError && error.status === 401) {
+        this.invalidateAuth();
+        await this.ensureAuthorized(true);
+        return await run();
+      }
+      throw error;
+    }
+  }
+  call(name, body, cls) {
+    return this.withAuth(() => {
+      this.meter(cls);
+      return this.request(`${this.auth.apiUrl}/b2api/v3/${name}`, "POST", { Authorization: this.auth.authorizationToken, "Content-Type": "application/json" }, JSON.stringify(body));
+    });
+  }
+  /** Every active file under `<prefix><subPrefix>`, all pages (1 Class C per 1000 files). */
+  async listPrefix(subPrefix = "") {
+    const files = [];
+    let startFileName;
+    const prefix3 = `${this.config.prefix}${subPrefix}`;
+    do {
+      const r = await this.call("b2_list_file_names", { bucketId: this.config.bucketId, prefix: prefix3, maxFileCount: 1e3, startFileName }, "C");
+      for (const file of r.files) {
+        files.push({ fileName: file.fileName, fileId: file.fileId, contentLength: file.contentLength, uploadTimestamp: file.uploadTimestamp });
+      }
+      if (r.nextFileName && r.nextFileName === startFileName) throw new Error("B2 \u5206\u9875\u672A\u524D\u8FDB");
+      startFileName = r.nextFileName || void 0;
+    } while (startFileName);
+    return files;
+  }
+  /** Every file under `<prefix><directory>/`, all pages. */
+  async listDirectory(directory) {
+    return this.listPrefix(`${directory}/`);
+  }
+  download(fileId) {
+    return this.withAuth(() => {
+      this.meter("B");
+      return this.request(`${this.auth.downloadUrl}/b2api/v3/b2_download_file_by_id?fileId=${encodeURIComponent(fileId)}`, "GET", { Authorization: this.auth.authorizationToken });
+    });
+  }
+  async getUploadTarget(force = false) {
+    if (!force && this.uploadTarget) return this.uploadTarget;
+    const upload = await this.call("b2_get_upload_url", { bucketId: this.config.bucketId }, "A");
+    this.uploadTarget = { uploadUrl: b2Url(upload.uploadUrl), authorizationToken: upload.authorizationToken };
+    return this.uploadTarget;
+  }
+  async upload(name, value) {
+    const bytes = new TextEncoder().encode(JSON.stringify(value));
+    const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-1", bytes))].map((b) => b.toString(16).padStart(2, "0")).join("");
+    const send = async (forceTarget) => {
+      const target = await this.getUploadTarget(forceTarget);
+      this.meter("A");
+      return this.request(target.uploadUrl, "POST", {
+        Authorization: target.authorizationToken,
+        "X-Bz-File-Name": encodeURIComponent(name),
+        "Content-Type": "application/json",
+        "X-Bz-Content-Sha1": hash
+      }, bytes.buffer);
+    };
+    try {
+      return await send(false);
+    } catch (error) {
+      if (error instanceof B2HttpError && (error.status === 401 || error.status === 500 || error.status === 503)) {
+        this.uploadTarget = null;
+        return await send(true);
+      }
+      throw error;
+    }
+  }
+  /** Hides an active file name (Class A, requires only writeFiles; prior versions stay in B2 history). */
+  async hideFile(fileName2) {
+    try {
+      await this.call("b2_hide_file", { bucketId: this.config.bucketId, fileName: fileName2 }, "A");
+    } catch (error) {
+      if (error instanceof B2HttpError && error.status === 400 && error.code === "already_hidden") return;
+      throw error;
+    }
+  }
+};
+var fileName = /^([0-9a-f-]{36})\.json$/;
+var RemoteDirectory = class {
+  constructor(b2, prefix3, directory, messages2, prelisted) {
+    this.b2 = b2;
+    this.directory = directory;
+    this.messages = messages2;
+    this.prelisted = prelisted;
+    this.listedIds = [];
+    this.base = `${prefix3}${directory}/`;
+  }
+  /** Active UUIDs seen during the latest `newFiles` call. */
+  activeIds() {
+    return [...this.listedIds];
+  }
+  /** The files whose IDs `known` lacks, parsed; null when `stopped`. */
+  async newFiles(known2, parse, stopped) {
+    const files = [];
+    const entries = this.prelisted ?? await this.b2.listDirectory(this.directory);
+    const seenIds = [];
+    for (const file of entries) {
+      if (stopped()) return null;
+      if (!file.fileName.startsWith(this.base)) throw new Error(this.messages.mismatch);
+      const match = file.fileName.slice(this.base.length).match(fileName);
+      if (!match) throw new Error(this.messages.unknown);
+      seenIds.push(match[1]);
+      if (!known2.has(match[1])) files.push([match[1], parse(await this.b2.download(file.fileId))]);
+    }
+    this.listedIds = seenIds;
+    return files;
+  }
+  upload(id, value) {
+    return this.b2.upload(`${this.base}${id}.json`, value);
+  }
+  hide(id) {
+    return this.b2.hideFile(`${this.base}${id}.json`);
+  }
+};
+var dedupeFollowOps = (groups) => {
+  const map = /* @__PURE__ */ new Map();
+  for (const ops of groups) for (const op of ops) map.set(op.id, op);
+  return [...map.values()];
+};
+var localFollowJournal = {
+  directory: "local-following-ops",
+  async pull(remote, stopped) {
+    const files = await remote.newFiles(new Set((0, import_chunk_GUINEFIU.localFollowRecords)().map(([id]) => id)), import_chunk_GUINEFIU.parseLocalFollowBatch, stopped);
+    if (files) (0, import_chunk_GUINEFIU.mergeLocalFollowOperations)((0, import_chunk_GUINEFIU.localFollowKnown)(), ...files.map(([, b]) => b.operations));
+    return files;
+  },
+  apply(files) {
+    (0, import_chunk_GUINEFIU.mergeRemoteLocalFollow)(files);
+    const receivedIds = new Set(files.map(([id]) => id));
+    const outbox = (0, import_chunk_GUINEFIU.readLocalFollowOutbox)();
+    if (outbox.length && receivedIds.size) {
+      const remaining = [];
+      for (const entry of outbox) {
+        if (receivedIds.has(entry.id)) {
+          for (const source of entry.sources) (0, import_chunk_GUINEFIU.markLocalFollowSent)(source);
+        } else remaining.push(entry);
+      }
+      if (remaining.length !== outbox.length) (0, import_chunk_GUINEFIU.writeLocalFollowOutbox)(remaining);
+    }
+  },
+  async upload(remote, stopped) {
+    const outbox = (0, import_chunk_GUINEFIU.readLocalFollowOutbox)();
+    while (outbox.length) {
+      if (stopped()) return;
+      const entry = outbox[0];
+      await remote.upload(entry.id, entry.batch);
+      (0, import_chunk_GUINEFIU.storeConsolidatedLocalFollowBatch)(entry.id, entry.batch, entry.sources);
+      outbox.shift();
+      (0, import_chunk_GUINEFIU.writeLocalFollowOutbox)(outbox);
+    }
+    const unsent = (0, import_chunk_GUINEFIU.localFollowRecords)().filter(([id]) => !(0, import_chunk_GUINEFIU.localFollowIsSent)(id));
+    if (!unsent.length) return;
+    if (unsent.length === 1) {
+      if (stopped()) return;
+      const [id, b] = unsent[0];
+      await remote.upload(id, b);
+      (0, import_chunk_GUINEFIU.markLocalFollowSent)(id);
+      return;
+    }
+    const merged = dedupeFollowOps(unsent.map(([, b]) => b.operations));
+    const sources = unsent.map(([id]) => id);
+    const staged = [];
+    for (let i = 0; i < merged.length; i += 1e4) {
+      staged.push({
+        id: crypto.randomUUID(),
+        batch: (0, import_chunk_GUINEFIU.localFollowBatch)(merged.slice(i, i + 1e4)),
+        sources: i + 1e4 >= merged.length ? sources : []
+      });
+    }
+    (0, import_chunk_GUINEFIU.writeLocalFollowOutbox)(staged);
+    while (staged.length) {
+      if (stopped()) return;
+      const entry = staged[0];
+      await remote.upload(entry.id, entry.batch);
+      (0, import_chunk_GUINEFIU.storeConsolidatedLocalFollowBatch)(entry.id, entry.batch, entry.sources);
+      staged.shift();
+      (0, import_chunk_GUINEFIU.writeLocalFollowOutbox)(staged);
+    }
+  },
+  async consolidate(remote, activeIds, stopped, options) {
+    const threshold = Math.max(4, options.threshold);
+    const maxBatchOps = Math.min(1e4, Math.max(100, options.maxBatchOps));
+    const maxFiles = Math.max(2, options.maxFilesPerRound ?? 80);
+    if (activeIds.length < threshold) return 0;
+    const localMap = new Map((0, import_chunk_GUINEFIU.localFollowRecords)());
+    const candidates = [];
+    for (const id of activeIds) {
+      const b = localMap.get(id);
+      if (b && b.operations.length < maxBatchOps) {
+        candidates.push([id, b]);
+        if (candidates.length >= maxFiles) break;
+      }
+    }
+    if (candidates.length < 2) return 0;
+    const merged = dedupeFollowOps(candidates.map(([, b]) => b.operations));
+    const packed = [];
+    for (let i = 0; i < merged.length; i += maxBatchOps) {
+      packed.push([crypto.randomUUID(), (0, import_chunk_GUINEFIU.localFollowBatch)(merged.slice(i, i + maxBatchOps))]);
+    }
+    if (packed.length >= candidates.length) return 0;
+    for (const [id, b] of packed) {
+      if (stopped()) return 0;
+      await remote.upload(id, b);
+      (0, import_chunk_GUINEFIU.storeConsolidatedLocalFollowBatch)(id, b);
+    }
+    const hidden = /* @__PURE__ */ new Set();
+    let cursor = 0;
+    const worker = async () => {
+      while (!stopped()) {
+        if (cursor >= candidates.length) return;
+        const [oldId] = candidates[cursor++];
+        try {
+          await remote.hide(oldId);
+          hidden.add(oldId);
+        } catch {
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(4, candidates.length) }, worker));
+    (0, import_chunk_GUINEFIU.pruneHiddenLocalFollowKeys)(hidden);
+    return hidden.size;
+  },
+  pending: import_chunk_GUINEFIU.localFollowPending
+};
+var atelierDataSchema = "bili-atelier-data";
+var atelierDataVersion = 1;
+var ruleKeySet = new Set(import_chunk_GUINEFIU.ruleDefinitions.map((rule) => rule.key));
+function splitLegacyBlockerExport(value) {
+  const rules = {};
+  const legacySettings = {};
+  for (const [key, data] of Object.entries(value)) {
+    if (ruleKeySet.has(key) && Array.isArray(data)) {
+      rules[key] = data;
+    } else if (!key.startsWith("BiliViewed_")) {
+      legacySettings[key] = data;
+    }
+  }
+  return { rules, legacySettings };
+}
+function createAtelierDataPackage(input = {}) {
+  return {
+    schema: atelierDataSchema,
+    version: atelierDataVersion,
+    exportedAt: (/* @__PURE__ */ new Date()).toISOString(),
+    viewed: input.viewed || (0, import_chunk_AKDU5LI7.readViewedStorage)(),
+    blocker: {
+      rules: input.blockerRules || (0, import_chunk_GUINEFIU.exportNonEmptyRuleSnapshot)(),
+      legacySettings: input.legacySettings
+    }
+  };
+}
+function exportAtelierDataPackage() {
+  return createAtelierDataPackage({
+    viewed: (0, import_chunk_AKDU5LI7.readViewedStorage)(),
+    blockerRules: (0, import_chunk_GUINEFIU.exportNonEmptyRuleSnapshot)()
+  });
+}
+function exportViewedDataPackage() {
+  return createAtelierDataPackage({
+    viewed: (0, import_chunk_AKDU5LI7.readViewedStorage)(),
+    blockerRules: {}
+  });
+}
+function normalizeAtelierDataInput(value) {
+  if (!value || typeof value !== "object") {
+    throw new Error("\u5BFC\u5165\u5185\u5BB9\u5FC5\u987B\u662F JSON \u5BF9\u8C61");
+  }
+  const data = value;
+  if (data.schema === atelierDataSchema) {
+    return createAtelierDataPackage({
+      viewed: data.viewed || { items: [], groups: {} },
+      blockerRules: data.blocker?.rules || {},
+      legacySettings: data.blocker?.legacySettings
+    });
+  }
+  if ((0, import_chunk_AKDU5LI7.isLegacyViewedExport)(data)) {
+    return createAtelierDataPackage({
+      viewed: (0, import_chunk_AKDU5LI7.normalizeLegacyViewedExport)(data),
+      blockerRules: {},
+      legacySettings: {}
+    });
+  }
+  const blocker = splitLegacyBlockerExport(data);
+  return createAtelierDataPackage({
+    viewed: { items: [], groups: {} },
+    blockerRules: blocker.rules,
+    legacySettings: blocker.legacySettings
+  });
+}
+function importAtelierDataInput(value, mode) {
+  const normalized = normalizeAtelierDataInput(value);
+  const viewed = (0, import_chunk_AKDU5LI7.writeViewedStorage)(normalized.viewed, mode);
+  const rulesResult = (0, import_chunk_GUINEFIU.importRuleSnapshot)(normalized.blocker.rules, mode);
+  return {
+    status: true,
+    res: `\u5BFC\u5165\u5B8C\u6210\uFF1A\u5DF2\u770B ${viewed.items.length} \u6761\uFF1B${rulesResult.res}`,
+    viewed,
+    rules: (0, import_chunk_GUINEFIU.readRuleSnapshot)()
+  };
+}
+var seedId = (key) => `seed:${key}`;
+function batch(operations) {
+  return { schema: "bili-atelier-sync", version: 1, operations };
+}
+function parseBatch(value) {
+  const b = value;
+  if (!b || b.schema !== "bili-atelier-sync" || b.version !== 1 || !Array.isArray(b.operations) || b.operations.length > 1e4) throw new Error("\u4E0D\u652F\u6301\u7684\u540C\u6B65\u6570\u636E\u683C\u5F0F\u6216\u7248\u672C");
+  const ids = /* @__PURE__ */ new Set();
+  for (const o of b.operations) {
+    if (!o || typeof o.key !== "string" || !(0, import_chunk_AKDU5LI7.validKey)(o.key) || typeof o.id !== "string" || !(o.id === seedId(o.key) || /^[0-9a-f-]{36}$/.test(o.id)) || typeof o.present !== "boolean" || !Array.isArray(o.parents) || o.parents.some((p) => typeof p !== "string" || p === o.id) || ids.has(o.id) || o.id === seedId(o.key) && (!o.present || o.parents.length !== 0)) throw new Error("\u540C\u6B65\u8BB0\u5F55\u635F\u574F\uFF0C\u672A\u5E94\u7528");
+    ids.add(o.id);
+  }
+  return b;
+}
+function mergeOperations(...groups) {
+  const map = /* @__PURE__ */ new Map();
+  for (const o of groups.flat()) {
+    const previous = map.get(o.id);
+    if (previous && (previous.key !== o.key || previous.present !== o.present || [...previous.parents].sort().join() !== [...o.parents].sort().join())) throw new Error("\u540C\u6B65\u64CD\u4F5C ID \u51B2\u7A81");
+    map.set(o.id, o);
+  }
+  const degrees = /* @__PURE__ */ new Map(), children = /* @__PURE__ */ new Map();
+  for (const o of map.values()) {
+    degrees.set(o.id, 0);
+    for (const p of o.parents) {
+      if (!map.has(p)) {
+        if (p !== seedId(o.key)) throw new Error("\u540C\u6B65\u5386\u53F2\u4E0D\u5B8C\u6574\uFF0C\u8BF7\u6062\u590D\u88AB\u5220\u9664\u7684\u4E91\u7AEF\u6587\u4EF6");
+        continue;
+      }
+      if (map.get(p).key !== o.key) throw new Error("\u540C\u6B65\u64CD\u4F5C\u5F15\u7528\u4E86\u5176\u4ED6\u6761\u76EE");
+      degrees.set(o.id, degrees.get(o.id) + 1);
+      children.set(p, [...children.get(p) || [], o.id]);
+    }
+  }
+  const queue = [...degrees].filter(([, n]) => n === 0).map(([id]) => id);
+  for (let i = 0; i < queue.length; i++) for (const id of children.get(queue[i]) || []) {
+    degrees.set(id, degrees.get(id) - 1);
+    if (degrees.get(id) === 0) queue.push(id);
+  }
+  if (queue.length !== map.size) throw new Error("\u540C\u6B65\u5386\u53F2\u5B58\u5728\u5FAA\u73AF\u5F15\u7528\uFF0C\u672A\u5E94\u7528");
+  return [...map.values()];
+}
+function frontier(operations) {
+  const removed = new Set(operations.flatMap((o) => o.parents));
+  const result = /* @__PURE__ */ new Map();
+  for (const o of operations) if (!removed.has(o.id)) result.set(o.key, [...result.get(o.key) || [], o]);
+  return result;
+}
+function materialize(operations) {
+  return new Set([...frontier(operations)].filter(([, ops]) => ops.every((o) => o.present)).map(([key]) => key));
+}
+function changes(before, after, known2, uuid) {
+  const heads = frontier(known2);
+  return [.../* @__PURE__ */ new Set([...before, ...after])].filter((k) => (0, import_chunk_AKDU5LI7.validKey)(k) && before.has(k) !== after.has(k)).map((key) => ({
+    id: uuid(),
+    key,
+    present: after.has(key),
+    parents: [.../* @__PURE__ */ new Set([seedId(key), ...(heads.get(key) || []).map((o) => o.id)])]
+  }));
+}
+var prefix = "AtelierSync_";
+var recordsPrefix = `${prefix}record_`;
+var outboxKey = `${prefix}outbox`;
+var stores = [import_chunk_AKDU5LI7.viewedSyncStore, import_chunk_GUINEFIU.blockedUserSyncStore];
+function readOutbox() {
+  const raw = GM_getValue(outboxKey, null);
+  if (!Array.isArray(raw)) return [];
+  return raw.filter((e) => e && typeof e.id === "string" && e.batch && Array.isArray(e.sources)).map((e) => ({ id: e.id, batch: parseBatch(e.batch), sources: e.sources.filter((s) => typeof s === "string") }));
+}
+function writeOutbox(entries) {
+  if (entries.length) GM_setValue(outboxKey, entries);
+  else if (typeof GM_deleteValue === "function") GM_deleteValue(outboxKey);
+  else GM_setValue(outboxKey, []);
+}
+var recordKeys = () => GM_listValues().filter((k) => k.startsWith(recordsPrefix) || k.startsWith(prefix + "pull_")).sort();
+var memo;
+var memoVersion = 0;
+function invalidateMemo() {
+  memoVersion++;
+  memo = void 0;
+}
+function records() {
+  const keys = recordKeys();
+  const signature = `${memoVersion}
+${keys.join("\n")}`;
+  if (memo?.signature === signature) return memo.entries;
+  const local = keys.filter((k) => k.startsWith(recordsPrefix)).map((k) => [k.slice(recordsPrefix.length), parseBatch(GM_getValue(k))]);
+  const pulls = keys.filter((k) => k.startsWith(prefix + "pull_")).flatMap((k) => Object.entries(GM_getValue(k)).map(([id, b]) => [id, parseBatch(b)]));
+  const entries = [...new Map([...local, ...pulls]).entries()];
+  memo = { signature, entries };
+  return entries;
+}
+var known = () => {
+  const entries = records();
+  return memo.known ??= mergeOperations(...entries.map(([, b]) => b.operations));
+};
+var dedupeOps = (groups) => {
+  const map = /* @__PURE__ */ new Map();
+  for (const ops of groups) for (const op of ops) map.set(op.id, op);
+  return [...map.values()];
+};
+var isSent = (id) => GM_getValue(`${prefix}sent_${id}`, false) === true;
+function saveOperations(ops) {
+  if (!ops.length) return;
+  for (let i = 0; i < ops.length; i += 1e3) GM_setValue(recordsPrefix + crypto.randomUUID(), batch(ops.slice(i, i + 1e3)));
+  invalidateMemo();
+}
+function pruneCoalescedSources(sources) {
+  if (!sources.length) return;
+  for (const source of sources) {
+    if (typeof GM_deleteValue === "function") {
+      GM_deleteValue(`${recordsPrefix}${source}`);
+      GM_deleteValue(`${prefix}sent_${source}`);
+    } else {
+      GM_setValue(`${prefix}sent_${source}`, true);
+    }
+  }
+  invalidateMemo();
+}
+var viewedJournalPulseKey = `${prefix}pulse`;
+var lastSeenPulse = "";
+function pulseViewedJournal() {
+  const id = crypto.randomUUID();
+  lastSeenPulse = id;
+  GM_setValue(viewedJournalPulseKey, id);
+  return id;
+}
+var viewedJournalMerged = () => GM_getValue(prefix + "merged", false) === true;
+var viewedJournalBackup = () => GM_getValue(`${prefix}backup`, null);
+function applyViewedJournal(forceNotify = false) {
+  const desired = materialize(known());
+  let changed = false;
+  for (const store of stores) changed = store.applySync(desired) || changed;
+  if (changed || forceNotify) window.dispatchEvent(new Event("atelier-sync-applied"));
+  return changed;
+}
+function syncViewedJournalFromRemote(force = false) {
+  const current = String(GM_getValue(viewedJournalPulseKey, "") || "");
+  if (!force && (!current || current === lastSeenPulse)) return false;
+  lastSeenPulse = current;
+  invalidateMemo();
+  applyViewedJournal(true);
+  return true;
+}
+function startViewedJournal(onChange) {
+  if (!GM_getValue(`${prefix}initialized`, false)) {
+    if (!viewedJournalBackup()) GM_setValue(`${prefix}backup`, exportAtelierDataPackage());
+    const keys = new Set(stores.flatMap((store) => [...store.keys()]));
+    saveOperations([...keys].map((key) => ({ id: seedId(key), key, present: true, parents: [] })));
+    GM_setValue(`${prefix}initialized`, true);
+  }
+  applyViewedJournal();
+  lastSeenPulse = String(GM_getValue(viewedJournalPulseKey, "") || "");
+  for (const store of stores) store.setJournal((before, after) => {
+    saveOperations(changes(before, after, known(), () => crypto.randomUUID()));
+    pulseViewedJournal();
+    onChange();
+  });
+}
+function pruneHiddenLocalKeys(hiddenIds) {
+  if (!hiddenIds.size || typeof GM_deleteValue !== "function") return;
+  const keys = GM_listValues();
+  for (const key of keys) {
+    if (key.startsWith(recordsPrefix)) {
+      const id = key.slice(recordsPrefix.length);
+      if (hiddenIds.has(id) && isSent(id)) {
+        GM_deleteValue(key);
+        GM_deleteValue(`${prefix}sent_${id}`);
+      }
+    } else if (key.startsWith(prefix + "pull_")) {
+      const value = GM_getValue(key);
+      if (!value || typeof value !== "object") continue;
+      const entries = Object.entries(value);
+      if (!entries.some(([id]) => hiddenIds.has(id))) continue;
+      const remaining = entries.filter(([id]) => !hiddenIds.has(id));
+      if (remaining.length) GM_setValue(key, Object.fromEntries(remaining));
+      else GM_deleteValue(key);
+      for (const [id] of entries) if (hiddenIds.has(id)) GM_deleteValue(`${prefix}sent_${id}`);
+    }
+  }
+  invalidateMemo();
+}
+var viewedJournal = {
+  directory: "ops",
+  async pull(remote, stopped) {
+    const files = await remote.newFiles(new Set(records().map(([id]) => id)), parseBatch, stopped);
+    if (files) mergeOperations(known(), ...files.map(([, b]) => b.operations));
+    return files;
+  },
+  apply(files) {
+    if (!viewedJournalMerged()) {
+      GM_setValue(prefix + "backup", exportAtelierDataPackage());
+      GM_setValue(prefix + "merged", true);
+    }
+    if (files.length) {
+      GM_setValue(prefix + "pull_" + crypto.randomUUID(), Object.fromEntries(files));
+      invalidateMemo();
+    }
+    const receivedIds = new Set(files.map(([id]) => id));
+    for (const [id] of files) GM_setValue(prefix + "sent_" + id, true);
+    const outbox = readOutbox();
+    if (outbox.length && receivedIds.size) {
+      const remaining = [];
+      for (const entry of outbox) {
+        if (receivedIds.has(entry.id)) {
+          pruneCoalescedSources(entry.sources);
+        } else remaining.push(entry);
+      }
+      if (remaining.length !== outbox.length) writeOutbox(remaining);
+    }
+    const changed = applyViewedJournal();
+    if (changed || files.length) pulseViewedJournal();
+  },
+  async upload(remote, stopped) {
+    const outbox = readOutbox();
+    while (outbox.length) {
+      if (stopped()) return;
+      const entry = outbox[0];
+      await remote.upload(entry.id, entry.batch);
+      GM_setValue(prefix + "pull_" + crypto.randomUUID(), { [entry.id]: entry.batch });
+      GM_setValue(`${prefix}sent_${entry.id}`, true);
+      pruneCoalescedSources(entry.sources);
+      outbox.shift();
+      writeOutbox(outbox);
+    }
+    const unsent = records().filter(([id]) => !isSent(id));
+    if (!unsent.length) return;
+    if (unsent.length === 1) {
+      if (stopped()) return;
+      const [id, b] = unsent[0];
+      await remote.upload(id, b);
+      GM_setValue(`${prefix}sent_${id}`, true);
+      return;
+    }
+    const merged = dedupeOps(unsent.map(([, b]) => b.operations));
+    const sources = unsent.map(([id]) => id);
+    const staged = [];
+    for (let i = 0; i < merged.length; i += 1e4) {
+      staged.push({
+        id: crypto.randomUUID(),
+        batch: batch(merged.slice(i, i + 1e4)),
+        sources: i + 1e4 >= merged.length ? sources : []
+      });
+    }
+    writeOutbox(staged);
+    while (staged.length) {
+      if (stopped()) return;
+      const entry = staged[0];
+      await remote.upload(entry.id, entry.batch);
+      GM_setValue(prefix + "pull_" + crypto.randomUUID(), { [entry.id]: entry.batch });
+      GM_setValue(`${prefix}sent_${entry.id}`, true);
+      pruneCoalescedSources(entry.sources);
+      staged.shift();
+      writeOutbox(staged);
+    }
+  },
+  async consolidate(remote, activeIds, stopped, options) {
+    const threshold = Math.max(4, options.threshold);
+    const maxBatchOps = Math.min(1e4, Math.max(100, options.maxBatchOps));
+    const maxFiles = Math.max(2, options.maxFilesPerRound ?? 80);
+    if (activeIds.length < threshold) return 0;
+    const localMap = new Map(records());
+    const candidates = [];
+    for (const id of activeIds) {
+      const b = localMap.get(id);
+      if (b && b.operations.length < maxBatchOps) {
+        candidates.push([id, b]);
+        if (candidates.length >= maxFiles) break;
+      }
+    }
+    if (candidates.length < 2) return 0;
+    const merged = dedupeOps(candidates.map(([, b]) => b.operations));
+    const packed = [];
+    for (let i = 0; i < merged.length; i += maxBatchOps) {
+      packed.push([crypto.randomUUID(), batch(merged.slice(i, i + maxBatchOps))]);
+    }
+    if (packed.length >= candidates.length) return 0;
+    for (const [id, b] of packed) {
+      if (stopped()) return 0;
+      await remote.upload(id, b);
+      GM_setValue(prefix + "pull_" + crypto.randomUUID(), { [id]: b });
+      GM_setValue(`${prefix}sent_${id}`, true);
+    }
+    invalidateMemo();
+    const hidden = /* @__PURE__ */ new Set();
+    let cursor = 0;
+    const worker = async () => {
+      while (!stopped()) {
+        if (cursor >= candidates.length) return;
+        const [oldId] = candidates[cursor++];
+        try {
+          await remote.hide(oldId);
+          hidden.add(oldId);
+        } catch {
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(4, candidates.length) }, worker));
+    pruneHiddenLocalKeys(hidden);
+    return hidden.size;
+  },
+  pending: () => records().filter(([id]) => !isSent(id)).reduce((n, [, b]) => n + b.operations.length, 0)
+};
+var journals = [viewedJournal, localFollowJournal];
+var messages = {
+  ops: { mismatch: "\u540C\u6B65\u6587\u4EF6\u76EE\u5F55\u4E0D\u5339\u914D", unknown: "\u540C\u6B65\u76EE\u5F55\u542B\u672A\u77E5\u6587\u4EF6\uFF0C\u8BF7\u4F7F\u7528\u72EC\u7ACB\u7684 atelier/ \u76EE\u5F55" },
+  "local-following-ops": { mismatch: "\u672C\u5730\u5173\u6CE8\u540C\u6B65\u6587\u4EF6\u76EE\u5F55\u4E0D\u5339\u914D", unknown: "\u672C\u5730\u5173\u6CE8\u540C\u6B65\u76EE\u5F55\u542B\u672A\u77E5\u6587\u4EF6\uFF0C\u672A\u5E94\u7528" }
+};
+var prefix2 = "AtelierSync_";
+var DEFAULT_PULL_INTERVAL_MINUTES = 5;
+var PULL_INTERVAL_OPTIONS = [1, 2, 5, 10, 15, 30, 60];
+var SYNC_POLICY = {
+  pushDebounceMs: 5e3,
+  pushMaxWaitMs: 15e3,
+  wakePullCooldownMs: 2e4,
+  wakeDelayMs: 500,
+  idlePauseMs: 5 * 6e4,
+  pullCooldownMs: DEFAULT_PULL_INTERVAL_MINUTES * 6e4,
+  leaseMs: 15e3,
+  leaseHeartbeatMs: 5e3,
+  manualLeaseWaitMs: 6e3,
+  errorNoticeDedupeMs: 30 * 6e4,
+  dailyAutoClassCLimit: 600,
+  compactThreshold: 120,
+  compactMaxBatchOps: 8e3,
+  compactMaxFilesPerRound: 80,
+  compactCooldownMs: 6 * 60 * 6e4
+};
+var tabId = typeof crypto !== "undefined" && typeof crypto.randomUUID === "function" ? crypto.randomUUID() : `tab-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+var authCacheKey = `${prefix2}authCache`;
+var usageKey = `${prefix2}usage`;
+var lastPullAtKey = `${prefix2}lastPullAt`;
+var lastPushAtKey = `${prefix2}lastPushAt`;
+var pullIntervalKey = `${prefix2}pullIntervalMinutes`;
+var leaseKey = `${prefix2}lease`;
+var lastCompactAtKey = `${prefix2}lastCompactAt`;
+var lastBackupHashKey = `${prefix2}lastBackupHash`;
+var lastBackupDateKey = `${prefix2}lastBackupDate`;
+var cachedBackupsKey = `${prefix2}cachedBackups`;
+var lastErrorNoticeKey = `${prefix2}lastErrorNotice`;
+function normalizePullIntervalMinutes(value, fallback = DEFAULT_PULL_INTERVAL_MINUTES) {
+  const num = typeof value === "number" ? value : typeof value === "string" && value.trim() ? Number(value) : NaN;
+  if (!Number.isFinite(num) || num < 1) return Math.min(1440, Math.max(1, Math.round(fallback)));
+  return Math.min(1440, Math.max(1, Math.round(num)));
+}
+function getPullIntervalMinutes() {
+  const raw = GM_getValue(pullIntervalKey, null);
+  if (raw == null) return DEFAULT_PULL_INTERVAL_MINUTES;
+  return normalizePullIntervalMinutes(raw, DEFAULT_PULL_INTERVAL_MINUTES);
+}
+function setPullIntervalMinutes(minutes) {
+  const normalized = Number.isFinite(minutes) ? Math.min(1440, Math.max(1, Math.round(minutes))) : DEFAULT_PULL_INTERVAL_MINUTES;
+  GM_setValue(pullIntervalKey, normalized);
+  notify();
+  if (!paused() && getConfig()) scheduleNextCheck();
+  return normalized;
+}
+var authCache = {
+  read: () => GM_getValue(authCacheKey, null),
+  write: (auth) => {
+    if (auth) GM_setValue(authCacheKey, auth);
+    else if (typeof GM_deleteValue === "function") GM_deleteValue(authCacheKey);
+    else GM_setValue(authCacheKey, null);
+  }
+};
+function getUsage(now = /* @__PURE__ */ new Date()) {
+  const today = formatUtcDate(now);
+  const raw = GM_getValue(usageKey, null);
+  if (!raw || raw.date !== today) return { date: today, classA: 0, classB: 0, classC: 0 };
+  return {
+    date: today,
+    classA: typeof raw.classA === "number" ? raw.classA : 0,
+    classB: typeof raw.classB === "number" ? raw.classB : 0,
+    classC: typeof raw.classC === "number" ? raw.classC : 0
+  };
+}
+function recordUsage(cls) {
+  const current = getUsage();
+  if (cls === "A") current.classA++;
+  else if (cls === "B") current.classB++;
+  else current.classC++;
+  GM_setValue(usageKey, current);
+}
+function autoSyncBudgetExceeded(now = /* @__PURE__ */ new Date()) {
+  return getUsage(now).classC >= SYNC_POLICY.dailyAutoClassCLimit;
+}
+function createB2(config) {
+  return new B2(parseConfig(config), void 0, { authCache, onUsage: recordUsage });
+}
+var pushTimer = 0;
+var wakeTimer = 0;
+var pullTimer = 0;
+var leaseTimer = 0;
+var pushFirstQueuedAt = 0;
+var busy = false;
+var failures = 0;
+var retryAfter = 0;
+var lastInteractionAt = Date.now();
+var idlePaused = false;
+var lastNote = "";
+function clearErrorNotice() {
+  if (typeof GM_deleteValue === "function") GM_deleteValue(lastErrorNoticeKey);
+  else GM_setValue(lastErrorNoticeKey, null);
+}
+var syncAlertEvent = "atelier-sync-alert";
+function notifySyncAlert(message, tone = "warning") {
+  if (!message) return;
+  if (typeof document !== "undefined" && document.hidden) return;
+  const now = Date.now();
+  const prev = GM_getValue(lastErrorNoticeKey, null);
+  if (prev?.message === message && typeof prev.at === "number" && now - prev.at < SYNC_POLICY.errorNoticeDedupeMs) return;
+  GM_setValue(lastErrorNoticeKey, { message, at: now });
+  if (typeof CustomEvent === "function") {
+    window.dispatchEvent(new CustomEvent(syncAlertEvent, { detail: { message, tone } }));
+  }
+}
+function stopLeaseHeartbeat() {
+  window.clearTimeout(leaseTimer);
+  leaseTimer = 0;
+}
+function startLeaseHeartbeat() {
+  stopLeaseHeartbeat();
+  const beat = () => {
+    leaseTimer = 0;
+    if (!busy) return;
+    const current = GM_getValue(leaseKey, null);
+    if (current?.owner && current.owner !== tabId) return;
+    GM_setValue(leaseKey, { owner: tabId, until: Date.now() + SYNC_POLICY.leaseMs });
+    leaseTimer = window.setTimeout(beat, SYNC_POLICY.leaseHeartbeatMs);
+  };
+  leaseTimer = window.setTimeout(beat, SYNC_POLICY.leaseHeartbeatMs);
+}
+function acquireLease(now = Date.now()) {
+  const current = GM_getValue(leaseKey, null);
+  if (current && current.owner && current.owner !== tabId && typeof current.until === "number" && current.until > now) {
+    return false;
+  }
+  GM_setValue(leaseKey, { owner: tabId, until: now + SYNC_POLICY.leaseMs });
+  return true;
+}
+async function acquireLeaseForManual() {
+  if (acquireLease()) return true;
+  const deadline = Date.now() + SYNC_POLICY.manualLeaseWaitMs;
+  while (Date.now() < deadline) {
+    if (paused()) return false;
+    await new Promise((resolve) => window.setTimeout(resolve, 250));
+    if (acquireLease()) return true;
+  }
+  return false;
+}
+function releaseLease() {
+  stopLeaseHeartbeat();
+  const current = GM_getValue(leaseKey, null);
+  if (current?.owner === tabId) {
+    if (typeof GM_deleteValue === "function") GM_deleteValue(leaseKey);
+    else GM_setValue(leaseKey, null);
+  }
+}
+var getConfig = () => GM_getValue(`${prefix2}config`, null);
+var paused = () => GM_getValue(`${prefix2}paused`, true);
+function setPaused(value) {
+  GM_setValue(`${prefix2}paused`, value);
+  if (value) {
+    window.clearTimeout(pushTimer);
+    pushTimer = 0;
+    pushFirstQueuedAt = 0;
+    window.clearTimeout(wakeTimer);
+    wakeTimer = 0;
+    window.clearTimeout(pullTimer);
+    pullTimer = 0;
+  } else {
+    failures = 0;
+    retryAfter = 0;
+    lastNote = "";
+    lastInteractionAt = Date.now();
+    idlePaused = false;
+  }
+  notify();
+  if (!value) triggerWake(SYNC_POLICY.wakeDelayMs);
+}
+function saveConfig(value) {
+  if (busy) throw new Error("\u540C\u6B65\u6B63\u5728\u8FDB\u884C\uFF0C\u8BF7\u5B8C\u6210\u540E\u518D\u4FEE\u6539\u8FDE\u63A5\u914D\u7F6E");
+  const c = parseConfig(value), old = getConfig();
+  if (old && viewedJournalMerged() && (old.bucketId !== c.bucketId || old.prefix !== c.prefix)) throw new Error("\u5DF2\u6709\u540C\u6B65\u5386\u53F2\uFF0C\u4E0D\u80FD\u76F4\u63A5\u5207\u6362\u5B58\u50A8\u6876\u6216\u76EE\u5F55\uFF1B\u8BF7\u7EE7\u7EED\u4F7F\u7528\u539F\u540C\u6B65\u7A7A\u95F4");
+  GM_setValue(`${prefix2}config`, c);
+  authCache.write(null);
+  failures = 0;
+  retryAfter = 0;
+  lastNote = "";
+  clearErrorNotice();
+  notify();
+}
+function notify() {
+  window.dispatchEvent(new Event("atelier-sync-status"));
+}
+function status() {
+  const followingPending = localFollowJournal.pending();
+  const usage = getUsage();
+  const lastPullAt = Number(GM_getValue(lastPullAtKey, 0)) || 0;
+  const lastPushAt = Number(GM_getValue(lastPushAtKey, 0)) || 0;
+  return {
+    configured: !!getConfig(),
+    paused: paused(),
+    pending: viewedJournal.pending() + followingPending,
+    followingPending,
+    busy,
+    lastSuccess: GM_getValue(`${prefix2}success`, ""),
+    lastPullAt,
+    lastPushAt,
+    lastBackupDate: GM_getValue(lastBackupDateKey, ""),
+    error: GM_getValue(`${prefix2}error`, ""),
+    usage,
+    pullIntervalMinutes: getPullIntervalMinutes(),
+    wakePullCooldownSeconds: Math.round(SYNC_POLICY.wakePullCooldownMs / 1e3),
+    dailyAutoClassCLimit: SYNC_POLICY.dailyAutoClassCLimit,
+    budgetExceeded: usage.classC >= SYNC_POLICY.dailyAutoClassCLimit,
+    retryAfter,
+    idlePaused,
+    lastNote
+  };
+}
+function totalPending() {
+  return viewedJournal.pending() + localFollowJournal.pending();
+}
+function pullDue(now = Date.now(), reason = "periodic") {
+  if (!viewedJournalMerged()) return true;
+  const lastPullAt = Number(GM_getValue(lastPullAtKey, 0)) || 0;
+  const periodicMs = getPullIntervalMinutes() * 6e4;
+  const cooldownMs = reason === "wake" ? Math.min(SYNC_POLICY.wakePullCooldownMs, periodicMs) : periodicMs;
+  return now - lastPullAt >= cooldownMs;
+}
+function schedulePush() {
+  const now = Date.now();
+  if (!pushFirstQueuedAt) pushFirstQueuedAt = now;
+  const remainingMax = Math.max(0, SYNC_POLICY.pushMaxWaitMs - (now - pushFirstQueuedAt));
+  const delayMs = Math.min(SYNC_POLICY.pushDebounceMs, remainingMax);
+  window.clearTimeout(pushTimer);
+  pushTimer = window.setTimeout(() => {
+    pushTimer = 0;
+    pushFirstQueuedAt = 0;
+    if (paused() || !getConfig()) return;
+    if (!viewedJournalMerged()) void synchronize(false);
+    else void pushPending();
+  }, delayMs);
+}
+function scheduleNextCheck() {
+  window.clearTimeout(pullTimer);
+  pullTimer = 0;
+  if (document.hidden || paused() || !getConfig()) return;
+  const now = Date.now();
+  if (now - lastInteractionAt >= SYNC_POLICY.idlePauseMs) {
+    if (!idlePaused) {
+      idlePaused = true;
+      lastNote = "\u7A7A\u95F2\u5DF2\u6682\u505C\u5B9A\u671F\u8F6E\u8BE2";
+      notify();
+    }
+    return;
+  }
+  const lastPullAt = Number(GM_getValue(lastPullAtKey, 0)) || 0;
+  const periodicMs = getPullIntervalMinutes() * 6e4;
+  const pullAt = !viewedJournalMerged() ? now + SYNC_POLICY.wakeDelayMs : lastPullAt + periodicMs;
+  const pendingAt = totalPending() > 0 && viewedJournalMerged() && !pushTimer ? now + SYNC_POLICY.wakeDelayMs : Infinity;
+  const idleCheckAt = lastInteractionAt + SYNC_POLICY.idlePauseMs;
+  const nextWorkAt = Math.max(Math.min(pullAt, pendingAt), retryAfter);
+  const nextAt = Math.min(nextWorkAt, idleCheckAt);
+  const delayMs = Math.max(500, nextAt - now);
+  pullTimer = window.setTimeout(() => {
+    pullTimer = 0;
+    if (document.hidden || paused() || !getConfig()) return;
+    const current = Date.now();
+    if (current - lastInteractionAt >= SYNC_POLICY.idlePauseMs) {
+      idlePaused = true;
+      lastNote = "\u7A7A\u95F2\u5DF2\u6682\u505C\u5B9A\u671F\u8F6E\u8BE2";
+      notify();
+      return;
+    }
+    if (pullDue(current, "periodic")) void synchronize(false);
+    else if (totalPending() > 0 && viewedJournalMerged()) void pushPending();
+    else scheduleNextCheck();
+  }, delayMs);
+}
+function triggerWake(delayMs = SYNC_POLICY.wakeDelayMs) {
+  window.clearTimeout(wakeTimer);
+  wakeTimer = window.setTimeout(() => {
+    wakeTimer = 0;
+    if (document.hidden || paused() || !getConfig()) return;
+    if (pullDue(Date.now(), "wake")) void synchronize(false, { wake: true });
+    else if (totalPending() > 0 && viewedJournalMerged()) void pushPending();
+    else scheduleNextCheck();
+  }, delayMs);
+}
+function recordInteraction(fromWakeEvent = false) {
+  const now = Date.now();
+  const wasIdle = idlePaused || now - lastInteractionAt >= SYNC_POLICY.idlePauseMs;
+  if (!fromWakeEvent && !wasIdle && now - lastInteractionAt < 2e3) return;
+  lastInteractionAt = now;
+  if (wasIdle) {
+    idlePaused = false;
+    if (lastNote === "\u7A7A\u95F2\u5DF2\u6682\u505C\u5B9A\u671F\u8F6E\u8BE2") lastNote = "";
+    notify();
+    if (!fromWakeEvent && !document.hidden && !paused() && getConfig()) {
+      triggerWake(SYNC_POLICY.wakeDelayMs);
+    }
+  }
+}
+async function testConnection(config) {
+  const b2 = createB2(config);
+  await b2.authorize();
+  await b2.listPrefix();
+}
+function partitionPrefixEntries(entries, basePrefix) {
+  const byDir = /* @__PURE__ */ new Map([["ops", []], ["local-following-ops", []]]);
+  for (const entry of entries) {
+    if (!entry.fileName.startsWith(basePrefix)) continue;
+    const rest = entry.fileName.slice(basePrefix.length);
+    if (rest.startsWith("ops/")) byDir.get("ops").push(entry);
+    else if (rest.startsWith("local-following-ops/")) byDir.get("local-following-ops").push(entry);
+  }
+  return { byDir, backups: listRemoteBackups(entries, basePrefix) };
+}
+async function runDailyBackupIfNeeded(b2, config, existingBackups, force = false, kind = "daily") {
+  const now = /* @__PURE__ */ new Date();
+  const today = formatUtcDate(now);
+  const snapshot = await buildPcBackupSnapshot(kind, now);
+  const lastHash = GM_getValue(lastBackupHashKey, "");
+  const lastDate = GM_getValue(lastBackupDateKey, "");
+  if (!force && kind === "daily") {
+    if (lastHash === snapshot.contentHash && lastDate === today) return null;
+    if (lastHash === snapshot.contentHash && existingBackups.some((b) => b.platform === "pc" && b.kind === "daily")) return null;
+  }
+  const shortName = formatBackupFilename("pc", kind, now);
+  const fullName = `${config.prefix}backups/${shortName}`;
+  await b2.upload(fullName, snapshot);
+  if (kind === "daily") {
+    GM_setValue(lastBackupHashKey, snapshot.contentHash);
+    GM_setValue(lastBackupDateKey, today);
+  }
+  const updatedList = [
+    { platform: "pc", kind, stamp: kind === "daily" ? today : shortName.slice(shortName.indexOf(kind) + kind.length + 1, shortName.lastIndexOf("-")), fileName: fullName, fileId: "", shortName, size: 0, uploadTimestamp: now.getTime() },
+    ...existingBackups.filter((b) => b.fileName !== fullName)
+  ];
+  for (const expired of expiredBackupFileNames(updatedList, "pc")) {
+    if (paused()) break;
+    await b2.hideFile(expired);
+  }
+  GM_setValue(cachedBackupsKey, updatedList.filter((b) => !expiredBackupFileNames(updatedList, "pc").includes(b.fileName)));
+  return fullName;
+}
+async function pushPending() {
+  const config = getConfig();
+  if (!config || paused() || busy || !viewedJournalMerged() || totalPending() === 0) return "skipped";
+  if (Date.now() < retryAfter) {
+    lastNote = "\u9000\u907F\u91CD\u8BD5\u4E2D";
+    notify();
+    scheduleNextCheck();
+    return "skipped";
+  }
+  if (!acquireLease()) {
+    lastNote = "\u5176\u4ED6\u6807\u7B7E\u9875\u540C\u6B65\u4E2D";
+    notify();
+    scheduleNextCheck();
+    return "skipped";
+  }
+  window.clearTimeout(pushTimer);
+  pushTimer = 0;
+  pushFirstQueuedAt = 0;
+  busy = true;
+  lastNote = "";
+  startLeaseHeartbeat();
+  notify();
+  try {
+    const b2 = createB2(config);
+    await b2.ensureAuthorized(false);
+    for (const journal of journals) {
+      if (paused()) return "cancelled";
+      const remote = new RemoteDirectory(b2, config.prefix, journal.directory, messages[journal.directory]);
+      await journal.upload(remote, paused);
+    }
+    if (paused()) return "cancelled";
+    const now = Date.now();
+    GM_setValue(lastPushAtKey, now);
+    GM_setValue(`${prefix2}success`, new Date(now).toISOString());
+    GM_setValue(`${prefix2}error`, "");
+    clearErrorNotice();
+    failures = 0;
+    retryAfter = 0;
+    lastNote = "";
+    return "success";
+  } catch (e) {
+    const message = e instanceof Error ? e.message : "\u4E0A\u4F20\u540C\u6B65\u5931\u8D25";
+    GM_setValue(`${prefix2}error`, message);
+    retryAfter = Date.now() + Math.min(15 * 6e4, 3e4 * 2 ** Math.min(failures++, 5));
+    lastNote = "\u4E0A\u4F20\u5931\u8D25\uFF0C\u9000\u907F\u91CD\u8BD5\u4E2D";
+    notifySyncAlert(message, "warning");
+    return "error";
+  } finally {
+    busy = false;
+    releaseLease();
+    notify();
+    scheduleNextCheck();
+  }
+}
+async function synchronize(manual = false, options) {
+  const config = getConfig();
+  if (!config || paused() || busy) return "skipped";
+  if (!manual && Date.now() < retryAfter) {
+    lastNote = "\u9000\u907F\u91CD\u8BD5\u4E2D";
+    notify();
+    scheduleNextCheck();
+    return "skipped";
+  }
+  if (!manual && autoSyncBudgetExceeded()) {
+    const message = `\u4ECA\u65E5\u81EA\u52A8\u540C\u6B65\u5DF2\u6682\u505C\uFF1A\u672C\u673A B2 Class C \u8C03\u7528\u5DF2\u8FBE ${SYNC_POLICY.dailyAutoClassCLimit} \u6B21\u5B89\u5168\u4E0A\u9650\uFF0CUTC \u660E\u65E5\u81EA\u52A8\u6062\u590D\uFF08\u4ECD\u53EF\u624B\u52A8\u540C\u6B65\uFF09`;
+    GM_setValue(`${prefix2}error`, message);
+    lastNote = "\u5DF2\u89E6\u8FBE\u4ECA\u65E5\u81EA\u52A8\u62C9\u53D6\u4E0A\u9650";
+    notify();
+    notifySyncAlert(`\u4ECA\u65E5\u81EA\u52A8\u62C9\u53D6\u5DF2\u8FBE ${SYNC_POLICY.dailyAutoClassCLimit} \u6B21\u4E0A\u9650\uFF0C\u4ECD\u53EF\u624B\u52A8\u540C\u6B65`, "warning");
+    return "skipped";
+  }
+  const pullReason = options?.wake ? "wake" : "periodic";
+  if (!manual && !pullDue(Date.now(), pullReason)) {
+    if (totalPending() > 0 && viewedJournalMerged()) return pushPending();
+    lastNote = "\u51B7\u5374\u4E2D";
+    scheduleNextCheck();
+    return "skipped";
+  }
+  const leased = manual ? await acquireLeaseForManual() : acquireLease();
+  if (!leased) {
+    lastNote = "\u5176\u4ED6\u6807\u7B7E\u9875\u540C\u6B65\u4E2D";
+    notify();
+    scheduleNextCheck();
+    return "skipped";
+  }
+  window.clearTimeout(pushTimer);
+  pushTimer = 0;
+  pushFirstQueuedAt = 0;
+  busy = true;
+  lastNote = "";
+  startLeaseHeartbeat();
+  notify();
+  try {
+    const b2 = createB2(config);
+    await b2.ensureAuthorized(false);
+    const allEntries = await b2.listPrefix();
+    const { byDir, backups } = partitionPrefixEntries(allEntries, config.prefix);
+    GM_setValue(cachedBackupsKey, backups);
+    const remotes = journals.map((journal) => new RemoteDirectory(b2, config.prefix, journal.directory, messages[journal.directory], byDir.get(journal.directory) ?? []));
+    const pulled = [];
+    for (let i = 0; i < journals.length; i++) {
+      const result = await journals[i].pull(remotes[i], paused);
+      if (result === null) return "cancelled";
+      pulled.push(result);
+    }
+    if (paused()) return "cancelled";
+    journals.forEach((journal, index) => journal.apply(pulled[index]));
+    GM_setValue(lastPullAtKey, Date.now());
+    const hadPending = totalPending() > 0;
+    for (let i = 0; i < journals.length; i++) {
+      if (paused()) break;
+      await journals[i].upload(remotes[i], paused);
+    }
+    if (paused()) return "cancelled";
+    if (hadPending) GM_setValue(lastPushAtKey, Date.now());
+    const lastCompactAt = Number(GM_getValue(lastCompactAtKey, 0)) || 0;
+    if (Date.now() - lastCompactAt >= SYNC_POLICY.compactCooldownMs) {
+      try {
+        const compactOptions = {
+          threshold: SYNC_POLICY.compactThreshold,
+          maxBatchOps: SYNC_POLICY.compactMaxBatchOps,
+          maxFilesPerRound: SYNC_POLICY.compactMaxFilesPerRound
+        };
+        let hiddenTotal = 0;
+        let allBelowThreshold = true;
+        for (let i = 0; i < journals.length; i++) {
+          if (paused()) break;
+          const j = journals[i];
+          const active = remotes[i].activeIds();
+          const hidden = j.consolidate ? await j.consolidate(remotes[i], active, paused, compactOptions) : 0;
+          hiddenTotal += hidden;
+          if (active.length - hidden >= SYNC_POLICY.compactThreshold) allBelowThreshold = false;
+        }
+        if (hiddenTotal > 0 && allBelowThreshold) GM_setValue(lastCompactAtKey, Date.now());
+      } catch {
+      }
+    }
+    if (!paused()) {
+      try {
+        await runDailyBackupIfNeeded(b2, config, backups, false, "daily");
+      } catch {
+      }
+    }
+    if (paused()) return "cancelled";
+    GM_setValue(`${prefix2}success`, (/* @__PURE__ */ new Date()).toISOString());
+    GM_setValue(`${prefix2}error`, "");
+    clearErrorNotice();
+    failures = 0;
+    retryAfter = 0;
+    lastNote = "";
+    return "success";
+  } catch (e) {
+    const message = e instanceof Error ? e.message : "\u540C\u6B65\u5931\u8D25";
+    GM_setValue(`${prefix2}error`, message);
+    retryAfter = Date.now() + Math.min(15 * 6e4, 3e4 * 2 ** Math.min(failures++, 5));
+    lastNote = "\u540C\u6B65\u5931\u8D25\uFF0C\u9000\u907F\u91CD\u8BD5\u4E2D";
+    if (!manual) notifySyncAlert(message, "warning");
+    return "error";
+  } finally {
+    busy = false;
+    releaseLease();
+    notify();
+    scheduleNextCheck();
+  }
+}
+async function createCloudBackupNow() {
+  const config = getConfig();
+  if (!config) throw new Error("\u8BF7\u5148\u4FDD\u5B58 Backblaze B2 \u8FDE\u63A5\u8BBE\u7F6E");
+  if (busy) throw new Error("\u540C\u6B65\u6B63\u5728\u8FDB\u884C\uFF0C\u8BF7\u7A0D\u540E\u518D\u8BD5");
+  busy = true;
+  notify();
+  try {
+    const b2 = createB2(config);
+    await b2.ensureAuthorized(false);
+    const existing = listRemoteBackups(await b2.listPrefix("backups/"), config.prefix);
+    const uploaded = await runDailyBackupIfNeeded(b2, config, existing, true, "manual");
+    if (!uploaded) throw new Error("\u521B\u5EFA\u4E91\u7AEF\u5907\u4EFD\u5931\u8D25");
+    return uploaded;
+  } finally {
+    busy = false;
+    notify();
+  }
+}
+async function fetchCloudBackups(refresh = true) {
+  if (!refresh) {
+    const cached = GM_getValue(cachedBackupsKey, null);
+    if (Array.isArray(cached) && cached.length) return cached;
+  }
+  const config = getConfig();
+  if (!config) throw new Error("\u8BF7\u5148\u4FDD\u5B58 Backblaze B2 \u8FDE\u63A5\u8BBE\u7F6E");
+  const b2 = createB2(config);
+  const entries = await b2.listPrefix("backups/");
+  const backups = listRemoteBackups(entries, config.prefix);
+  GM_setValue(cachedBackupsKey, backups);
+  notify();
+  return backups;
+}
+async function downloadCloudBackup(fileId) {
+  const config = getConfig();
+  if (!config) throw new Error("\u8BF7\u5148\u4FDD\u5B58 Backblaze B2 \u8FDE\u63A5\u8BBE\u7F6E");
+  const b2 = createB2(config);
+  const raw = await b2.download(fileId);
+  return parseBackupSnapshot(raw);
+}
+async function restoreFromCloudBackup(fileId, mode = "sync-all") {
+  const config = getConfig();
+  if (!config) throw new Error("\u8BF7\u5148\u4FDD\u5B58 Backblaze B2 \u8FDE\u63A5\u8BBE\u7F6E");
+  if (busy) throw new Error("\u540C\u6B65\u6B63\u5728\u8FDB\u884C\uFF0C\u8BF7\u7A0D\u540E\u518D\u8BD5");
+  busy = true;
+  notify();
+  try {
+    const b2 = createB2(config);
+    await b2.ensureAuthorized(false);
+    const target = parseBackupSnapshot(await b2.download(fileId));
+    const preRestore = await buildPcBackupSnapshot("pre-restore");
+    GM_setValue(`${prefix2}preRestoreBackup`, preRestore);
+    try {
+      const existing = listRemoteBackups(GM_getValue(cachedBackupsKey, []) ?? [], config.prefix);
+      await runDailyBackupIfNeeded(b2, config, existing, true, "pre-restore");
+    } catch {
+    }
+    if (mode === "local-pause") {
+      GM_setValue(`${prefix2}paused`, true);
+    }
+    applyBackupSnapshotToPc(target);
+    pulseViewedJournal();
+    if (mode === "sync-all" && !paused()) {
+      for (const journal of journals) {
+        if (paused()) break;
+        const remote = new RemoteDirectory(b2, config.prefix, journal.directory, messages[journal.directory]);
+        await journal.upload(remote, paused);
+      }
+      const now = Date.now();
+      GM_setValue(lastPushAtKey, now);
+      GM_setValue(`${prefix2}success`, new Date(now).toISOString());
+      GM_setValue(`${prefix2}error`, "");
+      clearErrorNotice();
+    }
+    return target;
+  } finally {
+    busy = false;
+    notify();
+  }
+}
+function saveJson(value, name) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(value, null, 2)], { type: "application/json" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1e3);
+}
+function downloadBackup() {
+  saveJson(viewedJournalBackup(), "atelier-before-sync.json");
+}
+function downloadLocalFollowBackup() {
+  const value = (0, import_chunk_GUINEFIU.localFollowBackup)();
+  if (value == null) throw new Error("\u672C\u5730\u5173\u6CE8\u5C1A\u672A\u9996\u6B21\u5408\u5E76\uFF0C\u5907\u4EFD\u5C06\u5728\u9996\u6B21\u5408\u5E76\u524D\u4FDD\u5B58");
+  saveJson(value, "atelier-local-following-before-sync.json");
+}
+async function downloadFullLocalBackup() {
+  const snapshot = await buildPcBackupSnapshot("manual");
+  saveJson(snapshot, `bili-atelier-backup-${formatUtcDate()}.json`);
+}
+function startSync() {
+  startViewedJournal(() => {
+    notify();
+    schedulePush();
+  });
+  (0, import_chunk_GUINEFIU.onLocalFollowMutation)(() => {
+    notify();
+    schedulePush();
+  });
+  if (typeof GM_addValueChangeListener === "function") {
+    GM_addValueChangeListener(viewedJournalPulseKey, (_, __, ___, remote) => {
+      if (remote) {
+        syncViewedJournalFromRemote(true);
+        notify();
+      }
+    });
+    for (const key of [pullIntervalKey, lastPullAtKey, `${prefix2}paused`]) {
+      GM_addValueChangeListener(key, (_, __, ___, remote) => {
+        if (remote) {
+          notify();
+          scheduleNextCheck();
+        }
+      });
+    }
+    for (const key of [lastPushAtKey, `${prefix2}success`, `${prefix2}error`, usageKey]) {
+      GM_addValueChangeListener(key, (_, __, ___, remote) => {
+        if (remote) notify();
+      });
+    }
+  }
+  const onActivity = () => recordInteraction(false);
+  if (typeof document.addEventListener === "function") {
+    for (const type of ["pointerdown", "keydown", "wheel", "scroll", "mousemove"]) {
+      document.addEventListener(type, onActivity, { passive: true, capture: true });
+    }
+  }
+  window.addEventListener("online", () => {
+    failures = 0;
+    retryAfter = 0;
+    if (lastNote === "\u9000\u907F\u91CD\u8BD5\u4E2D" || lastNote === "\u540C\u6B65\u5931\u8D25\uFF0C\u9000\u907F\u91CD\u8BD5\u4E2D" || lastNote === "\u4E0A\u4F20\u5931\u8D25\uFF0C\u9000\u907F\u91CD\u8BD5\u4E2D") lastNote = "";
+    notify();
+    triggerWake(SYNC_POLICY.wakeDelayMs);
+  });
+  window.addEventListener("pagehide", () => {
+    window.clearTimeout(pushTimer);
+    pushTimer = 0;
+    window.clearTimeout(wakeTimer);
+    wakeTimer = 0;
+    window.clearTimeout(pullTimer);
+    pullTimer = 0;
+    releaseLease();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      window.clearTimeout(wakeTimer);
+      wakeTimer = 0;
+      window.clearTimeout(pullTimer);
+      pullTimer = 0;
+      if (!paused() && totalPending() > 0 && viewedJournalMerged()) {
+        window.clearTimeout(pushTimer);
+        pushTimer = 0;
+        pushFirstQueuedAt = 0;
+        void pushPending();
+      }
+    } else {
+      syncViewedJournalFromRemote();
+      recordInteraction(true);
+      triggerWake(SYNC_POLICY.wakeDelayMs);
+    }
+  });
+  window.addEventListener("focus", () => {
+    if (document.hidden) return;
+    syncViewedJournalFromRemote();
+    recordInteraction(true);
+    triggerWake(SYNC_POLICY.wakeDelayMs);
+  });
+  triggerWake(SYNC_POLICY.wakeDelayMs);
+}
+  },
+  "./core-core-info-log.js"(require, module, exports) {
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -1696,8 +4859,6 @@ var __copyProps = (to, from, except, desc) => {
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 var stdin_exports = {};
 __export(stdin_exports, {
-  BiliActionError: () => BiliActionError,
-  BiliReadError: () => BiliReadError,
   __commonJS: () => __commonJS,
   __toESM: () => __toESM,
   activeSkinDriver: () => activeSkinDriver,
@@ -1707,46 +4868,27 @@ __export(stdin_exports, {
   aeroGlyphRestore: () => aeroGlyphRestore,
   aeroSchemeNames: () => aeroSchemeNames,
   aeroSoundClips: () => aeroSoundClips,
-  allowedRead: () => allowedRead,
   appearanceChanged: () => appearanceChanged,
   appearanceState: () => appearanceState,
   areaFor: () => areaFor,
   arrow_curve_default: () => arrow_curve_default,
-  atelierAlert: () => atelierAlert,
   atelierAreas: () => atelierAreas,
-  atelierConfirm: () => atelierConfirm,
-  atelierDialog: () => atelierDialog,
   atelierIcons: () => atelierIcons,
   atelierPanelId: () => atelierPanelId,
-  atelierPrompt: () => atelierPrompt,
   atelierTabs: () => atelierTabs,
   balloon_ellipsis_default: () => balloon_ellipsis_default,
   balloons_default: () => balloons_default,
-  biliLoggedIn: () => biliLoggedIn,
   bindFixedSkinIcon: () => bindFixedSkinIcon,
   bindSkinIcon: () => bindSkinIcon,
-  button: () => button,
   catalog_default: () => catalog_default,
   currentControlCss: () => currentControlCss,
-  currentPageMode: () => currentPageMode,
   currentPixelScale: () => currentPixelScale,
   currentSkinId: () => currentSkinId,
   defaultLauncherPos: () => defaultLauncherPos,
-  downloadJson: () => downloadJson,
-  element: () => element,
-  endpoints: () => endpoints,
   ensureAppearance: () => ensureAppearance,
   ensureLunaTheme: () => ensureLunaTheme,
-  entryRuleReferences: () => entryRuleReferences,
   folder_default: () => folder_default,
-  guestNightHint: () => guestNightHint,
-  headerBottomCss: () => headerBottomCss,
-  headerHeight: () => headerHeight,
-  headerHeightVar: () => headerHeightVar,
-  headerScreenHeight: () => headerScreenHeight,
   heart_default: () => heart_default,
-  historyChangedEvent: () => historyChangedEvent,
-  icon: () => icon,
   ie_back_default: () => ie_back_default,
   ie_favorites_16_default: () => ie_favorites_16_default,
   ie_forward_default: () => ie_forward_default,
@@ -1761,48 +4903,28 @@ __export(stdin_exports, {
   ie_notes_16_default: () => ie_notes_16_default,
   ie_notes_default: () => ie_notes_default,
   image: () => image,
-  injectPageScript: () => injectPageScript,
   interfaceChanged: () => interfaceChanged,
-  isBvid: () => isBvid,
-  isLegacyViewedExport: () => isLegacyViewedExport,
-  isNightMode: () => isNightMode,
-  isViewedId: () => isViewedId,
-  lunaHeaderAttribute: () => lunaHeaderAttribute,
   lunaSchemeNames: () => lunaSchemeNames,
   lunaTokens: () => lunaTokens,
   money_coin_default: () => money_coin_default,
-  nameKey: () => nameKey,
-  normalizeLegacyViewedExport: () => normalizeLegacyViewedExport,
   notifyAtelierDataChanged: () => notifyAtelierDataChanged,
-  notifyBlockHistoryChanged: () => notifyBlockHistoryChanged,
-  notifyPageModeChanged: () => notifyPageModeChanged,
   observeCrispText: () => observeCrispText,
   openAtelier: () => openAtelier,
-  pageModeChanged: () => pageModeChanged,
   pageZoomAttribute: () => pageZoomAttribute,
-  parseViewedId: () => parseViewedId,
   pixelScaleLabel: () => pixelScaleLabel,
   pixelScales: () => pixelScales,
   placeFixed: () => placeFixed,
-  prepareLunaHeader: () => prepareLunaHeader,
   previewSound: () => previewSound,
   ratioKey: () => ratioKey,
-  readBlockHistory: () => readBlockHistory,
   readCachedResourceUrl: () => readCachedResourceUrl,
   readInterfacePrefs: () => readInterfacePrefs,
   readLauncherPos: () => readLauncherPos,
   readPixelScale: () => readPixelScale,
   readSoundPreferences: () => readSoundPreferences,
   readUiPreferences: () => readUiPreferences,
-  readViewedGroup: () => readViewedGroup,
-  readViewedStorage: () => readViewedStorage,
-  recordBlockHistory: () => recordBlockHistory,
   registerAtelierNavigation: () => registerAtelierNavigation,
-  registerPageMode: () => registerPageMode,
   relayRemoteChanges: () => relayRemoteChanges,
   relayUiPreferences: () => relayUiPreferences,
-  removeHistoryByRules: () => removeHistoryByRules,
-  sameKeys: () => sameKeys,
   saveInterfacePrefs: () => saveInterfacePrefs,
   saveLauncherPos: () => saveLauncherPos,
   savePixelScale: () => savePixelScale,
@@ -1820,30 +4942,19 @@ __export(stdin_exports, {
   soundPreferencesChanged: () => soundPreferencesChanged,
   soundTask: () => soundTask,
   star_default: () => star_default,
-  startBiliThemeSync: () => startBiliThemeSync,
   startInterfacePrefs: () => startInterfacePrefs,
   startSounds: () => startSounds,
   stopSoundPreview: () => stopSoundPreview,
-  summarizeBlockedItem: () => summarizeBlockedItem,
-  switchNightMode: () => switchNightMode,
   television_default: () => television_default,
   thumb_up_default: () => thumb_up_default,
   toggleAtelier: () => toggleAtelier,
-  toggleBiliNight: () => toggleBiliNight,
   trackContentVisibility: () => trackContentVisibility,
-  uidKey: () => uidKey,
-  validKey: () => validKey,
   vh: () => vh,
-  viewedGroup: () => viewedGroup,
-  viewedIdFromBvid: () => viewedIdFromBvid,
-  viewedIdFromHref: () => viewedIdFromHref,
-  viewedSyncStore: () => viewedSyncStore,
   views_default: () => views_default,
-  writeBlockHistory: () => writeBlockHistory,
+  waitForAppearanceReady: () => waitForAppearanceReady,
   writeSoundPreferences: () => writeSoundPreferences,
-  writeViewedGroup: () => writeViewedGroup,
-  writeViewedStorage: () => writeViewedStorage,
   xpButtonCss: () => xpButtonCss,
+  xpCheckCss: () => xpCheckCss,
   xpFieldCss: () => xpFieldCss,
   xpFont: () => xpFont,
   xpScrollbarCss: () => xpScrollbarCss,
@@ -1967,14 +5078,14 @@ ${part === "checkbox" ? `${s}:indeterminate{background-image:var(--xp-checkbox-8
 function xpScrollbarCss(scope) {
   const s = scope.split(",").flatMap((part) => [`${part.trim()}::-webkit-scrollbar`, `${part.trim()} ::-webkit-scrollbar`]);
   const pseudo = (name) => scope.split(",").flatMap((part) => [`${part.trim()}::-webkit-scrollbar-${name}`, `${part.trim()} ::-webkit-scrollbar-${name}`]).join(",");
-  const button2 = (axis2, edge, direction, from) => {
+  const button = (axis2, edge, direction, from) => {
     const sel = pseudo(`button:${axis2}:${edge}:${direction}`);
     return `${sel}{display:block;width:var(--xp-arrow-w,17px);height:var(--xp-arrow-h,17px);background:var(--xp-arrow-${from}) center/100% 100% no-repeat}
 ${pseudo(`button:${axis2}:${edge}:${direction}:hover`)}{background-image:var(--xp-arrow-${from + 1})}${pseudo(`button:${axis2}:${edge}:${direction}:active`)}{background-image:var(--xp-arrow-${from + 2})}`;
   };
   return `${s.join(",")}{width:var(--xp-arrow-w,17px);height:var(--xp-arrow-h,17px);image-rendering:pixelated}
 ${pseudo("button")}{display:none}
-${button2("vertical", "start", "decrement", 0)}${button2("vertical", "end", "increment", 4)}${button2("horizontal", "start", "decrement", 8)}${button2("horizontal", "end", "increment", 12)}
+${button("vertical", "start", "decrement", 0)}${button("vertical", "end", "increment", 4)}${button("horizontal", "start", "decrement", 8)}${button("horizontal", "end", "increment", 12)}
 ${pseudo("track:vertical")}{${image("shaft-v", 0)}}${pseudo("track:horizontal")}{${image("shaft-h", 0)}}
 ${pseudo("thumb:vertical")}{min-height:30px;${image("thumb-v", 0)};background:var(--xp-gripper-v-0) center/var(--xp-gripper-v-w) var(--xp-gripper-v-h) no-repeat}
 ${pseudo("thumb:vertical:hover")}{border-image-source:var(--xp-thumb-v-1);background-image:var(--xp-gripper-v-1)}${pseudo("thumb:vertical:active")}{border-image-source:var(--xp-thumb-v-2);background-image:var(--xp-gripper-v-2)}
@@ -2385,9 +5496,9 @@ ${unzoomedScope}{zoom:${back}}`;
 }
 var wholePage = false;
 var applied = 1;
-function zoomWholePage(on2 = true) {
-  if (wholePage === on2) return;
-  wholePage = on2;
+function zoomWholePage(on = true) {
+  if (wholePage === on) return;
+  wholePage = on;
   syncZoom(true);
 }
 function syncZoom(force = false) {
@@ -2411,15 +5522,15 @@ function setZoomedCss(style, css) {
   zoomedStyles.set(style, converted);
   style.textContent = zoomMedia(converted);
 }
-function zoomOf(element2) {
-  const zoom = element2?.currentCSSZoom;
+function zoomOf(element) {
+  const zoom = element?.currentCSSZoom;
   return typeof zoom === "number" && zoom > 0 ? zoom : 1;
 }
-var screenWidth = (element2) => element2.offsetWidth * zoomOf(element2);
-var screenHeight = (element2) => element2.offsetHeight * zoomOf(element2);
-function placeFixed(element2, box) {
-  const zoom = zoomOf(element2);
-  for (const [name, value2] of Object.entries(box)) if (value2 !== void 0) element2.style.setProperty(name, `${+(value2 / zoom).toFixed(3)}px`);
+var screenWidth = (element) => element.offsetWidth * zoomOf(element);
+var screenHeight = (element) => element.offsetHeight * zoomOf(element);
+function placeFixed(element, box) {
+  const zoom = zoomOf(element);
+  for (const [name, value2] of Object.entries(box)) if (value2 !== void 0) element.style.setProperty(name, `${+(value2 / zoom).toFixed(3)}px`);
 }
 var xp_simsun_12_default = readCachedResourceUrl("atelier_xp_simsun_12_woff");
 var xp_simsun_12_bold_default = readCachedResourceUrl("atelier_xp_simsun_12_bold_woff");
@@ -2450,9 +5561,9 @@ var xpCrispFilter = `url(#${crispId})`;
 function ensureCrispFilter(scope) {
   if (scope.getElementById(crispId)) return;
   const svg = "http://www.w3.org/2000/svg", make = (tag, attributes) => {
-    const element2 = document.createElementNS(svg, tag);
-    for (const [name, value2] of Object.entries(attributes)) element2.setAttribute(name, value2);
-    return element2;
+    const element = document.createElementNS(svg, tag);
+    for (const [name, value2] of Object.entries(attributes)) element.setAttribute(name, value2);
+    return element;
   };
   const host = make("svg", { width: "0", height: "0", "aria-hidden": "true", style: "position:absolute;width:0;height:0;overflow:hidden" });
   const filter = host.appendChild(make("filter", { id: crispId, x: "0", y: "0", width: "100%", height: "100%", "color-interpolation-filters": "sRGB" }));
@@ -2485,26 +5596,26 @@ function crispPieces(text) {
   if (run) pieces.push(run);
   return pieces;
 }
-function gridOffset(element2, left, top, dpr, zoom = 1) {
-  const x = (left - Number(element2.dataset.snapX || 0) * zoom) * dpr, y = (top - Number(element2.dataset.snapY || 0) * zoom) * dpr;
+function gridOffset(element, left, top, dpr, zoom = 1) {
+  const x = (left - Number(element.dataset.snapX || 0) * zoom) * dpr, y = (top - Number(element.dataset.snapY || 0) * zoom) * dpr;
   return [(Math.round(x) - x) / dpr / zoom, (Math.round(y) - y) / dpr / zoom];
 }
-var moved = (element2, x, y) => {
-  if (Math.abs(x - Number(element2.dataset.snapX || 0)) < 1e-3 && Math.abs(y - Number(element2.dataset.snapY || 0)) < 1e-3) return false;
-  element2.dataset.snapX = String(x);
-  element2.dataset.snapY = String(y);
+var moved = (element, x, y) => {
+  if (Math.abs(x - Number(element.dataset.snapX || 0)) < 1e-3 && Math.abs(y - Number(element.dataset.snapY || 0)) < 1e-3) return false;
+  element.dataset.snapX = String(x);
+  element.dataset.snapY = String(y);
   return true;
 };
 var skip = /* @__PURE__ */ new Set(["SCRIPT", "STYLE", "TEXTAREA", "INPUT", "SELECT", "OPTION", "svg", "CANVAS"]);
 var crispSkippedAttribute = "data-atelier-cv-skipped";
 var crispVisibleEvent = "atelier-crisp-visible";
-function trackContentVisibility(element2) {
-  element2.addEventListener("contentvisibilityautostatechange", (event) => {
+function trackContentVisibility(element) {
+  element.addEventListener("contentvisibilityautostatechange", (event) => {
     const skipped = Boolean(event.skipped);
-    if (skipped) element2.setAttribute(crispSkippedAttribute, "");
-    else if (element2.hasAttribute(crispSkippedAttribute)) {
-      element2.removeAttribute(crispSkippedAttribute);
-      element2.dispatchEvent(new CustomEvent(crispVisibleEvent, { bubbles: true }));
+    if (skipped) element.setAttribute(crispSkippedAttribute, "");
+    else if (element.hasAttribute(crispSkippedAttribute)) {
+      element.removeAttribute(crispSkippedAttribute);
+      element.dispatchEvent(new CustomEvent(crispVisibleEvent, { bubbles: true }));
     }
   });
 }
@@ -2554,14 +5665,14 @@ function observeCrispText(root, selector, preserveNativeText = false) {
   const watchAncestors = () => {
     if (!sizes) return;
     const chain = /* @__PURE__ */ new Set();
-    for (let element2 = host; element2; element2 = element2.parentElement ?? (element2.getRootNode().host || null)) chain.add(element2);
-    for (const element2 of watched) if (!chain.has(element2)) {
-      sizes.unobserve(element2);
-      watched.delete(element2);
+    for (let element = host; element; element = element.parentElement ?? (element.getRootNode().host || null)) chain.add(element);
+    for (const element of watched) if (!chain.has(element)) {
+      sizes.unobserve(element);
+      watched.delete(element);
     }
-    for (const element2 of chain) if (!watched.has(element2)) {
-      sizes.observe(element2);
-      watched.add(element2);
+    for (const element of chain) if (!watched.has(element)) {
+      sizes.observe(element);
+      watched.add(element);
     }
   };
   const targets = () => !selector ? [root] : [...root instanceof Element && root.matches(selector) ? [root] : [], ...root.querySelectorAll(selector)];
@@ -2612,9 +5723,9 @@ function observeCrispText(root, selector, preserveNativeText = false) {
     if (!snapping && !disposed && active2) snapping = window.requestAnimationFrame(snap);
   };
   const relevant = (node) => {
-    const element2 = node instanceof Element ? node : node.parentElement;
-    if (!element2) return false;
-    return !selector || !!element2.closest(selector) || node instanceof Element && !!node.querySelector(selector);
+    const element = node instanceof Element ? node : node.parentElement;
+    if (!element) return false;
+    return !selector || !!element.closest(selector) || node instanceof Element && !!node.querySelector(selector);
   };
   const ingestRecords = (records) => {
     let changed = false;
@@ -2677,9 +5788,9 @@ function observeCrispText(root, selector, preserveNativeText = false) {
       dirtyRoots.clear();
       for (const target of targets()) collectTextUnder(target, nodes);
     } else if (dirtyRoots.size) {
-      const pending2 = [...dirtyRoots];
+      const pending = [...dirtyRoots];
       dirtyRoots.clear();
-      for (const node of pending2) collectTextUnder(node, nodes);
+      for (const node of pending) collectTextUnder(node, nodes);
     }
     if (nodes.length) {
       nodes.forEach(wrap);
@@ -4427,10 +7538,10 @@ var SoundEngine = class {
   }
   flush() {
     this.scheduled = false;
-    const pending2 = this.pending;
+    const pending = this.pending;
     this.pending = void 0;
-    if (!pending2 || !pending2.valid() || !this.allowed()) return;
-    const { request: request2 } = pending2, prefs = this.preferences(), category = prefs.categories[request2.category];
+    if (!pending || !pending.valid() || !this.allowed()) return;
+    const { request: request2 } = pending, prefs = this.preferences(), category = prefs.categories[request2.category];
     if (!prefs.enabled || !category.enabled) return;
     const gain = prefs.volume * category.volume * request2.asset.gain;
     if (!(gain > 0) || !this.transport.ready(request2.asset.id)) return;
@@ -4828,35 +7939,6 @@ function startSounds() {
     transport?.stop();
   }
 }
-var atelierAreas = [
-  { id: "following", label: "\u672C\u5730\u5173\u6CE8" },
-  { id: "viewed", label: "\u5DF2\u770B\u7BA1\u7406" },
-  { id: "video", label: "\u5C4F\u853D\u7BA1\u7406" },
-  { id: "data", label: "\u6570\u636E\u4E0E\u540C\u6B65" },
-  { id: "settings", label: "\u8BBE\u7F6E" }
-];
-var atelierTabs = {
-  following: [],
-  viewed: [],
-  video: [["user", "\u7528\u6237"], ["video", "\u89C6\u9891"], ["comment", "\u8BC4\u8BBA"], ["dynamic", "\u52A8\u6001"], ["live", "\u76F4\u64AD"], ["history", "\u5C4F\u853D\u5386\u53F2"]],
-  data: [["data", "\u5BFC\u5165\u4E0E\u5BFC\u51FA"], ["sync", "PC / Android \u540C\u6B65"]],
-  settings: [["settings", "\u5916\u89C2"], ["interface", "\u754C\u9762"], ["sounds", "\u97F3\u6548"]]
-};
-function areaFor(section) {
-  for (const area of atelierAreas) if (atelierTabs[area.id].some(([id]) => id === section)) return area.id;
-  return section;
-}
-var driver;
-function registerAtelierNavigation(next) {
-  driver = next;
-}
-function openAtelier(section = "following") {
-  driver?.open(section);
-}
-function toggleAtelier(section) {
-  driver?.toggle(section);
-}
-var notifyAtelierDataChanged = () => window.dispatchEvent(new Event("atelier-sync-applied"));
 var atelierPanelId = "bili-atelier-blocker-panel";
 function ensureLunaTheme() {
   ensureAppearance();
@@ -4996,2999 +8078,35 @@ body:has(.bpx-player-container[data-screen=web])>#atelier-launcher,html:is([data
 `);
   (document.head || document.documentElement).appendChild(style);
 }
-var pending = Promise.resolve();
-function atelierDialog(options) {
-  const run = () => new Promise((resolve) => {
-    ensureLunaTheme();
-    const before = document.activeElement;
-    const dialog = document.createElement("dialog");
-    dialog.className = "atelier-dialog xp-window";
-    dialog.setAttribute("data-bili-blocker-ui", "");
-    const caption = document.createElement("header");
-    caption.className = "xp-caption";
-    const heading = document.createElement("h2");
-    heading.id = "atelier-dialog-title";
-    heading.textContent = options.title;
-    const dismiss = document.createElement("button");
-    dismiss.type = "button";
-    dismiss.className = "xp-caption-button";
-    dismiss.dataset.kind = "close";
-    dismiss.setAttribute("aria-label", "\u5173\u95ED");
-    dismiss.title = "\u5173\u95ED";
-    caption.append(heading, dismiss);
-    dialog.setAttribute("aria-labelledby", heading.id);
-    const message = document.createElement("p");
-    message.textContent = options.message;
-    const body = document.createElement("div");
-    body.className = "atelier-dialog-body";
-    body.append(message);
-    let input;
-    if (options.input !== void 0) {
-      input = document.createElement(options.multiline ? "textarea" : "input");
-      input.value = options.input;
-      input.readOnly = !!options.readOnly;
-      input.setAttribute("aria-label", options.title);
-      body.append(input);
-    }
-    const actions = document.createElement("div");
-    actions.className = "atelier-dialog-actions";
-    let settled = false;
-    const cleanupPixels = observeCrispText(dialog);
-    dismiss.addEventListener("click", () => {
-      sound("close");
-      finish(null);
-    });
-    const finish = (result2) => {
-      if (settled) return;
-      settled = true;
-      cleanupPixels();
-      dialog.remove();
-      if (before?.isConnected) before.focus();
-      resolve(result2);
-    };
-    const add = (label, value2, parent = actions) => {
-      const button2 = document.createElement("button");
-      button2.type = "button";
-      button2.className = "atelier-control";
-      button2.textContent = label;
-      button2.addEventListener("click", () => {
-        sound("click");
-        finish(value2());
-      });
-      parent.append(button2);
-      return button2;
-    };
-    if (options.choices) {
-      const choices = document.createElement("div");
-      choices.className = "atelier-dialog-choices";
-      for (const choice of options.choices) add(choice.label, () => choice.value, choices);
-      body.append(choices);
-    } else add(options.confirmLabel || (options.readOnly || options.alert ? "\u5173\u95ED" : "\u786E\u5B9A"), () => input?.value ?? "ok");
-    if (!options.alert && !options.readOnly) add(options.cancelLabel || "\u53D6\u6D88", () => null);
-    dialog.append(caption, body, actions);
-    dialog.addEventListener("cancel", (event) => {
-      event.preventDefault();
-      sound("close");
-      finish(null);
-    });
-    dialog.addEventListener("keydown", (event) => {
-      event.stopPropagation();
-      if (event.key === "Escape") {
-        event.preventDefault();
-        sound("close");
-        finish(null);
-      }
-      if (event.key === "Enter" && event.target === input && !options.multiline) {
-        event.preventDefault();
-        sound("click");
-        finish(input.value);
-      }
-    });
-    document.body.append(dialog);
-    if (typeof dialog.showModal === "function") dialog.showModal();
-    else dialog.setAttribute("open", "");
-    sound("open");
-    (input || dialog.querySelector("button"))?.focus();
-    if (options.readOnly) input?.select();
-  });
-  const result = pending.then(run, run);
-  pending = result;
-  return result;
-}
-async function atelierConfirm(message, title = "\u786E\u8BA4\u64CD\u4F5C") {
-  return await atelierDialog({ title, message }) !== null;
-}
-function atelierAlert(message, title = "\u64CD\u4F5C\u63D0\u793A") {
-  return atelierDialog({ title, message, alert: true });
-}
-function atelierPrompt(message, value2 = "", readOnly = false) {
-  return atelierDialog({ title: readOnly ? "\u5BFC\u51FA\u6570\u636E" : "\u5BFC\u5165\u6570\u636E", message, input: value2, multiline: true, readOnly });
-}
-function openBlockingModal(options) {
-  ensureLunaTheme();
-  const before = document.activeElement;
-  const dialog = document.createElement("dialog");
-  dialog.className = "atelier-dialog atelier-blocking-dialog xp-window";
-  dialog.setAttribute("data-bili-blocker-ui", "");
-  dialog.setAttribute("role", "alertdialog");
-  dialog.setAttribute("aria-modal", "true");
-  dialog.setAttribute("aria-busy", "true");
-  dialog.tabIndex = -1;
-  const caption = document.createElement("header");
-  caption.className = "xp-caption";
-  const heading = document.createElement("h2");
-  heading.id = `atelier-blocking-title-${Math.random().toString(36).slice(2, 8)}`;
-  heading.textContent = options.title;
-  caption.append(heading);
-  dialog.setAttribute("aria-labelledby", heading.id);
-  const body = document.createElement("div");
-  body.className = "atelier-dialog-body";
-  const message = document.createElement("p");
-  message.textContent = options.message;
-  const progress = document.createElement("div");
-  progress.className = "xp-progress atelier-blocking-progress";
-  progress.setAttribute("data-marquee", "");
-  progress.setAttribute("role", "progressbar");
-  progress.setAttribute("aria-label", options.title);
-  progress.append(document.createElement("i"));
-  body.append(message, progress);
-  dialog.append(caption, body);
-  const blockCancel = (event) => {
-    event.preventDefault();
-    event.stopImmediatePropagation();
-  };
-  const blockKey = (event) => {
-    event.preventDefault();
-    event.stopImmediatePropagation();
-  };
-  const blockPointer = (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-  };
-  dialog.addEventListener("cancel", blockCancel);
-  dialog.addEventListener("keydown", blockKey);
-  dialog.addEventListener("pointerdown", blockPointer);
-  dialog.addEventListener("click", blockPointer);
-  window.addEventListener("keydown", blockKey, true);
-  const cleanupPixels = observeCrispText(dialog);
-  (document.body || document.documentElement).append(dialog);
-  if (typeof dialog.showModal === "function") {
-    try {
-      dialog.showModal();
-    } catch {
-      dialog.setAttribute("open", "");
-    }
-  } else {
-    dialog.setAttribute("open", "");
-  }
-  dialog.focus?.();
-  let closed = false;
-  return {
-    update(nextMessage) {
-      if (!closed) message.textContent = nextMessage;
-    },
-    close() {
-      if (closed) return;
-      closed = true;
-      window.removeEventListener("keydown", blockKey, true);
-      dialog.removeEventListener("cancel", blockCancel);
-      dialog.removeEventListener("keydown", blockKey);
-      dialog.removeEventListener("pointerdown", blockPointer);
-      dialog.removeEventListener("click", blockPointer);
-      cleanupPixels();
-      if (typeof dialog.close === "function" && dialog.open) {
-        try {
-          dialog.close();
-        } catch {
-        }
-      }
-      dialog.remove();
-      if (before?.isConnected) before.focus();
-    }
-  };
-}
-function injectPageScript(source) {
-  const script = document.createElement("script");
-  script.textContent = source;
-  script.setAttribute("data-bili-toolkit", "comment-location");
-  (document.documentElement || document.head || document.body).appendChild(script);
-  script.remove();
-}
-var BiliReadError = class extends Error {
-  constructor(message, status = 0) {
-    super(message);
-    this.status = status;
-  }
-  get stopsBatch() {
-    return this.status === 412 || this.status === 429;
-  }
+var atelierAreas = [
+  { id: "following", label: "\u672C\u5730\u5173\u6CE8" },
+  { id: "viewed", label: "\u5DF2\u770B\u7BA1\u7406" },
+  { id: "video", label: "\u5C4F\u853D\u7BA1\u7406" },
+  { id: "data", label: "\u6570\u636E\u4E0E\u540C\u6B65" },
+  { id: "settings", label: "\u8BBE\u7F6E" }
+];
+var atelierTabs = {
+  following: [],
+  viewed: [],
+  video: [["user", "\u7528\u6237"], ["video", "\u89C6\u9891"], ["comment", "\u8BC4\u8BBA"], ["dynamic", "\u52A8\u6001"], ["live", "\u76F4\u64AD"], ["history", "\u5C4F\u853D\u5386\u53F2"]],
+  data: [["data", "\u5BFC\u5165\u4E0E\u5BFC\u51FA"], ["sync", "PC / Android \u540C\u6B65"]],
+  settings: [["settings", "\u5916\u89C2"], ["interface", "\u754C\u9762"], ["sounds", "\u97F3\u6548"], ["cast", "\u6295\u5C4F"]]
 };
-var BiliActionError = class extends Error {
-  constructor(message, code = 0) {
-    super(message);
-    this.code = code;
-  }
-  /** Risk control wants a captcha or a human check: only the page can do that. */
-  get needsVerification() {
-    return [-352, -412, 412, 12015, 12016, 12025].includes(this.code) || /验证|风控|异常/.test(this.message);
-  }
-};
-var api = "api.bilibili.com";
-var nav = "/x/web-interface/nav";
-var card = "/x/web-interface/card";
-var replyReads = ["/x/v2/reply/main", "/x/v2/reply/reply", "/x/v2/reply/report/metadata", "/x/emote/user/panel/web"];
-var followReads = [card, nav, "/x/polymer/web-dynamic/v1/portal", "/x/polymer/web-dynamic/v1/feed/space", "/x/polymer/web-dynamic/v1/feed/all", "/x/relation/followings", ...replyReads];
-var replyWrites = {
-  reply: ["/x/v2/reply/add", "form", "body", 0],
-  "reply-like": ["/x/v2/reply/action", "form", "body", 0],
-  "reply-hate": ["/x/v2/reply/hate", "form", "body", 0],
-  "reply-delete": ["/x/v2/reply/del", "form", "body", 0],
-  "reply-report": ["/x/v2/reply/report", "form", "body", 0],
-  upload: ["/x/dynamic/feed/draw/upload_bfs", "file", "body", 0]
-};
-var feedWrites = {
-  like: ["/x/dynamic/feed/dyn/thumb", "json", "query", 0],
-  follow: ["/x/relation/modify", "form", "body", 0],
-  "follow-tags": ["/x/relation/tags/addUsers", "form", "body", 0],
-  "forward-check": ["/x/dynamic/feed/create/submit_check", "json", "query", 0],
-  forward: ["/x/dynamic/feed/create/dyn", "json", "query", 0],
-  ...replyWrites
-};
-var endpoints = {
-  space: {
-    reads: {
-      [api]: [
-        nav,
-        card,
-        ...replyReads,
-        "/x/relation",
-        "/x/relation/stat",
-        "/x/relation/tags",
-        "/x/relation/tag/user",
-        "/x/relation/followings",
-        "/x/relation/fans",
-        "/x/space/wbi/acc/info",
-        "/x/space/upstat",
-        "/x/space/notice",
-        "/x/space/masterpiece",
-        "/x/space/top/arc",
-        "/x/space/wbi/arc/search",
-        "/x/polymer/web-space/seasons_series_list",
-        "/x/polymer/web-dynamic/v1/feed/space",
-        "/x/polymer/web-dynamic/v1/feed/space/search"
-      ]
-    },
-    writes: {
-      ...feedWrites,
-      watchlater: ["/x/v2/history/toview/add", "form", "body", 0]
-    }
-  },
-  /** Requests with the browser's cookies from any page: local follow checks. */
-  gm: { reads: { [api]: followReads }, writes: {} },
-  /** The drawn 动态 feed on t.bilibili.com. */
-  feed: {
-    // A commenter's card: whether, and how, the viewer follows them, and their groups.
-    reads: {
-      [api]: [...followReads, "/x/relation", "/x/relation/tags", "/x/relation/tag/user"],
-      // 正在直播: whether local follows are live, a batch of UIDs at a time.
-      "api.live.bilibili.com": ["/room/v1/Room/get_status_info_by_uids"]
-    },
-    writes: feedWrites
-  },
-  /** The Luna player pages: video, /list/ and 番剧. */
-  video: {
-    reads: {
-      [api]: [
-        nav,
-        "/x/web-interface/archive/relation",
-        card,
-        "/x/v3/fav/folder/created/list-all",
-        // 相关推荐's publish times, a batch of archives at a time.
-        "/x/v3/fav/resource/infos",
-        // 进度条缩略图雪碧图与时间戳索引。
-        "/x/player/videoshot",
-        "/x/relation",
-        "/x/relation/relations",
-        "/x/relation/tags",
-        "/x/relation/tag/user",
-        ...replyReads,
-        // 番剧: a whole season with its sections and the viewer's 追番 and progress;
-        // its episodes' counts; the 新番时间表 for the next episode.
-        "/pgc/view/web/season",
-        "/pgc/view/web/ep/list",
-        "/pgc/web/timeline"
-      ],
-      // The 高能进度条's counts, read without cookies.
-      "bvc.bilivideo.com": ["/pbp/data"]
-    },
-    writes: {
-      like: ["/x/web-interface/archive/like", "form", "body", 1],
-      coin: ["/x/web-interface/coin/add", "form", "body", 1],
-      triple: ["/x/web-interface/archive/like/triple", "form", "body", 1],
-      fav: ["/x/v3/fav/resource/deal", "form", "body", 0],
-      "fav-folder": ["/x/v3/fav/folder/add", "form", "body", 0],
-      follow: ["/x/relation/modify", "form", "body", 0],
-      "follow-tags": ["/x/relation/tags/addUsers", "form", "body", 0],
-      watchlater: ["/x/v2/history/toview/add", "form", "body", 0],
-      "season-fav": ["/x/v3/fav/season/fav", "form", "body", 0],
-      "season-unfav": ["/x/v3/fav/season/unfav", "form", "body", 0],
-      ...replyWrites,
-      // The 番剧 page sends these with every field in the query string.
-      "pgc-follow-add": ["/pgc/web/follow/add", "form", "query", 0],
-      "pgc-follow-del": ["/pgc/web/follow/del", "form", "query", 0],
-      "pgc-follow-status": ["/pgc/web/follow/status/update", "form", "query", 0],
-      "pgc-triple": ["/pgc/season/episode/like/triple", "form", "query", 0]
-    }
-  },
-  /** The drawn 观看历史 page: what Bilibili's own history page reads and sends. */
-  history: {
-    reads: { [api]: ["/x/web-interface/history/cursor", "/x/web-interface/history/search", "/x/v2/history/shadow"] },
-    writes: {
-      "history-delete": ["/x/v2/history/delete", "form", "body", 0],
-      "history-clear": ["/x/v2/history/clear", "form", "body", 0],
-      "history-pause": ["/x/v2/history/shadow/set", "form", "body", 0],
-      watchlater: ["/x/v2/history/toview/add", "form", "body", 0]
-    }
-  },
-  /** The IE6 header: what Bilibili's own header reads. */
-  header: {
-    reads: {
-      [api]: [
-        nav,
-        "/x/web-interface/dynamic/entrance",
-        "/x/web-interface/suggest",
-        "/x/web-interface/history/cursor",
-        "/x/v2/history/toview/web",
-        "/x/v3/fav/folder/list4navigate",
-        "/x/v3/fav/resource/list4navigate"
-      ],
-      "api.vc.bilibili.com": ["/link_setting/v1/link_setting/get", "/x/im/web/msgfeed/unread", "/session_svr/v1/session_svr/single_unread"]
-    },
-    writes: {}
-  }
-};
-function allowedRead(permissions, value2, message = "\u65E0\u6548\u7684\u53EA\u8BFB\u63A5\u53E3") {
-  let url;
-  try {
-    url = new URL(value2);
-  } catch {
-    throw new BiliReadError(message);
-  }
-  const paths = Object.prototype.hasOwnProperty.call(permissions.reads, url.hostname) ? permissions.reads[url.hostname] : [];
-  if (url.protocol !== "https:" || url.port || url.username || url.password || !paths.includes(url.pathname)) throw new BiliReadError(message);
-  return url.href;
+function areaFor(section) {
+  for (const area of atelierAreas) if (atelierTabs[area.id].some(([id]) => id === section)) return area.id;
+  return section;
 }
-var headerHeightVar = "--atelier-header-h";
-function headerHeight() {
-  const raw = document.documentElement.style.getPropertyValue(headerHeightVar), value2 = parseFloat(raw);
-  return raw && Number.isFinite(value2) && value2 >= 0 ? value2 : 64;
+var driver;
+function registerAtelierNavigation(next) {
+  driver = next;
 }
-function headerScreenHeight() {
-  return headerHeight() * zoomOf(document.body);
+function openAtelier(section = "following") {
+  driver?.open(section);
 }
-var headerBottomCss = `var(${headerHeightVar}, 64px)`;
-var guestNightHint = "\u672A\u767B\u5F55\u65F6 B \u7AD9\u539F\u751F\u754C\u9762\u5237\u65B0\u540E\u4E0D\u4FDD\u7559\u591C\u95F4\u6A21\u5F0F";
-var themeCssPattern = /\/(?:light|dark)((?:_[^/?#]*)?\.css(?:\?[^#]*)?)$/;
-var fallbackMapId = "atelier-bili-theme-map";
-var defaultMinModalMs = 250;
-var defaultTimeoutMs = 4e3;
-var dispatchingThemeChange = 0;
-var inFlight = null;
-var syncStarted = false;
-function biliTheme() {
-  return document.cookie.match(/(?:^|;\s*)theme_style=(dark|light)(?:;|$)/)?.[1] === "dark" ? "dark" : "light";
+function toggleAtelier(section) {
+  driver?.toggle(section);
 }
-var biliLoggedIn = () => /(?:^|;\s*)DedeUserID=\d+/.test(document.cookie);
-var isNightMode = () => appearanceState().dark;
-function delay(ms) {
-  if (ms <= 0) return Promise.resolve();
-  return new Promise((resolve) => {
-    window.setTimeout(resolve, ms);
-  });
-}
-function withTimeout(work, ms) {
-  if (ms <= 0) return work;
-  return new Promise((resolve) => {
-    let settled = false;
-    const finish = (value2) => {
-      if (settled) return;
-      settled = true;
-      window.clearTimeout(timer);
-      resolve(value2);
-    };
-    const timer = window.setTimeout(() => finish(), ms);
-    work.then((value2) => finish(value2), () => finish());
-  });
-}
-function nextPaint() {
-  const raf = typeof requestAnimationFrame === "function" ? requestAnimationFrame : (fn) => window.setTimeout(fn, 0);
-  return new Promise((resolve) => {
-    raf(() => {
-      raf(() => resolve());
-    });
-  });
-}
-function waitStylesheet(link, apply, timeoutMs) {
-  return new Promise((resolve) => {
-    let done = false;
-    const finish = () => {
-      if (done) return;
-      done = true;
-      window.clearTimeout(timer);
-      link.removeEventListener("load", finish);
-      link.removeEventListener("error", finish);
-      resolve();
-    };
-    link.addEventListener("load", finish, { once: true });
-    link.addEventListener("error", finish, { once: true });
-    const timer = window.setTimeout(finish, timeoutMs);
-    apply();
-  });
-}
-function syncStylesheet(theme2, timeoutMs) {
-  const fallbackHref = `//s1.hdslb.com/bfs/seed/jinkela/short/bili-theme/${theme2}_all.css`;
-  const head = document.head || document.documentElement;
-  const existing = document.getElementById("__css-map__");
-  if (existing && existing.tagName === "LINK") {
-    const link = existing;
-    const currentHref = link.getAttribute("href") || link.href || "";
-    if (themeCssPattern.test(currentHref)) {
-      document.getElementById(fallbackMapId)?.remove();
-      const nextHref = currentHref.replace(themeCssPattern, (_, suffix) => `/${theme2}${suffix}`);
-      if (nextHref === currentHref) return Promise.resolve();
-      return waitStylesheet(link, () => {
-        link.href = nextHref;
-      }, timeoutMs);
-    }
-    let extra = document.getElementById(fallbackMapId);
-    if (extra && extra.tagName === "LINK") {
-      const currentExtra = extra.getAttribute("href") || extra.href || "";
-      if (currentExtra.endsWith(`/${theme2}_all.css`)) return Promise.resolve();
-      return waitStylesheet(extra, () => {
-        extra.href = fallbackHref;
-      }, timeoutMs);
-    }
-    extra = Object.assign(document.createElement("link"), { id: fallbackMapId, rel: "stylesheet" });
-    return waitStylesheet(extra, () => {
-      extra.href = fallbackHref;
-      head.append(extra);
-    }, timeoutMs);
-  }
-  if (existing) {
-    let extra = document.getElementById(fallbackMapId);
-    if (extra && extra.tagName === "LINK") {
-      const currentExtra = extra.getAttribute("href") || extra.href || "";
-      if (currentExtra.endsWith(`/${theme2}_all.css`)) return Promise.resolve();
-      return waitStylesheet(extra, () => {
-        extra.href = fallbackHref;
-      }, timeoutMs);
-    }
-    extra = Object.assign(document.createElement("link"), { id: fallbackMapId, rel: "stylesheet" });
-    return waitStylesheet(extra, () => {
-      extra.href = fallbackHref;
-      head.append(extra);
-    }, timeoutMs);
-  }
-  const map = Object.assign(document.createElement("link"), { id: "__css-map__", rel: "stylesheet" });
-  return waitStylesheet(map, () => {
-    map.href = fallbackHref;
-    head.insertBefore(map, head.firstChild);
-  }, timeoutMs);
-}
-function setBiliTheme(theme2, timeoutMs = defaultTimeoutMs) {
-  document.cookie = "theme_style=; path=/; max-age=0";
-  if (typeof location !== "undefined" && location.pathname && location.pathname !== "/") {
-    document.cookie = `theme_style=; path=${location.pathname}; max-age=0`;
-  }
-  document.cookie = `theme_style=${theme2}; domain=.bilibili.com; path=/; max-age=${365 * 86400}`;
-  const sheetReady = syncStylesheet(theme2, timeoutMs);
-  const filter = document.getElementById("__css-map-filter__");
-  if (filter) {
-    const text = (filter.textContent ?? "").trim(), bare = text.replace(/^[/*]+|[*/]+$/g, "");
-    if (theme2 === "dark") filter.textContent = bare;
-    else if (!text.startsWith("/*")) filter.textContent = `/*${bare}*/`;
-  }
-  try {
-    injectPageScript(`(${pageThemeSwitch.toString()})(${JSON.stringify(theme2)});`);
-  } catch {
-  }
-  document.documentElement.classList.toggle("bili_dark", theme2 === "dark");
-  if (document.documentElement.hasAttribute("data-theme")) document.documentElement.setAttribute("data-theme", theme2);
-  if (document.body?.hasAttribute("data-theme")) document.body.setAttribute("data-theme", theme2);
-  dispatchingThemeChange++;
-  try {
-    document.dispatchEvent(new CustomEvent("biliThemeChange", { detail: { theme: theme2 }, bubbles: true, cancelable: true }));
-  } finally {
-    dispatchingThemeChange--;
-  }
-  return sheetReady;
-}
-function switchNightMode(theme2, options = {}) {
-  if (inFlight) return inFlight;
-  const showModal = options.modal !== false;
-  const minDurationMs = options.minDurationMs ?? defaultMinModalMs;
-  const timeoutMs = options.timeoutMs ?? defaultTimeoutMs;
-  const task = (async () => {
-    const modal = showModal ? openBlockingModal({
-      title: "\u6B63\u5728\u5207\u6362\u5916\u89C2",
-      message: theme2 === "dark" ? "\u6B63\u5728\u5207\u6362\u81F3\u591C\u95F4\u6A21\u5F0F\uFF0C\u8BF7\u7A0D\u5019\u2026" : "\u6B63\u5728\u5207\u6362\u81F3\u6D45\u8272\u6A21\u5F0F\uFF0C\u8BF7\u7A0D\u5019\u2026"
-    }) : null;
-    try {
-      saveUiPreferences({ theme: theme2 });
-      const sheetReady = setBiliTheme(theme2, timeoutMs);
-      if (modal) {
-        await withTimeout(
-          Promise.all([sheetReady, waitForAppearanceReady(), nextPaint(), delay(minDurationMs)]),
-          timeoutMs
-        );
-      } else {
-        await withTimeout(sheetReady, timeoutMs);
-      }
-    } finally {
-      if (inFlight === task) inFlight = null;
-      modal?.close();
-    }
-  })();
-  inFlight = task;
-  return task;
-}
-function toggleBiliNight(options = {}) {
-  const next = appearanceState().dark ? "light" : "dark";
-  return switchNightMode(next, { modal: true, ...options });
-}
-function nativeMatches(theme2) {
-  const dark = theme2 === "dark";
-  if (document.documentElement.classList.contains("bili_dark") !== dark) return false;
-  if (biliLoggedIn() && biliTheme() !== theme2) return false;
-  if (!biliLoggedIn() && !dark && biliTheme() === "dark") return false;
-  const map = document.getElementById("__css-map__");
-  const targetPattern = new RegExp(`/${theme2}(?:_[^/?#]*)?\\.css(?:\\?[^#]*)?$`);
-  if (map && map.tagName === "LINK") {
-    const href = map.getAttribute("href") || map.href || "";
-    if (themeCssPattern.test(href)) {
-      if (!targetPattern.test(href)) return false;
-    } else {
-      const extra = document.getElementById(fallbackMapId);
-      const extraHref = extra?.getAttribute("href") || extra?.href || "";
-      if (dark && !targetPattern.test(extraHref)) return false;
-      if (!dark && extra && !targetPattern.test(extraHref)) return false;
-    }
-  } else {
-    const extra = document.getElementById(fallbackMapId);
-    const extraHref = extra?.getAttribute("href") || extra?.href || "";
-    if (dark && !targetPattern.test(extraHref)) return false;
-    if (!dark && extra && !targetPattern.test(extraHref)) return false;
-  }
-  return true;
-}
-function syncExplicitNativeTheme() {
-  if (inFlight) return;
-  const pref = readUiPreferences().theme;
-  if (pref !== "light" && pref !== "dark") return;
-  if (!nativeMatches(pref)) void setBiliTheme(pref);
-}
-function startBiliThemeSync() {
-  if (syncStarted || typeof document === "undefined" || typeof window === "undefined") return;
-  syncStarted = true;
-  syncExplicitNativeTheme();
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", syncExplicitNativeTheme, { once: true });
-  }
-  window.addEventListener(appearanceChanged, (event) => {
-    if (event?.detail?.remote) syncExplicitNativeTheme();
-  });
-  document.addEventListener("biliThemeChange", (event) => {
-    if (dispatchingThemeChange > 0 || inFlight) return;
-    const external = event?.detail?.theme;
-    if (external !== "light" && external !== "dark") return;
-    const pref = readUiPreferences().theme;
-    if ((pref === "light" || pref === "dark") && pref !== external) {
-      saveUiPreferences({ theme: external });
-    }
-  });
-}
-function pageThemeSwitch(theme2) {
-  const app = document.getElementById("app")?.__vue__;
-  if (typeof app?.themeSwitchHandler === "function") app.themeSwitchHandler(theme2);
-}
-var pageModeChanged = "atelier-page-mode-changed";
-var mode = null;
-function registerPageMode(next) {
-  mode = next;
-  window.dispatchEvent(new Event(pageModeChanged));
-}
-var currentPageMode = () => mode;
-var notifyPageModeChanged = () => window.dispatchEvent(new Event(pageModeChanged));
-var strict = /^(?:1[0-9A-Za-z]{9}(?:-[1-9][0-9]*)?|(?:ep|ss)[1-9][0-9]*)$/;
-var isViewedId = (value2) => typeof value2 === "string" && strict.test(value2);
-var withoutBv = (value2) => value2.trim().replace(/^BV/i, "");
-function parseViewedId(value2) {
-  if (typeof value2 !== "string") return null;
-  const id = withoutBv(value2);
-  return strict.test(id) ? id : null;
-}
-function viewedIdFromBvid(bvid, part) {
-  const body = String(bvid ?? "");
-  return parseViewedId(part && Number.isSafeInteger(part) && part > 0 ? `${body}-${part}` : body) ?? "";
-}
-function viewedGroup(value2) {
-  const id = String(value2 ?? "");
-  if (/^(ep|ss)[1-9][0-9]*$/.test(id)) return `${id.slice(0, 2)}${id.slice(-1)}`;
-  if (id.length < 5) return "";
-  if (id.startsWith("ep") || id.startsWith("ss")) return `${id.slice(0, 2)}${id.slice(-1)}`;
-  if (id.length === 10 || id.length > 10 && id.indexOf("-") === 10) return id.charAt(1);
-  return "";
-}
-function parseStoredViewedId(value2) {
-  const id = withoutBv(String(value2 || ""));
-  return id && viewedGroup(id) ? id : null;
-}
-var alphabet = "FcwAPNKTMug3GV5Lj7EJnHpWsx4tb8haYeviqBz6rkCy12mUSDQX9RdoZf";
-function bvidFromAid(aid) {
-  if (!Number.isSafeInteger(aid) || aid <= 0 || aid >= 2 ** 51) return "";
-  let rest = (BigInt(aid) | 1n << 51n) ^ 23442827791579n;
-  const digits = [];
-  for (let i = 0; i < 9; i++) {
-    digits.unshift(alphabet[Number(rest % 58n)]);
-    rest /= 58n;
-  }
-  [digits[0], digits[6]] = [digits[6], digits[0]];
-  [digits[1], digits[4]] = [digits[4], digits[1]];
-  return "BV1" + digits.join("");
-}
-var bvidPattern = /^BV1[0-9A-Za-z]{9}$/i;
-var isBvid = (value2) => typeof value2 === "string" && bvidPattern.test(value2);
-function viewedIdFromHref(href) {
-  if (!href) return "";
-  let url;
-  try {
-    url = new URL(href, location.href);
-  } catch {
-    return "";
-  }
-  const host = url.hostname;
-  if (host === "b23.tv") {
-    const code = url.pathname.split("/")[1];
-    return isBvid(code) ? viewedIdFromBvid(code) : "";
-  }
-  if (!/(^|\.)bilibili\.com$/.test(host)) return "";
-  const [, section, value2 = ""] = url.pathname.split("/");
-  if (section === "video") {
-    if (isBvid(value2)) return viewedIdFromBvid(value2);
-    const av = /^av(\d+)$/i.exec(value2);
-    return av ? viewedIdFromBvid(bvidFromAid(Number(av[1]))) : "";
-  }
-  if (section === "list") {
-    const bvid = url.searchParams.get("bvid");
-    return isBvid(bvid) ? viewedIdFromBvid(bvid) : "";
-  }
-  if (section === "bangumi") {
-    const episode = /^\/bangumi\/play\/((?:ep|ss)[1-9]\d*)\/?$/.exec(url.pathname);
-    return episode ? episode[1] : "";
-  }
-  return "";
-}
-var viewedKey = (id) => `v:${id}`;
-var uidKey = (uid) => `u:${String(uid).trim()}`;
-var nameKey = (name) => `n:${String(name).trim().toLowerCase()}`;
-function validKey(key4) {
-  const value2 = key4.slice(2);
-  if (key4.startsWith("v:")) return isViewedId(value2);
-  if (key4.startsWith("u:")) return /^[1-9][0-9]*$/.test(value2) && Number.isSafeInteger(Number(value2));
-  return key4.startsWith("n:") && value2.length > 0 && value2 === value2.trim().toLowerCase();
-}
-var sameKeys = (a, b) => a.size === b.size && [...a].every((key4) => b.has(key4));
-function groupViewedItems(values) {
-  const groups = {};
-  const seen = /* @__PURE__ */ new Set();
-  for (const value2 of values) {
-    const id = parseStoredViewedId(value2);
-    if (!id || seen.has(id)) {
-      continue;
-    }
-    seen.add(id);
-    const groupId = viewedGroup(id);
-    if (!groups[groupId]) {
-      groups[groupId] = [];
-    }
-    groups[groupId].push(id);
-  }
-  return groups;
-}
-function flattenViewedGroups(groups) {
-  const items = [];
-  const seen = /* @__PURE__ */ new Set();
-  for (const value2 of Object.values(groups)) {
-    if (!Array.isArray(value2)) {
-      continue;
-    }
-    for (const item of value2) {
-      const id = parseStoredViewedId(item);
-      if (!id || seen.has(id)) {
-        continue;
-      }
-      seen.add(id);
-      items.push(id);
-    }
-  }
-  return items;
-}
-function viewedGroupStorageKey(groupId) {
-  return `BiliViewed_${groupId}`;
-}
-function listViewedGroupKeys() {
-  if (typeof GM_listValues !== "function") {
-    return [];
-  }
-  return GM_listValues().filter((key4) => String(key4).startsWith("BiliViewed_"));
-}
-function readViewedGroup(groupId, fallback2 = null) {
-  return GM_getValue(viewedGroupStorageKey(groupId), fallback2);
-}
-var journal;
-var keysOf = (values) => new Set((Array.isArray(values) ? values : []).map(String).filter(isViewedId).map(viewedKey));
-function writeViewedGroup(groupId, values) {
-  journal?.(keysOf(readViewedGroup(groupId, [])), keysOf(values));
-  GM_setValue(viewedGroupStorageKey(groupId), values);
-}
-function putGroups(groups, mode2) {
-  if (mode2 === "overwrite") for (const key4 of listViewedGroupKeys()) GM_deleteValue(key4);
-  for (const [groupId, values] of Object.entries(groups)) GM_setValue(viewedGroupStorageKey(groupId), values);
-}
-function readViewedStorage() {
-  const groups = {};
-  for (const key4 of listViewedGroupKeys()) {
-    const groupId = String(key4).slice("BiliViewed_".length);
-    groups[groupId] = flattenViewedGroups({ [groupId]: readViewedGroup(groupId, []) });
-  }
-  return { items: flattenViewedGroups(groups), groups };
-}
-function writeViewedStorage(snapshot, mode2) {
-  const incomingItems = snapshot.items?.length ? snapshot.items : snapshot.groups ? flattenViewedGroups(snapshot.groups) : [];
-  const currentItems = mode2 === "append" ? readViewedStorage().items : [];
-  const groups = groupViewedItems(currentItems.concat(incomingItems));
-  journal?.(keysOf(readViewedStorage().items), keysOf(flattenViewedGroups(groups)));
-  putGroups(groups, mode2);
-  return { items: flattenViewedGroups(groups), groups };
-}
-var viewedSyncStore = {
-  keys: () => keysOf(readViewedStorage().items),
-  applySync(desired) {
-    const wanted = new Set([...desired].filter((key4) => key4.startsWith("v:")));
-    if (sameKeys(wanted, viewedSyncStore.keys())) return false;
-    const unsyncable = readViewedStorage().items.filter((id) => !isViewedId(id));
-    putGroups(groupViewedItems([...unsyncable, ...[...wanted].map((key4) => key4.slice(2))]), "overwrite");
-    return true;
-  },
-  setJournal(next) {
-    journal = next;
-  }
-};
-function isLegacyViewedExport(value2) {
-  return !!value2 && typeof value2 === "object" && Object.keys(value2).some((key4) => key4.startsWith("BiliViewed_"));
-}
-function normalizeLegacyViewedExport(value2) {
-  const groups = {};
-  for (const [key4, items] of Object.entries(value2)) {
-    if (!key4.startsWith("BiliViewed_") || !Array.isArray(items)) {
-      continue;
-    }
-    const groupId = key4.slice("BiliViewed_".length);
-    groups[groupId] = flattenViewedGroups({ [groupId]: items });
-  }
-  return { items: flattenViewedGroups(groups), groups };
-}
-function element(tag, className = "", text = "") {
-  const node = document.createElement(tag);
-  node.className = className;
-  node.textContent = text;
-  return node;
-}
-function icon(src, size = 28) {
-  const image2 = element("img");
-  image2.alt = "";
-  image2.width = image2.height = size;
-  return bindSkinIcon(image2, src);
-}
-function button(text, action, className = "luna-button") {
-  const node = element("button", className, text);
-  node.type = "button";
-  node.addEventListener("click", () => {
-    sound("click");
-    action();
-  });
-  return node;
-}
-function downloadJson(value2, fileName) {
-  const url = URL.createObjectURL(new Blob([JSON.stringify(value2, null, 2)], { type: "application/json;charset=utf-8" }));
-  const link = element("a");
-  link.href = url;
-  link.download = fileName;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1e3);
-}
-var historyChangedEvent = "bili-atelier-block-history-changed";
-var historyStorageKey = "BiliAtelier_BlockHistory";
-var historyLimit = 200;
-function summarizeBlockedItem(item) {
-  return item.title || item.content || item.liveTitle || item.name || item.bv || item.roomId || item.partition || "\u672A\u77E5\u5185\u5BB9";
-}
-function detailBlockedItem(item) {
-  const parts2 = [];
-  if (item.name) {
-    parts2.push(`\u7528\u6237\uFF1A${item.name}`);
-  }
-  if (item.uid !== void 0) {
-    parts2.push(`UID\uFF1A${item.uid}`);
-  }
-  if (item.bv) {
-    parts2.push(`BV\uFF1A${item.bv}`);
-  }
-  if (item.roomId) {
-    parts2.push(`\u76F4\u64AD\u95F4\uFF1A${item.roomId}`);
-  }
-  return parts2.join(" / ");
-}
-function readBlockHistory() {
-  const value2 = GM_getValue(historyStorageKey, []);
-  if (!Array.isArray(value2)) {
-    return [];
-  }
-  return value2.filter((entry) => entry && typeof entry === "object" && typeof entry.id === "string").slice(0, historyLimit);
-}
-function writeBlockHistory(history) {
-  GM_setValue(historyStorageKey, history.slice(0, historyLimit));
-}
-function notifyBlockHistoryChanged() {
-  document.dispatchEvent(new CustomEvent(historyChangedEvent));
-}
-function decisionRuleReferences(decision) {
-  if (decision.linkedRules?.length) {
-    return decision.linkedRules;
-  }
-  if (decision.ruleKey && decision.ruleValue !== void 0) {
-    return [{ key: decision.ruleKey, value: decision.ruleValue }];
-  }
-  return [];
-}
-function ruleIdentity(rules) {
-  return rules.map((rule) => `${rule.key}=${String(rule.value)}`).sort().join("&");
-}
-function createHistoryId(item, decision) {
-  const identity = ruleIdentity(decisionRuleReferences(decision));
-  if (identity) {
-    return [item.kind, identity].join("|");
-  }
-  return [
-    item.kind,
-    decision.ruleKey || decision.type,
-    String(decision.ruleValue ?? decision.matching)
-  ].join("|");
-}
-function entryRuleReferences(entry) {
-  if (entry.linkedRules?.length) {
-    return entry.linkedRules;
-  }
-  if (entry.ruleKey && entry.ruleValue !== void 0) {
-    return [{ key: entry.ruleKey, value: entry.ruleValue }];
-  }
-  return [];
-}
-function entryMatchesRule(entry, ruleKey, normalizedValue) {
-  return entryRuleReferences(entry).some((rule) => {
-    return rule.key === ruleKey && String(rule.value) === normalizedValue;
-  });
-}
-function isDuplicateHistoryEntry(entry, kind, id, rules) {
-  if (entry.id === id) {
-    return true;
-  }
-  if (entry.kind !== kind || rules.length === 0) {
-    return false;
-  }
-  const existingRules = entryRuleReferences(entry);
-  return existingRules.some((existingRule) => {
-    return rules.some((rule) => existingRule.key === rule.key && String(existingRule.value) === String(rule.value));
-  });
-}
-function recordBlockHistory(item, decision) {
-  const id = createHistoryId(item, decision);
-  const history = readBlockHistory();
-  const rules = decisionRuleReferences(decision);
-  if (history.some((entry2) => isDuplicateHistoryEntry(entry2, item.kind, id, rules))) {
-    return;
-  }
-  const entry = {
-    id,
-    timestamp: Date.now(),
-    kind: item.kind,
-    type: decision.type,
-    matching: decision.matching,
-    ruleKey: decision.ruleKey,
-    ruleValue: decision.ruleValue,
-    linkedRules: decision.linkedRules,
-    uid: item.uid,
-    name: item.name,
-    title: item.title?.slice(0, 160),
-    content: item.content?.slice(0, 220),
-    bv: item.bv,
-    liveTitle: item.liveTitle?.slice(0, 160),
-    roomId: item.roomId,
-    partition: item.partition,
-    summary: summarizeBlockedItem(item).slice(0, 140),
-    detail: detailBlockedItem(item),
-    url: location.href
-  };
-  writeBlockHistory([entry, ...history]);
-  notifyBlockHistoryChanged();
-}
-function removeHistoryByRules(rules) {
-  writeBlockHistory(readBlockHistory().filter((entry) => {
-    return !rules.some((rule) => entryMatchesRule(entry, rule.key, String(rule.value)));
-  }));
-}
-var lunaHeaderAttribute = "data-luna-header";
-var on = `html[${lunaHeaderAttribute}]`;
-var lunaHeaderHideCss = `
-${on} :is(#biliMainHeader,#bili-header-container){height:var(${headerHeightVar},88px)!important;min-height:0!important}
-${on} :is(#biliMainHeader,#bili-header-container) .bili-header{visibility:hidden!important}
-`;
-function prepareLunaHeader() {
-  document.documentElement.setAttribute(lunaHeaderAttribute, "");
-  if (document.getElementById("atelier-header-hide")) return;
-  const style = document.createElement("style");
-  style.id = "atelier-header-hide";
-  style.textContent = lunaHeaderHideCss;
-  (document.head || document.documentElement).append(style);
-}
-  },
-  "./core-core-config.js"(require, module, exports) {
-var __defProp = Object.defineProperty;
-var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-var __getOwnPropNames = Object.getOwnPropertyNames;
-var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __export = (target, all) => {
-  for (var name in all)
-    __defProp(target, name, { get: all[name], enumerable: true });
-};
-var __copyProps = (to, from, except, desc) => {
-  if (from && typeof from === "object" || typeof from === "function") {
-    for (let key of __getOwnPropNames(from))
-      if (!__hasOwnProp.call(to, key) && key !== except)
-        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
-  }
-  return to;
-};
-var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
-var stdin_exports = {};
-__export(stdin_exports, {
-  blockedVisibilityChangedEvent: () => blockedVisibilityChangedEvent,
-  closeMenu: () => closeMenu,
-  concealCss: () => concealCss,
-  concealedElements: () => concealedElements,
-  config: () => config,
-  debugLog: () => debugLog,
-  ensurePageControls: () => ensurePageControls,
-  forgetDetached: () => forgetDetached,
-  hideElement: () => hideElement,
-  hideRawElement: () => hideRawElement,
-  isHiddenElement: () => isHiddenElement,
-  isShowingBlocked: () => isShowingBlocked,
-  isViewedVideo: () => isViewedVideo,
-  openMenu: () => openMenu,
-  placeVideoUpAction: () => placeVideoUpAction,
-  restoreElement: () => restoreElement,
-  setViewedVideo: () => setViewedVideo,
-  setViewedVideos: () => setViewedVideos,
-  styleAtelierAction: () => styleAtelierAction,
-  toggleBlockedVisibility: () => toggleBlockedVisibility,
-  toggleViewedVideo: () => toggleViewedVideo,
-  viewedLookup: () => viewedLookup,
-  viewedMarksChanged: () => viewedMarksChanged,
-  warnLog: () => warnLog
-});
-module.exports = __toCommonJS(stdin_exports);
-var import_chunk_2DEKNVLQ = require("./core-core-bili-endpoints.js");
-var config = {
-  viewedMarker: {
-    enabled: true
-  },
-  commentLocation: {
-    enabled: true,
-    videoPageHeaderGate: true,
-    videoPageHeaderGateTimeoutMs: 3e3
-  },
-  blocker: {
-    enabled: true
-  },
-  debug: false
-};
-function debugLog(...args) {
-  if (config.debug) {
-    console.debug("[BiliToolkit]", ...args);
-  }
-}
-function warnLog(...args) {
-  console.warn("[BiliToolkit]", ...args);
-}
-var viewedMarksChanged = "atelier-viewed-marks-changed";
-var groupOf = (id) => (0, import_chunk_2DEKNVLQ.isViewedId)(id) ? (0, import_chunk_2DEKNVLQ.viewedGroup)(id) : "";
-function viewedLookup() {
-  const groups = /* @__PURE__ */ new Map();
-  return (id) => {
-    const group = groupOf(id);
-    if (!group) return false;
-    let set = groups.get(group);
-    if (!set) {
-      const values = (0, import_chunk_2DEKNVLQ.readViewedGroup)(group, []);
-      set = new Set(Array.isArray(values) ? values.map(String) : []);
-      groups.set(group, set);
-    }
-    return set.has(id);
-  };
-}
-var isViewedVideo = (id) => viewedLookup()(id);
-function setViewedVideos(ids, viewed) {
-  const byGroup = /* @__PURE__ */ new Map();
-  const seen = /* @__PURE__ */ new Set();
-  for (const id of ids) {
-    if (seen.has(id)) continue;
-    const group = groupOf(id);
-    if (!group) continue;
-    seen.add(id);
-    let list = byGroup.get(group);
-    if (!list) {
-      list = [];
-      byGroup.set(group, list);
-    }
-    list.push(id);
-  }
-  const changedIds = [];
-  for (const [group, groupIds] of byGroup) {
-    const stored = (0, import_chunk_2DEKNVLQ.readViewedGroup)(group, null), values = Array.isArray(stored) ? stored.map(String) : [];
-    const present = new Set(values);
-    if (viewed) {
-      const added = groupIds.filter((id) => !present.has(id));
-      if (!added.length) continue;
-      (0, import_chunk_2DEKNVLQ.writeViewedGroup)(group, [...added.slice().reverse(), ...values]);
-      changedIds.push(...added);
-    } else {
-      const removed = groupIds.filter((id) => present.has(id));
-      if (!removed.length) continue;
-      const drop = new Set(removed);
-      (0, import_chunk_2DEKNVLQ.writeViewedGroup)(group, values.filter((value) => !drop.has(value)));
-      changedIds.push(...removed);
-    }
-  }
-  if (!changedIds.length) return 0;
-  window.dispatchEvent(new CustomEvent(viewedMarksChanged, { detail: { ids: changedIds, viewed } }));
-  return changedIds.length;
-}
-function setViewedVideo(id, viewed) {
-  const group = groupOf(id);
-  if (!group) return false;
-  const stored = (0, import_chunk_2DEKNVLQ.readViewedGroup)(group, null), values = Array.isArray(stored) ? stored.map(String) : [];
-  const present = values.includes(id);
-  if (present === viewed) return false;
-  (0, import_chunk_2DEKNVLQ.writeViewedGroup)(group, viewed ? [id, ...values] : values.filter((value) => value !== id));
-  window.dispatchEvent(new CustomEvent(viewedMarksChanged, { detail: { id, viewed } }));
-  return true;
-}
-function toggleViewedVideo(id) {
-  const viewed = !isViewedVideo(id), changed = setViewedVideo(id, viewed);
-  (0, import_chunk_2DEKNVLQ.showInfoLog)((viewed ? "\u5DF2\u6807\u8BB0\u5DF2\u770B\uFF1A" : "\u5DF2\u6807\u8BB0\u672A\u770B\uFF1A") + id, "success");
-  (0, import_chunk_2DEKNVLQ.sound)("click");
-  return viewed;
-}
-var clearMenuEvents;
-var openMenuHost = null;
-var openMenuAnchor = null;
-function closeMenu() {
-  clearMenuEvents?.();
-  clearMenuEvents = void 0;
-  openMenuHost?.remove();
-  openMenuHost = null;
-  openMenuAnchor?.removeAttribute("data-menu-open");
-  openMenuAnchor?.setAttribute("aria-expanded", "false");
-  openMenuAnchor = null;
-}
-function swallowClick(target) {
-  const swallow = (event) => {
-    event.stopImmediatePropagation();
-    event.preventDefault();
-    done();
-  };
-  const done = () => {
-    target.removeEventListener("click", swallow, true);
-    window.clearTimeout(timer);
-  };
-  target.addEventListener("click", swallow, true);
-  const timer = window.setTimeout(done, 600);
-}
-function openMenu(items, at) {
-  closeMenu();
-  (0, import_chunk_2DEKNVLQ.ensureLunaTheme)();
-  const anchor = at instanceof HTMLElement ? at : null;
-  if (anchor) {
-    openMenuAnchor = anchor;
-    anchor.setAttribute("data-menu-open", "");
-    anchor.setAttribute("aria-expanded", "true");
-  }
-  const host = (0, import_chunk_2DEKNVLQ.element)("div", "vl-menu-host");
-  host.setAttribute("data-bili-blocker-ui", "true");
-  const menu = host.appendChild((0, import_chunk_2DEKNVLQ.element)("div", "xp-menu vl-menu"));
-  menu.setAttribute("role", "menu");
-  const buttons = [];
-  for (const item of items) {
-    if (item === "separator") {
-      menu.append((0, import_chunk_2DEKNVLQ.element)("div", "xp-menu-separator"));
-      continue;
-    }
-    const button = menu.appendChild((0, import_chunk_2DEKNVLQ.element)("button", "xp-menu-item"));
-    button.type = "button";
-    button.setAttribute("role", item.checked === void 0 ? "menuitem" : item.radio ? "menuitemradio" : "menuitemcheckbox");
-    if (item.checked !== void 0) button.setAttribute("aria-checked", String(item.checked));
-    button.append((0, import_chunk_2DEKNVLQ.element)("span", "vl-menu-check", item.checked ? item.radio ? "\u2022" : "\u2713" : ""), (0, import_chunk_2DEKNVLQ.element)("span", item.bold ? "vl-menu-default" : "", item.label));
-    button.disabled = !!item.disabled;
-    if (item.title) button.title = item.title;
-    button.addEventListener("click", () => {
-      closeMenu();
-      (0, import_chunk_2DEKNVLQ.sound)("click");
-      item.action?.();
-    });
-    buttons.push(button);
-  }
-  (document.fullscreenElement ?? document.body).append(host);
-  openMenuHost = host;
-  const releasePixels = (0, import_chunk_2DEKNVLQ.observeCrispText)(menu);
-  const rect = anchor?.getBoundingClientRect(), point = rect ? { x: rect.left, y: rect.bottom } : at;
-  const width = (0, import_chunk_2DEKNVLQ.screenWidth)(menu), height = (0, import_chunk_2DEKNVLQ.screenHeight)(menu);
-  const across = document.documentElement.clientWidth || innerWidth, down = document.documentElement.clientHeight || innerHeight;
-  (0, import_chunk_2DEKNVLQ.placeFixed)(menu, { left: Math.max(2, Math.min(point.x, across - width - 2)), top: point.y + height > down - 2 ? Math.max(2, (rect ? rect.top : point.y) - height) : point.y });
-  (0, import_chunk_2DEKNVLQ.sound)("menu");
-  const close = (event) => {
-    if (event.type === "pointerdown" && host.contains(event.target)) return;
-    if (event.type === "pointerdown" && anchor?.contains(event.target)) swallowClick(anchor);
-    closeMenu();
-  };
-  const key = (event) => {
-    if (event.key === "Escape") {
-      event.preventDefault();
-      closeMenu();
-    }
-    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-      event.preventDefault();
-      const live = buttons.filter((button) => !button.disabled), index = live.indexOf(document.activeElement);
-      live[(index + (event.key === "ArrowUp" ? -1 : 1) + live.length) % live.length]?.focus();
-    }
-  };
-  const stop = () => {
-    releasePixels();
-    document.removeEventListener("pointerdown", close, true);
-    window.removeEventListener("scroll", close, true);
-    window.removeEventListener("resize", close);
-    document.removeEventListener("keydown", key, true);
-  };
-  clearMenuEvents = stop;
-  window.setTimeout(() => {
-    if (openMenuHost !== host) return;
-    document.addEventListener("pointerdown", close, true);
-    window.addEventListener("scroll", close, true);
-    window.addEventListener("resize", close);
-    document.addEventListener("keydown", key, true);
-  }, 0);
-  buttons.find((button) => !button.disabled)?.focus({ preventScroll: true });
-}
-var roots = /* @__PURE__ */ new WeakSet();
-var WeakRefCtor = globalThis.WeakRef;
-var shadowStyles = /* @__PURE__ */ new Set();
-var listening = false;
-function syncShadowStyles() {
-  const css = (0, import_chunk_2DEKNVLQ.currentControlCss)();
-  for (const ref of shadowStyles) {
-    const style = ref.deref();
-    if (!style) {
-      shadowStyles.delete(ref);
-      continue;
-    }
-    if (style.textContent !== css) style.textContent = css;
-  }
-}
-function ensurePageControls(root = document) {
-  (0, import_chunk_2DEKNVLQ.ensureLunaTheme)();
-  if (!listening) {
-    listening = true;
-    window.addEventListener(import_chunk_2DEKNVLQ.skinDriverChanged, syncShadowStyles);
-  }
-  if (root instanceof ShadowRoot && !root.querySelector("style[data-atelier-page-controls]")) {
-    const style = document.createElement("style");
-    style.setAttribute("data-atelier-page-controls", "");
-    style.textContent = (0, import_chunk_2DEKNVLQ.currentControlCss)();
-    root.append(style);
-    shadowStyles.add(WeakRefCtor ? new WeakRefCtor(style) : { deref: () => style });
-  }
-  if (roots.has(root)) return;
-  roots.add(root);
-  (0, import_chunk_2DEKNVLQ.observeCrispText)(root instanceof Document ? root.documentElement : root, ".atelier-control");
-}
-function styleAtelierAction(button) {
-  button.classList.add("atelier-control");
-  const root = button.getRootNode();
-  ensurePageControls(root instanceof ShadowRoot ? root : document);
-}
-function placeVideoUpAction(root, button, kind) {
-  const container = root instanceof HTMLElement ? root : root instanceof ShadowRoot ? root.host : null;
-  if (!container?.matches(".up-panel-container")) return false;
-  const message = root.querySelector('.message,a[href*="message.bilibili.com"]');
-  if (!message) return false;
-  const block = root.querySelector(".bili-blocker-profile-action");
-  const anchor = kind === "follow" && block?.parentElement === message.parentElement && message.nextElementSibling === block ? block : message;
-  if (anchor.nextElementSibling !== button) anchor.insertAdjacentElement("afterend", button);
-  button.style.margin = "0 0 0 8px";
-  button.style.flex = "0 0 auto";
-  if (kind === "block") {
-    const follow = root.querySelector(".atelier-local-follow-action");
-    if (follow && button.nextElementSibling !== follow) button.insertAdjacentElement("afterend", follow);
-  }
-  return true;
-}
-var showingBlocked = false;
-var blockedVisibilityChangedEvent = "atelier-blocked-visibility-changed";
-function isShowingBlocked() {
-  return showingBlocked;
-}
-function toggleBlockedVisibility() {
-  showingBlocked = !showingBlocked;
-  document.documentElement.toggleAttribute("data-atelier-show-blocked", showingBlocked);
-  for (const el of hiddenElements) {
-    if (el.isConnected) applyBlockedVisibility(el);
-    else hiddenElements.delete(el);
-  }
-  window.dispatchEvent(new Event(blockedVisibilityChangedEvent));
-}
-var hiddenAttribute = "data-bili-blocker-hidden";
-var previousDisplayAttribute = "data-bili-blocker-previous-display";
-var previousDisplayPriorityAttribute = "data-bili-blocker-previous-display-priority";
-var hiddenElements = /* @__PURE__ */ new Set();
-var concealCss = `[${hiddenAttribute}="true"]:not([data-bili-blocker-revealed]){display:none!important}
-[data-bili-blocker-revealed]{outline:1px dashed #a33024;outline-offset:-1px}`;
-var isHiddenElement = (el) => el.getAttribute(hiddenAttribute) === "true";
-var concealedElements = () => hiddenElements;
-function forgetDetached() {
-  for (const el of hiddenElements) if (!el.isConnected) hiddenElements.delete(el);
-}
-function hideRawElement(el, decision) {
-  const newlyHidden = el.getAttribute(hiddenAttribute) !== "true";
-  if (newlyHidden) {
-    el.setAttribute(previousDisplayAttribute, el.style.getPropertyValue("display") || "");
-    el.setAttribute(previousDisplayPriorityAttribute, el.style.getPropertyPriority("display") || "");
-  }
-  el.setAttribute(hiddenAttribute, "true");
-  hiddenElements.add(el);
-  applyBlockedVisibility(el);
-  el.title = `Bili Atelier \u5DF2\u5C4F\u853D\uFF1A${decision.type} ${decision.matching}`;
-  return newlyHidden;
-}
-function applyBlockedVisibility(el) {
-  el.toggleAttribute("data-bili-blocker-revealed", isShowingBlocked());
-  if (isShowingBlocked()) {
-    el.style.removeProperty("display");
-    const previous = el.getAttribute(previousDisplayAttribute);
-    if (previous) el.style.setProperty("display", previous, el.getAttribute(previousDisplayPriorityAttribute) || "");
-  } else el.style.setProperty("display", "none", "important");
-}
-function hideElement(item, decision) {
-  const newlyHidden = hideRawElement(item.el, decision);
-  if (newlyHidden && decision.ruleKey) {
-    (0, import_chunk_2DEKNVLQ.recordBlockHistory)(item, decision);
-  }
-  debugLog("blocked", item.kind, decision, item);
-}
-function restoreElement(item) {
-  const el = item.el;
-  if (el.getAttribute(hiddenAttribute) !== "true") {
-    return;
-  }
-  const previousDisplay = el.getAttribute(previousDisplayAttribute) || "";
-  const previousDisplayPriority = el.getAttribute(previousDisplayPriorityAttribute) || "";
-  el.removeAttribute(hiddenAttribute);
-  hiddenElements.delete(el);
-  el.removeAttribute("data-bili-blocker-revealed");
-  el.removeAttribute(previousDisplayAttribute);
-  el.removeAttribute(previousDisplayPriorityAttribute);
-  el.style.removeProperty("display");
-  if (previousDisplay) {
-    el.style.setProperty("display", previousDisplay, previousDisplayPriority);
-  }
-}
-  },
-  "./core-core-data-package.js"(require, module, exports) {
-var __defProp = Object.defineProperty;
-var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-var __getOwnPropNames = Object.getOwnPropertyNames;
-var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __export = (target, all) => {
-  for (var name in all)
-    __defProp(target, name, { get: all[name], enumerable: true });
-};
-var __copyProps = (to, from, except, desc) => {
-  if (from && typeof from === "object" || typeof from === "function") {
-    for (let key of __getOwnPropNames(from))
-      if (!__hasOwnProp.call(to, key) && key !== except)
-        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
-  }
-  return to;
-};
-var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
-var stdin_exports = {};
-__export(stdin_exports, {
-  DEFAULT_PULL_INTERVAL_MINUTES: () => DEFAULT_PULL_INTERVAL_MINUTES,
-  PULL_INTERVAL_OPTIONS: () => PULL_INTERVAL_OPTIONS,
-  applyBackupSnapshotToPc: () => applyBackupSnapshotToPc,
-  backupSchema: () => backupSchema,
-  buildPcBackupSnapshot: () => buildPcBackupSnapshot,
-  createCloudBackupNow: () => createCloudBackupNow,
-  downloadBackup: () => downloadBackup,
-  downloadCloudBackup: () => downloadCloudBackup,
-  downloadFullLocalBackup: () => downloadFullLocalBackup,
-  downloadLocalFollowBackup: () => downloadLocalFollowBackup,
-  exportAtelierDataPackage: () => exportAtelierDataPackage,
-  exportViewedDataPackage: () => exportViewedDataPackage,
-  fetchCloudBackups: () => fetchCloudBackups,
-  getConfig: () => getConfig,
-  getPullIntervalMinutes: () => getPullIntervalMinutes,
-  importAtelierDataInput: () => importAtelierDataInput,
-  parseBackupSnapshot: () => parseBackupSnapshot,
-  parseConfig: () => parseConfig,
-  paused: () => paused,
-  restoreFromCloudBackup: () => restoreFromCloudBackup,
-  saveConfig: () => saveConfig,
-  setPaused: () => setPaused,
-  setPullIntervalMinutes: () => setPullIntervalMinutes,
-  startSync: () => startSync,
-  status: () => status,
-  syncAlertEvent: () => syncAlertEvent,
-  synchronize: () => synchronize,
-  testConnection: () => testConnection
-});
-module.exports = __toCommonJS(stdin_exports);
-var import_chunk_ANJWU6BZ = require("./core-blocker-content-editor.js");
-var import_chunk_2DEKNVLQ = require("./core-core-bili-endpoints.js");
-var backupSchema = "bili-atelier-backup";
-var backupVersion = 1;
-var DAILY_BACKUP_RETENTION = 30;
-var MANUAL_BACKUP_RETENTION = 10;
-var backupFilePattern = /^(pc|android)-(?:(\d{4}-\d{2}-\d{2})|(manual|pre-restore)-(\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}Z)-[0-9a-f]{8})\.json$/;
-function parseBackupFilename(name) {
-  const m = backupFilePattern.exec(name);
-  if (!m) return null;
-  const platform = m[1];
-  if (m[2]) return { platform, kind: "daily", stamp: m[2] };
-  return { platform, kind: m[3], stamp: m[4] };
-}
-function formatUtcDate(date = /* @__PURE__ */ new Date()) {
-  return date.toISOString().slice(0, 10);
-}
-function formatBackupFilename(platform, kind, now = /* @__PURE__ */ new Date(), randomHex) {
-  if (kind === "daily") return `${platform}-${formatUtcDate(now)}.json`;
-  const stamp = now.toISOString().slice(0, 19).replace(/:/g, "-") + "Z";
-  const suffix = (randomHex || crypto.randomUUID().replace(/-/g, "").slice(0, 8)).toLowerCase();
-  return `${platform}-${kind}-${stamp}-${suffix}.json`;
-}
-function canonicalJson(value) {
-  if (value === null || typeof value !== "object") return JSON.stringify(value);
-  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`;
-  const keys = Object.keys(value).filter((k) => value[k] !== void 0).sort();
-  return `{${keys.map((k) => `${JSON.stringify(k)}:${canonicalJson(value[k])}`).join(",")}}`;
-}
-async function sha256Hex(text) {
-  const bytes = new TextEncoder().encode(text);
-  const digest = await crypto.subtle.digest("SHA-256", bytes);
-  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
-}
-function readPcPreferences() {
-  if (typeof GM_getValue !== "function") return {};
-  const prefs = {};
-  const ui = GM_getValue("BiliAtelier_UI", null);
-  if (ui && typeof ui === "object" && !Array.isArray(ui)) prefs.ui = ui;
-  const iface = GM_getValue("BiliAtelier_Interface", null);
-  if (iface && typeof iface === "object" && !Array.isArray(iface)) prefs.interface = iface;
-  const sounds = GM_getValue("AtelierSounds_preferences", null);
-  if (sounds && typeof sounds === "object" && !Array.isArray(sounds)) prefs.sounds = sounds;
-  const videoLuna = GM_getValue("BiliAtelier_VideoLuna", null);
-  if (videoLuna && typeof videoLuna === "object" && typeof videoLuna.enabled === "boolean") prefs.videoLuna = videoLuna.enabled;
-  const videoCover = GM_getValue("BiliAtelier_VideoCover", null);
-  if (videoCover && typeof videoCover === "object" && typeof videoCover.enabled === "boolean") prefs.videoCover = videoCover.enabled;
-  const videoInfoRight = GM_getValue("BiliAtelier_VideoInfoRight", null);
-  if (videoInfoRight && typeof videoInfoRight === "object" && typeof videoInfoRight.enabled === "boolean") prefs.videoInfoRight = videoInfoRight.enabled;
-  const spaceLuna = GM_getValue("BiliAtelier_SpaceLuna", null);
-  if (typeof spaceLuna === "boolean") prefs.spaceLuna = spaceLuna;
-  const spaceView = GM_getValue("BiliAtelier_SpaceUploadView", null);
-  if (spaceView === "grid" || spaceView === "list") prefs.spaceUploadView = spaceView;
-  const spaceCols = GM_getValue("BiliAtelier_SpaceMaxCols", null);
-  if (typeof spaceCols === "number" && Number.isInteger(spaceCols) && spaceCols >= 2 && spaceCols <= 8) prefs.spaceMaxCols = spaceCols;
-  const historyLuna = GM_getValue("BiliAtelier_HistoryLuna", null);
-  if (historyLuna && typeof historyLuna === "object" && typeof historyLuna.enabled === "boolean") prefs.historyLuna = historyLuna.enabled;
-  const pixelScale = GM_getValue("BiliAtelier_PixelScale", null);
-  if (pixelScale && typeof pixelScale === "object" && !Array.isArray(pixelScale)) prefs.pixelScale = pixelScale;
-  const pullInterval = GM_getValue("AtelierSync_pullIntervalMinutes", null);
-  if (typeof pullInterval === "number" && Number.isInteger(pullInterval) && pullInterval >= 1 && pullInterval <= 1440) {
-    prefs.syncPullIntervalMinutes = pullInterval;
-  }
-  return prefs;
-}
-function applyPcPreferences(prefs) {
-  if (!prefs || typeof GM_setValue !== "function") return;
-  const emit = (name) => {
-    try {
-      window.dispatchEvent(new Event(name));
-    } catch {
-    }
-  };
-  if (prefs.ui && typeof prefs.ui === "object" && !Array.isArray(prefs.ui)) {
-    GM_setValue("BiliAtelier_UI", prefs.ui);
-    emit("atelier-appearance-changed");
-  }
-  if (prefs.interface && typeof prefs.interface === "object" && !Array.isArray(prefs.interface)) {
-    GM_setValue("BiliAtelier_Interface", prefs.interface);
-    emit("atelier-interface-changed");
-  }
-  if (prefs.sounds && typeof prefs.sounds === "object" && !Array.isArray(prefs.sounds)) {
-    GM_setValue("AtelierSounds_preferences", prefs.sounds);
-    emit("atelier-sound-preferences-changed");
-  }
-  if (typeof prefs.videoLuna === "boolean") GM_setValue("BiliAtelier_VideoLuna", { enabled: prefs.videoLuna });
-  if (typeof prefs.videoCover === "boolean") {
-    GM_setValue("BiliAtelier_VideoCover", { enabled: prefs.videoCover });
-    emit("atelier-video-cover-changed");
-  }
-  if (typeof prefs.videoInfoRight === "boolean") {
-    GM_setValue("BiliAtelier_VideoInfoRight", { enabled: prefs.videoInfoRight });
-    emit("atelier-video-info-right-changed");
-  }
-  if (typeof prefs.spaceLuna === "boolean") GM_setValue("BiliAtelier_SpaceLuna", prefs.spaceLuna);
-  if (prefs.spaceUploadView === "grid" || prefs.spaceUploadView === "list") GM_setValue("BiliAtelier_SpaceUploadView", prefs.spaceUploadView);
-  if (typeof prefs.spaceMaxCols === "number" && Number.isInteger(prefs.spaceMaxCols) && prefs.spaceMaxCols >= 2 && prefs.spaceMaxCols <= 8) {
-    GM_setValue("BiliAtelier_SpaceMaxCols", prefs.spaceMaxCols);
-  }
-  if (typeof prefs.historyLuna === "boolean") GM_setValue("BiliAtelier_HistoryLuna", { enabled: prefs.historyLuna });
-  if (prefs.pixelScale && typeof prefs.pixelScale === "object" && !Array.isArray(prefs.pixelScale)) {
-    GM_setValue("BiliAtelier_PixelScale", prefs.pixelScale);
-    emit("atelier-pixel-scale-changed");
-  }
-  if (typeof prefs.syncPullIntervalMinutes === "number" && Number.isInteger(prefs.syncPullIntervalMinutes) && prefs.syncPullIntervalMinutes >= 1 && prefs.syncPullIntervalMinutes <= 1440) {
-    GM_setValue("AtelierSync_pullIntervalMinutes", prefs.syncPullIntervalMinutes);
-    emit("atelier-sync-status");
-  }
-}
-async function buildPcBackupSnapshot(kind, now = /* @__PURE__ */ new Date()) {
-  const lf = (0, import_chunk_ANJWU6BZ.localFollowSnapshot)();
-  const data = {
-    viewed: (0, import_chunk_2DEKNVLQ.readViewedStorage)(),
-    blocker: { rules: (0, import_chunk_ANJWU6BZ.exportNonEmptyRuleSnapshot)() },
-    localFollowing: {
-      accounts: lf.accounts.map(({ uid, name, face, addedAt, groupIds }) => ({ uid, name, face, addedAt, groupIds: [...groupIds] })),
-      groups: lf.groups.map((g) => g.icon !== void 0 ? { id: g.id, name: g.name, icon: g.icon } : { id: g.id, name: g.name })
-    },
-    pcPreferences: readPcPreferences()
-  };
-  const contentHash = await sha256Hex(canonicalJson(data));
-  return {
-    schema: backupSchema,
-    version: backupVersion,
-    platform: "pc",
-    kind,
-    createdAt: now.toISOString(),
-    contentHash,
-    data
-  };
-}
-function parseBackupSnapshot(input) {
-  const raw = input;
-  if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("\u5907\u4EFD\u5185\u5BB9\u5FC5\u987B\u662F JSON \u5BF9\u8C61");
-  if (raw.schema !== backupSchema || raw.version !== backupVersion) throw new Error("\u4E0D\u652F\u6301\u7684\u4E91\u7AEF\u5907\u4EFD\u683C\u5F0F\u6216\u7248\u672C");
-  if (raw.platform !== "pc" && raw.platform !== "android") throw new Error("\u5907\u4EFD\u5E73\u53F0\u5B57\u6BB5\u65E0\u6548");
-  if (raw.kind !== "daily" && raw.kind !== "manual" && raw.kind !== "pre-restore") throw new Error("\u5907\u4EFD\u7C7B\u578B\u5B57\u6BB5\u65E0\u6548");
-  if (typeof raw.createdAt !== "string" || !raw.createdAt) throw new Error("\u5907\u4EFD\u65F6\u95F4\u5B57\u6BB5\u65E0\u6548");
-  if (typeof raw.contentHash !== "string" || !/^[0-9a-f]{64}$/i.test(raw.contentHash)) throw new Error("\u5907\u4EFD\u6821\u9A8C\u54C8\u5E0C\u65E0\u6548");
-  const data = raw.data;
-  if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("\u5907\u4EFD\u7F3A\u5C11 data \u5B57\u6BB5");
-  const viewedRaw = data.viewed && typeof data.viewed === "object" ? data.viewed : {};
-  const items = Array.isArray(viewedRaw.items) ? viewedRaw.items.filter((v) => typeof v === "string") : [];
-  const groups = viewedRaw.groups && typeof viewedRaw.groups === "object" && !Array.isArray(viewedRaw.groups) ? viewedRaw.groups : {};
-  const blockerRaw = data.blocker && typeof data.blocker === "object" ? data.blocker : {};
-  const rules = blockerRaw.rules && typeof blockerRaw.rules === "object" && !Array.isArray(blockerRaw.rules) ? blockerRaw.rules : {};
-  const lfRaw = data.localFollowing && typeof data.localFollowing === "object" ? data.localFollowing : {};
-  const accounts = Array.isArray(lfRaw.accounts) ? lfRaw.accounts.filter((a) => !!a && typeof a === "object").map((a) => ({
-    uid: String(a.uid ?? "").trim(),
-    name: String(a.name ?? ""),
-    face: String(a.face ?? ""),
-    addedAt: typeof a.addedAt === "number" && Number.isSafeInteger(a.addedAt) ? a.addedAt : 0,
-    groupIds: Array.isArray(a.groupIds) ? a.groupIds.filter((g) => typeof g === "string") : []
-  })) : [];
-  const lfGroups = Array.isArray(lfRaw.groups) ? lfRaw.groups.filter((g) => !!g && typeof g === "object").map((g) => {
-    const base = { id: String(g.id ?? ""), name: String(g.name ?? "") };
-    return typeof g.icon === "number" && Number.isInteger(g.icon) ? { ...base, icon: g.icon } : base;
-  }) : [];
-  const pcPreferences = data.pcPreferences && typeof data.pcPreferences === "object" && !Array.isArray(data.pcPreferences) ? data.pcPreferences : void 0;
-  return {
-    schema: backupSchema,
-    version: backupVersion,
-    platform: raw.platform,
-    kind: raw.kind,
-    createdAt: raw.createdAt,
-    contentHash: raw.contentHash.toLowerCase(),
-    data: {
-      viewed: { items, groups },
-      blocker: { rules },
-      localFollowing: { accounts, groups: lfGroups },
-      ...pcPreferences ? { pcPreferences } : {}
-    }
-  };
-}
-function listRemoteBackups(entries, prefix3) {
-  const base = `${prefix3}backups/`;
-  const list = [];
-  for (const entry of entries) {
-    if (!entry.fileName.startsWith(base)) continue;
-    const shortName = entry.fileName.slice(base.length);
-    const parsed = parseBackupFilename(shortName);
-    if (!parsed) continue;
-    list.push({
-      ...parsed,
-      fileName: entry.fileName,
-      fileId: entry.fileId,
-      shortName,
-      size: entry.contentLength ?? 0,
-      uploadTimestamp: entry.uploadTimestamp ?? 0
-    });
-  }
-  return list.sort((a, b) => b.stamp.localeCompare(a.stamp) || b.shortName.localeCompare(a.shortName));
-}
-function expiredBackupFileNames(backups, platform) {
-  const daily = backups.filter((b) => b.platform === platform && b.kind === "daily").sort((a, b) => b.stamp.localeCompare(a.stamp));
-  const manual = backups.filter((b) => b.platform === platform && b.kind !== "daily").sort((a, b) => b.stamp.localeCompare(a.stamp) || b.shortName.localeCompare(a.shortName));
-  return [
-    ...daily.slice(DAILY_BACKUP_RETENTION).map((b) => b.fileName),
-    ...manual.slice(MANUAL_BACKUP_RETENTION).map((b) => b.fileName)
-  ];
-}
-function applyBackupSnapshotToPc(snapshot) {
-  (0, import_chunk_2DEKNVLQ.writeViewedStorage)(snapshot.data.viewed, "overwrite");
-  if (snapshot.platform === "pc") {
-    (0, import_chunk_ANJWU6BZ.importRuleSnapshot)(snapshot.data.blocker.rules, "overwrite");
-    applyPcPreferences(snapshot.data.pcPreferences);
-  } else {
-    const syncedOnly = {
-      precise_uid: snapshot.data.blocker.rules.precise_uid ?? [],
-      precise_name: snapshot.data.blocker.rules.precise_name ?? []
-    };
-    (0, import_chunk_ANJWU6BZ.importRuleSnapshot)(syncedOnly, "overwrite");
-  }
-  (0, import_chunk_ANJWU6BZ.restoreLocalFollowSnapshot)(snapshot.data.localFollowing);
-}
-var B2_AUTH_TTL_MS = 22 * 60 * 60 * 1e3;
-var B2HttpError = class extends Error {
-  constructor(status2, message, code) {
-    super(message);
-    this.status = status2;
-    this.code = code;
-    this.name = "B2HttpError";
-  }
-};
-function parseConfig(input) {
-  const c = input;
-  if (!c || c.schema !== "bili-atelier-b2-config" || c.version !== 1 || ![c.keyId, c.applicationKey, c.bucketId].every((v) => typeof v === "string" && /^[A-Za-z0-9]+$/.test(v)) || typeof c.prefix !== "string" || !/^[A-Za-z0-9_-]+\/$/.test(c.prefix)) throw new Error("\u8BF7\u586B\u5199\u6709\u6548\u7684 Key ID\u3001\u5E94\u7528\u5BC6\u94A5\u3001Bucket ID \u548C\u76EE\u5F55\uFF08\u4F8B\u5982 atelier/\uFF09");
-  return { schema: c.schema, version: c.version, keyId: c.keyId, applicationKey: c.applicationKey, bucketId: c.bucketId, prefix: c.prefix };
-}
-function b2Url(value) {
-  const u = new URL(value);
-  if (u.protocol !== "https:" || !["backblazeb2.com", "backblaze.com"].some((domain) => u.hostname.endsWith(`.${domain}`)) || u.port || u.username || u.password) throw new Error("B2 \u8FD4\u56DE\u4E86\u4E0D\u5B89\u5168\u7684\u670D\u52A1\u5730\u5740");
-  return value;
-}
-var gmRequest = (url, method, headers, data) => new Promise((resolve, reject) => {
-  GM_xmlhttpRequest({
-    url: b2Url(url),
-    method,
-    headers,
-    data,
-    anonymous: true,
-    timeout: 2e4,
-    onload: (r) => {
-      if (r.responseText?.length > 32 * 1024 * 1024) {
-        reject(new Error("\u540C\u6B65\u6587\u4EF6\u8D85\u8FC7 32 MB\uFF0C\u672A\u5E94\u7528"));
-        return;
-      }
-      if (r.finalUrl) {
-        try {
-          b2Url(r.finalUrl);
-        } catch (e) {
-          reject(e);
-          return;
-        }
-      }
-      if (r.status < 200 || r.status >= 300) {
-        let code;
-        try {
-          const body = JSON.parse(r.responseText);
-          if (typeof body?.code === "string") code = body.code;
-        } catch {
-        }
-        reject(new B2HttpError(r.status, `B2 HTTP ${r.status}\uFF1A${r.status === 401 ? "\u5BC6\u94A5\u65E0\u6548\u6216\u5DF2\u8FC7\u671F" : r.status === 403 ? "\u6743\u9650\u4E0D\u8DB3\u6216\u8FBE\u5230\u7528\u91CF\u4E0A\u9650" : "\u8BF7\u6C42\u5931\u8D25\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5"}`, code));
-        return;
-      }
-      try {
-        resolve(JSON.parse(r.responseText));
-      } catch {
-        reject(new Error("B2 \u8FD4\u56DE\u4E86\u65E0\u6548 JSON"));
-      }
-    },
-    onerror: () => reject(new Error("B2 \u7F51\u7EDC\u8FDE\u63A5\u5931\u8D25")),
-    ontimeout: () => reject(new Error("B2 \u8FDE\u63A5\u8D85\u65F6"))
-  });
-});
-function validCachedAuth(cached, config, now) {
-  if (!cached || cached.keyId !== config.keyId || cached.bucketId !== config.bucketId || cached.prefix !== config.prefix) return null;
-  if (typeof cached.authorizationToken !== "string" || !cached.authorizationToken) return null;
-  if (typeof cached.obtainedAt !== "number" || !Number.isFinite(cached.obtainedAt) || now - cached.obtainedAt >= B2_AUTH_TTL_MS || cached.obtainedAt > now + 6e4) return null;
-  try {
-    b2Url(cached.apiUrl);
-    b2Url(cached.downloadUrl);
-    return cached;
-  } catch {
-    return null;
-  }
-}
-var B2 = class {
-  constructor(config, request = gmRequest, options = {}) {
-    this.config = config;
-    this.request = request;
-    this.options = options;
-    this.auth = null;
-    this.uploadTarget = null;
-    this.now = options.now ?? (() => Date.now());
-  }
-  meter(cls) {
-    this.options.onUsage?.(cls);
-  }
-  invalidateAuth() {
-    this.auth = null;
-    this.uploadTarget = null;
-    this.options.authCache?.write(null);
-  }
-  async ensureAuthorized(force = false) {
-    if (!force) {
-      const current = validCachedAuth(this.auth, this.config, this.now());
-      if (current) {
-        this.auth = current;
-        return;
-      }
-      const cached = validCachedAuth(this.options.authCache?.read(), this.config, this.now());
-      if (cached) {
-        this.auth = cached;
-        return;
-      }
-    }
-    await this.authorize();
-  }
-  async authorize() {
-    this.meter("C");
-    const raw = await this.request("https://api.backblazeb2.com/b2api/v4/b2_authorize_account", "GET", { Authorization: `Basic ${btoa(`${this.config.keyId}:${this.config.applicationKey}`)}` });
-    const api = raw.apiInfo.storageApi;
-    b2Url(api.apiUrl);
-    b2Url(api.downloadUrl);
-    const allowed = api.allowed;
-    if (!["listFiles", "readFiles", "writeFiles"].every((p) => allowed.capabilities.includes(p)) || allowed.buckets && !allowed.buckets.some((b) => b.id === this.config.bucketId) || allowed.namePrefix && !this.config.prefix.startsWith(allowed.namePrefix)) throw new Error("\u5E94\u7528\u5BC6\u94A5\u9700\u8981\u76EE\u6807\u76EE\u5F55\u7684 listFiles\u3001readFiles\u3001writeFiles \u6743\u9650");
-    this.auth = {
-      keyId: this.config.keyId,
-      bucketId: this.config.bucketId,
-      prefix: this.config.prefix,
-      authorizationToken: raw.authorizationToken,
-      apiUrl: api.apiUrl,
-      downloadUrl: api.downloadUrl,
-      obtainedAt: this.now()
-    };
-    this.uploadTarget = null;
-    this.options.authCache?.write(this.auth);
-  }
-  async withAuth(run) {
-    await this.ensureAuthorized(false);
-    try {
-      return await run();
-    } catch (error) {
-      if (error instanceof B2HttpError && error.status === 401) {
-        this.invalidateAuth();
-        await this.ensureAuthorized(true);
-        return await run();
-      }
-      throw error;
-    }
-  }
-  call(name, body, cls) {
-    return this.withAuth(() => {
-      this.meter(cls);
-      return this.request(`${this.auth.apiUrl}/b2api/v3/${name}`, "POST", { Authorization: this.auth.authorizationToken, "Content-Type": "application/json" }, JSON.stringify(body));
-    });
-  }
-  /** Every active file under `<prefix><subPrefix>`, all pages (1 Class C per 1000 files). */
-  async listPrefix(subPrefix = "") {
-    const files = [];
-    let startFileName;
-    const prefix3 = `${this.config.prefix}${subPrefix}`;
-    do {
-      const r = await this.call("b2_list_file_names", { bucketId: this.config.bucketId, prefix: prefix3, maxFileCount: 1e3, startFileName }, "C");
-      for (const file of r.files) {
-        files.push({ fileName: file.fileName, fileId: file.fileId, contentLength: file.contentLength, uploadTimestamp: file.uploadTimestamp });
-      }
-      if (r.nextFileName && r.nextFileName === startFileName) throw new Error("B2 \u5206\u9875\u672A\u524D\u8FDB");
-      startFileName = r.nextFileName || void 0;
-    } while (startFileName);
-    return files;
-  }
-  /** Every file under `<prefix><directory>/`, all pages. */
-  async listDirectory(directory) {
-    return this.listPrefix(`${directory}/`);
-  }
-  download(fileId) {
-    return this.withAuth(() => {
-      this.meter("B");
-      return this.request(`${this.auth.downloadUrl}/b2api/v3/b2_download_file_by_id?fileId=${encodeURIComponent(fileId)}`, "GET", { Authorization: this.auth.authorizationToken });
-    });
-  }
-  async getUploadTarget(force = false) {
-    if (!force && this.uploadTarget) return this.uploadTarget;
-    const upload = await this.call("b2_get_upload_url", { bucketId: this.config.bucketId }, "A");
-    this.uploadTarget = { uploadUrl: b2Url(upload.uploadUrl), authorizationToken: upload.authorizationToken };
-    return this.uploadTarget;
-  }
-  async upload(name, value) {
-    const bytes = new TextEncoder().encode(JSON.stringify(value));
-    const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-1", bytes))].map((b) => b.toString(16).padStart(2, "0")).join("");
-    const send = async (forceTarget) => {
-      const target = await this.getUploadTarget(forceTarget);
-      this.meter("A");
-      return this.request(target.uploadUrl, "POST", {
-        Authorization: target.authorizationToken,
-        "X-Bz-File-Name": encodeURIComponent(name),
-        "Content-Type": "application/json",
-        "X-Bz-Content-Sha1": hash
-      }, bytes.buffer);
-    };
-    try {
-      return await send(false);
-    } catch (error) {
-      if (error instanceof B2HttpError && (error.status === 401 || error.status === 500 || error.status === 503)) {
-        this.uploadTarget = null;
-        return await send(true);
-      }
-      throw error;
-    }
-  }
-  /** Hides an active file name (Class A, requires only writeFiles; prior versions stay in B2 history). */
-  async hideFile(fileName2) {
-    try {
-      await this.call("b2_hide_file", { bucketId: this.config.bucketId, fileName: fileName2 }, "A");
-    } catch (error) {
-      if (error instanceof B2HttpError && error.status === 400 && error.code === "already_hidden") return;
-      throw error;
-    }
-  }
-};
-var fileName = /^([0-9a-f-]{36})\.json$/;
-var RemoteDirectory = class {
-  constructor(b2, prefix3, directory, messages2, prelisted) {
-    this.b2 = b2;
-    this.directory = directory;
-    this.messages = messages2;
-    this.prelisted = prelisted;
-    this.listedIds = [];
-    this.base = `${prefix3}${directory}/`;
-  }
-  /** Active UUIDs seen during the latest `newFiles` call. */
-  activeIds() {
-    return [...this.listedIds];
-  }
-  /** The files whose IDs `known` lacks, parsed; null when `stopped`. */
-  async newFiles(known2, parse, stopped) {
-    const files = [];
-    const entries = this.prelisted ?? await this.b2.listDirectory(this.directory);
-    const seenIds = [];
-    for (const file of entries) {
-      if (stopped()) return null;
-      if (!file.fileName.startsWith(this.base)) throw new Error(this.messages.mismatch);
-      const match = file.fileName.slice(this.base.length).match(fileName);
-      if (!match) throw new Error(this.messages.unknown);
-      seenIds.push(match[1]);
-      if (!known2.has(match[1])) files.push([match[1], parse(await this.b2.download(file.fileId))]);
-    }
-    this.listedIds = seenIds;
-    return files;
-  }
-  upload(id, value) {
-    return this.b2.upload(`${this.base}${id}.json`, value);
-  }
-  hide(id) {
-    return this.b2.hideFile(`${this.base}${id}.json`);
-  }
-};
-var dedupeFollowOps = (groups) => {
-  const map = /* @__PURE__ */ new Map();
-  for (const ops of groups) for (const op of ops) map.set(op.id, op);
-  return [...map.values()];
-};
-var localFollowJournal = {
-  directory: "local-following-ops",
-  async pull(remote, stopped) {
-    const files = await remote.newFiles(new Set((0, import_chunk_ANJWU6BZ.localFollowRecords)().map(([id]) => id)), import_chunk_ANJWU6BZ.parseLocalFollowBatch, stopped);
-    if (files) (0, import_chunk_ANJWU6BZ.mergeLocalFollowOperations)((0, import_chunk_ANJWU6BZ.localFollowKnown)(), ...files.map(([, b]) => b.operations));
-    return files;
-  },
-  apply(files) {
-    (0, import_chunk_ANJWU6BZ.mergeRemoteLocalFollow)(files);
-    const receivedIds = new Set(files.map(([id]) => id));
-    const outbox = (0, import_chunk_ANJWU6BZ.readLocalFollowOutbox)();
-    if (outbox.length && receivedIds.size) {
-      const remaining = [];
-      for (const entry of outbox) {
-        if (receivedIds.has(entry.id)) {
-          for (const source of entry.sources) (0, import_chunk_ANJWU6BZ.markLocalFollowSent)(source);
-        } else remaining.push(entry);
-      }
-      if (remaining.length !== outbox.length) (0, import_chunk_ANJWU6BZ.writeLocalFollowOutbox)(remaining);
-    }
-  },
-  async upload(remote, stopped) {
-    const outbox = (0, import_chunk_ANJWU6BZ.readLocalFollowOutbox)();
-    while (outbox.length) {
-      if (stopped()) return;
-      const entry = outbox[0];
-      await remote.upload(entry.id, entry.batch);
-      (0, import_chunk_ANJWU6BZ.storeConsolidatedLocalFollowBatch)(entry.id, entry.batch, entry.sources);
-      outbox.shift();
-      (0, import_chunk_ANJWU6BZ.writeLocalFollowOutbox)(outbox);
-    }
-    const unsent = (0, import_chunk_ANJWU6BZ.localFollowRecords)().filter(([id]) => !(0, import_chunk_ANJWU6BZ.localFollowIsSent)(id));
-    if (!unsent.length) return;
-    if (unsent.length === 1) {
-      if (stopped()) return;
-      const [id, b] = unsent[0];
-      await remote.upload(id, b);
-      (0, import_chunk_ANJWU6BZ.markLocalFollowSent)(id);
-      return;
-    }
-    const merged = dedupeFollowOps(unsent.map(([, b]) => b.operations));
-    const sources = unsent.map(([id]) => id);
-    const staged = [];
-    for (let i = 0; i < merged.length; i += 1e4) {
-      staged.push({
-        id: crypto.randomUUID(),
-        batch: (0, import_chunk_ANJWU6BZ.localFollowBatch)(merged.slice(i, i + 1e4)),
-        sources: i + 1e4 >= merged.length ? sources : []
-      });
-    }
-    (0, import_chunk_ANJWU6BZ.writeLocalFollowOutbox)(staged);
-    while (staged.length) {
-      if (stopped()) return;
-      const entry = staged[0];
-      await remote.upload(entry.id, entry.batch);
-      (0, import_chunk_ANJWU6BZ.storeConsolidatedLocalFollowBatch)(entry.id, entry.batch, entry.sources);
-      staged.shift();
-      (0, import_chunk_ANJWU6BZ.writeLocalFollowOutbox)(staged);
-    }
-  },
-  async consolidate(remote, activeIds, stopped, options) {
-    const threshold = Math.max(4, options.threshold);
-    const maxBatchOps = Math.min(1e4, Math.max(100, options.maxBatchOps));
-    const maxFiles = Math.max(2, options.maxFilesPerRound ?? 80);
-    if (activeIds.length < threshold) return 0;
-    const localMap = new Map((0, import_chunk_ANJWU6BZ.localFollowRecords)());
-    const candidates = [];
-    for (const id of activeIds) {
-      const b = localMap.get(id);
-      if (b && b.operations.length < maxBatchOps) {
-        candidates.push([id, b]);
-        if (candidates.length >= maxFiles) break;
-      }
-    }
-    if (candidates.length < 2) return 0;
-    const merged = dedupeFollowOps(candidates.map(([, b]) => b.operations));
-    const packed = [];
-    for (let i = 0; i < merged.length; i += maxBatchOps) {
-      packed.push([crypto.randomUUID(), (0, import_chunk_ANJWU6BZ.localFollowBatch)(merged.slice(i, i + maxBatchOps))]);
-    }
-    if (packed.length >= candidates.length) return 0;
-    for (const [id, b] of packed) {
-      if (stopped()) return 0;
-      await remote.upload(id, b);
-      (0, import_chunk_ANJWU6BZ.storeConsolidatedLocalFollowBatch)(id, b);
-    }
-    const hidden = /* @__PURE__ */ new Set();
-    let cursor = 0;
-    const worker = async () => {
-      while (!stopped()) {
-        if (cursor >= candidates.length) return;
-        const [oldId] = candidates[cursor++];
-        try {
-          await remote.hide(oldId);
-          hidden.add(oldId);
-        } catch {
-        }
-      }
-    };
-    await Promise.all(Array.from({ length: Math.min(4, candidates.length) }, worker));
-    (0, import_chunk_ANJWU6BZ.pruneHiddenLocalFollowKeys)(hidden);
-    return hidden.size;
-  },
-  pending: import_chunk_ANJWU6BZ.localFollowPending
-};
-var atelierDataSchema = "bili-atelier-data";
-var atelierDataVersion = 1;
-var ruleKeySet = new Set(import_chunk_ANJWU6BZ.ruleDefinitions.map((rule) => rule.key));
-function splitLegacyBlockerExport(value) {
-  const rules = {};
-  const legacySettings = {};
-  for (const [key, data] of Object.entries(value)) {
-    if (ruleKeySet.has(key) && Array.isArray(data)) {
-      rules[key] = data;
-    } else if (!key.startsWith("BiliViewed_")) {
-      legacySettings[key] = data;
-    }
-  }
-  return { rules, legacySettings };
-}
-function createAtelierDataPackage(input = {}) {
-  return {
-    schema: atelierDataSchema,
-    version: atelierDataVersion,
-    exportedAt: (/* @__PURE__ */ new Date()).toISOString(),
-    viewed: input.viewed || (0, import_chunk_2DEKNVLQ.readViewedStorage)(),
-    blocker: {
-      rules: input.blockerRules || (0, import_chunk_ANJWU6BZ.exportNonEmptyRuleSnapshot)(),
-      legacySettings: input.legacySettings
-    }
-  };
-}
-function exportAtelierDataPackage() {
-  return createAtelierDataPackage({
-    viewed: (0, import_chunk_2DEKNVLQ.readViewedStorage)(),
-    blockerRules: (0, import_chunk_ANJWU6BZ.exportNonEmptyRuleSnapshot)()
-  });
-}
-function exportViewedDataPackage() {
-  return createAtelierDataPackage({
-    viewed: (0, import_chunk_2DEKNVLQ.readViewedStorage)(),
-    blockerRules: {}
-  });
-}
-function normalizeAtelierDataInput(value) {
-  if (!value || typeof value !== "object") {
-    throw new Error("\u5BFC\u5165\u5185\u5BB9\u5FC5\u987B\u662F JSON \u5BF9\u8C61");
-  }
-  const data = value;
-  if (data.schema === atelierDataSchema) {
-    return createAtelierDataPackage({
-      viewed: data.viewed || { items: [], groups: {} },
-      blockerRules: data.blocker?.rules || {},
-      legacySettings: data.blocker?.legacySettings
-    });
-  }
-  if ((0, import_chunk_2DEKNVLQ.isLegacyViewedExport)(data)) {
-    return createAtelierDataPackage({
-      viewed: (0, import_chunk_2DEKNVLQ.normalizeLegacyViewedExport)(data),
-      blockerRules: {},
-      legacySettings: {}
-    });
-  }
-  const blocker = splitLegacyBlockerExport(data);
-  return createAtelierDataPackage({
-    viewed: { items: [], groups: {} },
-    blockerRules: blocker.rules,
-    legacySettings: blocker.legacySettings
-  });
-}
-function importAtelierDataInput(value, mode) {
-  const normalized = normalizeAtelierDataInput(value);
-  const viewed = (0, import_chunk_2DEKNVLQ.writeViewedStorage)(normalized.viewed, mode);
-  const rulesResult = (0, import_chunk_ANJWU6BZ.importRuleSnapshot)(normalized.blocker.rules, mode);
-  return {
-    status: true,
-    res: `\u5BFC\u5165\u5B8C\u6210\uFF1A\u5DF2\u770B ${viewed.items.length} \u6761\uFF1B${rulesResult.res}`,
-    viewed,
-    rules: (0, import_chunk_ANJWU6BZ.readRuleSnapshot)()
-  };
-}
-var seedId = (key) => `seed:${key}`;
-function batch(operations) {
-  return { schema: "bili-atelier-sync", version: 1, operations };
-}
-function parseBatch(value) {
-  const b = value;
-  if (!b || b.schema !== "bili-atelier-sync" || b.version !== 1 || !Array.isArray(b.operations) || b.operations.length > 1e4) throw new Error("\u4E0D\u652F\u6301\u7684\u540C\u6B65\u6570\u636E\u683C\u5F0F\u6216\u7248\u672C");
-  const ids = /* @__PURE__ */ new Set();
-  for (const o of b.operations) {
-    if (!o || typeof o.key !== "string" || !(0, import_chunk_2DEKNVLQ.validKey)(o.key) || typeof o.id !== "string" || !(o.id === seedId(o.key) || /^[0-9a-f-]{36}$/.test(o.id)) || typeof o.present !== "boolean" || !Array.isArray(o.parents) || o.parents.some((p) => typeof p !== "string" || p === o.id) || ids.has(o.id) || o.id === seedId(o.key) && (!o.present || o.parents.length !== 0)) throw new Error("\u540C\u6B65\u8BB0\u5F55\u635F\u574F\uFF0C\u672A\u5E94\u7528");
-    ids.add(o.id);
-  }
-  return b;
-}
-function mergeOperations(...groups) {
-  const map = /* @__PURE__ */ new Map();
-  for (const o of groups.flat()) {
-    const previous = map.get(o.id);
-    if (previous && (previous.key !== o.key || previous.present !== o.present || [...previous.parents].sort().join() !== [...o.parents].sort().join())) throw new Error("\u540C\u6B65\u64CD\u4F5C ID \u51B2\u7A81");
-    map.set(o.id, o);
-  }
-  const degrees = /* @__PURE__ */ new Map(), children = /* @__PURE__ */ new Map();
-  for (const o of map.values()) {
-    degrees.set(o.id, 0);
-    for (const p of o.parents) {
-      if (!map.has(p)) {
-        if (p !== seedId(o.key)) throw new Error("\u540C\u6B65\u5386\u53F2\u4E0D\u5B8C\u6574\uFF0C\u8BF7\u6062\u590D\u88AB\u5220\u9664\u7684\u4E91\u7AEF\u6587\u4EF6");
-        continue;
-      }
-      if (map.get(p).key !== o.key) throw new Error("\u540C\u6B65\u64CD\u4F5C\u5F15\u7528\u4E86\u5176\u4ED6\u6761\u76EE");
-      degrees.set(o.id, degrees.get(o.id) + 1);
-      children.set(p, [...children.get(p) || [], o.id]);
-    }
-  }
-  const queue = [...degrees].filter(([, n]) => n === 0).map(([id]) => id);
-  for (let i = 0; i < queue.length; i++) for (const id of children.get(queue[i]) || []) {
-    degrees.set(id, degrees.get(id) - 1);
-    if (degrees.get(id) === 0) queue.push(id);
-  }
-  if (queue.length !== map.size) throw new Error("\u540C\u6B65\u5386\u53F2\u5B58\u5728\u5FAA\u73AF\u5F15\u7528\uFF0C\u672A\u5E94\u7528");
-  return [...map.values()];
-}
-function frontier(operations) {
-  const removed = new Set(operations.flatMap((o) => o.parents));
-  const result = /* @__PURE__ */ new Map();
-  for (const o of operations) if (!removed.has(o.id)) result.set(o.key, [...result.get(o.key) || [], o]);
-  return result;
-}
-function materialize(operations) {
-  return new Set([...frontier(operations)].filter(([, ops]) => ops.every((o) => o.present)).map(([key]) => key));
-}
-function changes(before, after, known2, uuid) {
-  const heads = frontier(known2);
-  return [.../* @__PURE__ */ new Set([...before, ...after])].filter((k) => (0, import_chunk_2DEKNVLQ.validKey)(k) && before.has(k) !== after.has(k)).map((key) => ({
-    id: uuid(),
-    key,
-    present: after.has(key),
-    parents: [.../* @__PURE__ */ new Set([seedId(key), ...(heads.get(key) || []).map((o) => o.id)])]
-  }));
-}
-var prefix = "AtelierSync_";
-var recordsPrefix = `${prefix}record_`;
-var outboxKey = `${prefix}outbox`;
-var stores = [import_chunk_2DEKNVLQ.viewedSyncStore, import_chunk_ANJWU6BZ.blockedUserSyncStore];
-function readOutbox() {
-  const raw = GM_getValue(outboxKey, null);
-  if (!Array.isArray(raw)) return [];
-  return raw.filter((e) => e && typeof e.id === "string" && e.batch && Array.isArray(e.sources)).map((e) => ({ id: e.id, batch: parseBatch(e.batch), sources: e.sources.filter((s) => typeof s === "string") }));
-}
-function writeOutbox(entries) {
-  if (entries.length) GM_setValue(outboxKey, entries);
-  else if (typeof GM_deleteValue === "function") GM_deleteValue(outboxKey);
-  else GM_setValue(outboxKey, []);
-}
-var recordKeys = () => GM_listValues().filter((k) => k.startsWith(recordsPrefix) || k.startsWith(prefix + "pull_")).sort();
-var memo;
-var memoVersion = 0;
-function invalidateMemo() {
-  memoVersion++;
-  memo = void 0;
-}
-function records() {
-  const keys = recordKeys();
-  const signature = `${memoVersion}
-${keys.join("\n")}`;
-  if (memo?.signature === signature) return memo.entries;
-  const local = keys.filter((k) => k.startsWith(recordsPrefix)).map((k) => [k.slice(recordsPrefix.length), parseBatch(GM_getValue(k))]);
-  const pulls = keys.filter((k) => k.startsWith(prefix + "pull_")).flatMap((k) => Object.entries(GM_getValue(k)).map(([id, b]) => [id, parseBatch(b)]));
-  const entries = [...new Map([...local, ...pulls]).entries()];
-  memo = { signature, entries };
-  return entries;
-}
-var known = () => {
-  const entries = records();
-  return memo.known ??= mergeOperations(...entries.map(([, b]) => b.operations));
-};
-var dedupeOps = (groups) => {
-  const map = /* @__PURE__ */ new Map();
-  for (const ops of groups) for (const op of ops) map.set(op.id, op);
-  return [...map.values()];
-};
-var isSent = (id) => GM_getValue(`${prefix}sent_${id}`, false) === true;
-function saveOperations(ops) {
-  if (!ops.length) return;
-  for (let i = 0; i < ops.length; i += 1e3) GM_setValue(recordsPrefix + crypto.randomUUID(), batch(ops.slice(i, i + 1e3)));
-  invalidateMemo();
-}
-function pruneCoalescedSources(sources) {
-  if (!sources.length) return;
-  for (const source of sources) {
-    if (typeof GM_deleteValue === "function") {
-      GM_deleteValue(`${recordsPrefix}${source}`);
-      GM_deleteValue(`${prefix}sent_${source}`);
-    } else {
-      GM_setValue(`${prefix}sent_${source}`, true);
-    }
-  }
-  invalidateMemo();
-}
-var viewedJournalPulseKey = `${prefix}pulse`;
-var lastSeenPulse = "";
-function pulseViewedJournal() {
-  const id = crypto.randomUUID();
-  lastSeenPulse = id;
-  GM_setValue(viewedJournalPulseKey, id);
-  return id;
-}
-var viewedJournalMerged = () => GM_getValue(prefix + "merged", false) === true;
-var viewedJournalBackup = () => GM_getValue(`${prefix}backup`, null);
-function applyViewedJournal(forceNotify = false) {
-  const desired = materialize(known());
-  let changed = false;
-  for (const store of stores) changed = store.applySync(desired) || changed;
-  if (changed || forceNotify) window.dispatchEvent(new Event("atelier-sync-applied"));
-  return changed;
-}
-function syncViewedJournalFromRemote(force = false) {
-  const current = String(GM_getValue(viewedJournalPulseKey, "") || "");
-  if (!force && (!current || current === lastSeenPulse)) return false;
-  lastSeenPulse = current;
-  invalidateMemo();
-  applyViewedJournal(true);
-  return true;
-}
-function startViewedJournal(onChange) {
-  if (!GM_getValue(`${prefix}initialized`, false)) {
-    if (!viewedJournalBackup()) GM_setValue(`${prefix}backup`, exportAtelierDataPackage());
-    const keys = new Set(stores.flatMap((store) => [...store.keys()]));
-    saveOperations([...keys].map((key) => ({ id: seedId(key), key, present: true, parents: [] })));
-    GM_setValue(`${prefix}initialized`, true);
-  }
-  applyViewedJournal();
-  lastSeenPulse = String(GM_getValue(viewedJournalPulseKey, "") || "");
-  for (const store of stores) store.setJournal((before, after) => {
-    saveOperations(changes(before, after, known(), () => crypto.randomUUID()));
-    pulseViewedJournal();
-    onChange();
-  });
-}
-function pruneHiddenLocalKeys(hiddenIds) {
-  if (!hiddenIds.size || typeof GM_deleteValue !== "function") return;
-  const keys = GM_listValues();
-  for (const key of keys) {
-    if (key.startsWith(recordsPrefix)) {
-      const id = key.slice(recordsPrefix.length);
-      if (hiddenIds.has(id) && isSent(id)) {
-        GM_deleteValue(key);
-        GM_deleteValue(`${prefix}sent_${id}`);
-      }
-    } else if (key.startsWith(prefix + "pull_")) {
-      const value = GM_getValue(key);
-      if (!value || typeof value !== "object") continue;
-      const entries = Object.entries(value);
-      if (!entries.some(([id]) => hiddenIds.has(id))) continue;
-      const remaining = entries.filter(([id]) => !hiddenIds.has(id));
-      if (remaining.length) GM_setValue(key, Object.fromEntries(remaining));
-      else GM_deleteValue(key);
-      for (const [id] of entries) if (hiddenIds.has(id)) GM_deleteValue(`${prefix}sent_${id}`);
-    }
-  }
-  invalidateMemo();
-}
-var viewedJournal = {
-  directory: "ops",
-  async pull(remote, stopped) {
-    const files = await remote.newFiles(new Set(records().map(([id]) => id)), parseBatch, stopped);
-    if (files) mergeOperations(known(), ...files.map(([, b]) => b.operations));
-    return files;
-  },
-  apply(files) {
-    if (!viewedJournalMerged()) {
-      GM_setValue(prefix + "backup", exportAtelierDataPackage());
-      GM_setValue(prefix + "merged", true);
-    }
-    if (files.length) {
-      GM_setValue(prefix + "pull_" + crypto.randomUUID(), Object.fromEntries(files));
-      invalidateMemo();
-    }
-    const receivedIds = new Set(files.map(([id]) => id));
-    for (const [id] of files) GM_setValue(prefix + "sent_" + id, true);
-    const outbox = readOutbox();
-    if (outbox.length && receivedIds.size) {
-      const remaining = [];
-      for (const entry of outbox) {
-        if (receivedIds.has(entry.id)) {
-          pruneCoalescedSources(entry.sources);
-        } else remaining.push(entry);
-      }
-      if (remaining.length !== outbox.length) writeOutbox(remaining);
-    }
-    const changed = applyViewedJournal();
-    if (changed || files.length) pulseViewedJournal();
-  },
-  async upload(remote, stopped) {
-    const outbox = readOutbox();
-    while (outbox.length) {
-      if (stopped()) return;
-      const entry = outbox[0];
-      await remote.upload(entry.id, entry.batch);
-      GM_setValue(prefix + "pull_" + crypto.randomUUID(), { [entry.id]: entry.batch });
-      GM_setValue(`${prefix}sent_${entry.id}`, true);
-      pruneCoalescedSources(entry.sources);
-      outbox.shift();
-      writeOutbox(outbox);
-    }
-    const unsent = records().filter(([id]) => !isSent(id));
-    if (!unsent.length) return;
-    if (unsent.length === 1) {
-      if (stopped()) return;
-      const [id, b] = unsent[0];
-      await remote.upload(id, b);
-      GM_setValue(`${prefix}sent_${id}`, true);
-      return;
-    }
-    const merged = dedupeOps(unsent.map(([, b]) => b.operations));
-    const sources = unsent.map(([id]) => id);
-    const staged = [];
-    for (let i = 0; i < merged.length; i += 1e4) {
-      staged.push({
-        id: crypto.randomUUID(),
-        batch: batch(merged.slice(i, i + 1e4)),
-        sources: i + 1e4 >= merged.length ? sources : []
-      });
-    }
-    writeOutbox(staged);
-    while (staged.length) {
-      if (stopped()) return;
-      const entry = staged[0];
-      await remote.upload(entry.id, entry.batch);
-      GM_setValue(prefix + "pull_" + crypto.randomUUID(), { [entry.id]: entry.batch });
-      GM_setValue(`${prefix}sent_${entry.id}`, true);
-      pruneCoalescedSources(entry.sources);
-      staged.shift();
-      writeOutbox(staged);
-    }
-  },
-  async consolidate(remote, activeIds, stopped, options) {
-    const threshold = Math.max(4, options.threshold);
-    const maxBatchOps = Math.min(1e4, Math.max(100, options.maxBatchOps));
-    const maxFiles = Math.max(2, options.maxFilesPerRound ?? 80);
-    if (activeIds.length < threshold) return 0;
-    const localMap = new Map(records());
-    const candidates = [];
-    for (const id of activeIds) {
-      const b = localMap.get(id);
-      if (b && b.operations.length < maxBatchOps) {
-        candidates.push([id, b]);
-        if (candidates.length >= maxFiles) break;
-      }
-    }
-    if (candidates.length < 2) return 0;
-    const merged = dedupeOps(candidates.map(([, b]) => b.operations));
-    const packed = [];
-    for (let i = 0; i < merged.length; i += maxBatchOps) {
-      packed.push([crypto.randomUUID(), batch(merged.slice(i, i + maxBatchOps))]);
-    }
-    if (packed.length >= candidates.length) return 0;
-    for (const [id, b] of packed) {
-      if (stopped()) return 0;
-      await remote.upload(id, b);
-      GM_setValue(prefix + "pull_" + crypto.randomUUID(), { [id]: b });
-      GM_setValue(`${prefix}sent_${id}`, true);
-    }
-    invalidateMemo();
-    const hidden = /* @__PURE__ */ new Set();
-    let cursor = 0;
-    const worker = async () => {
-      while (!stopped()) {
-        if (cursor >= candidates.length) return;
-        const [oldId] = candidates[cursor++];
-        try {
-          await remote.hide(oldId);
-          hidden.add(oldId);
-        } catch {
-        }
-      }
-    };
-    await Promise.all(Array.from({ length: Math.min(4, candidates.length) }, worker));
-    pruneHiddenLocalKeys(hidden);
-    return hidden.size;
-  },
-  pending: () => records().filter(([id]) => !isSent(id)).reduce((n, [, b]) => n + b.operations.length, 0)
-};
-var journals = [viewedJournal, localFollowJournal];
-var messages = {
-  ops: { mismatch: "\u540C\u6B65\u6587\u4EF6\u76EE\u5F55\u4E0D\u5339\u914D", unknown: "\u540C\u6B65\u76EE\u5F55\u542B\u672A\u77E5\u6587\u4EF6\uFF0C\u8BF7\u4F7F\u7528\u72EC\u7ACB\u7684 atelier/ \u76EE\u5F55" },
-  "local-following-ops": { mismatch: "\u672C\u5730\u5173\u6CE8\u540C\u6B65\u6587\u4EF6\u76EE\u5F55\u4E0D\u5339\u914D", unknown: "\u672C\u5730\u5173\u6CE8\u540C\u6B65\u76EE\u5F55\u542B\u672A\u77E5\u6587\u4EF6\uFF0C\u672A\u5E94\u7528" }
-};
-var prefix2 = "AtelierSync_";
-var DEFAULT_PULL_INTERVAL_MINUTES = 5;
-var PULL_INTERVAL_OPTIONS = [1, 2, 5, 10, 15, 30, 60];
-var SYNC_POLICY = {
-  pushDebounceMs: 5e3,
-  pushMaxWaitMs: 15e3,
-  wakePullCooldownMs: 2e4,
-  wakeDelayMs: 500,
-  idlePauseMs: 5 * 6e4,
-  pullCooldownMs: DEFAULT_PULL_INTERVAL_MINUTES * 6e4,
-  leaseMs: 15e3,
-  leaseHeartbeatMs: 5e3,
-  manualLeaseWaitMs: 6e3,
-  errorNoticeDedupeMs: 30 * 6e4,
-  dailyAutoClassCLimit: 600,
-  compactThreshold: 120,
-  compactMaxBatchOps: 8e3,
-  compactMaxFilesPerRound: 80,
-  compactCooldownMs: 6 * 60 * 6e4
-};
-var tabId = typeof crypto !== "undefined" && typeof crypto.randomUUID === "function" ? crypto.randomUUID() : `tab-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-var authCacheKey = `${prefix2}authCache`;
-var usageKey = `${prefix2}usage`;
-var lastPullAtKey = `${prefix2}lastPullAt`;
-var lastPushAtKey = `${prefix2}lastPushAt`;
-var pullIntervalKey = `${prefix2}pullIntervalMinutes`;
-var leaseKey = `${prefix2}lease`;
-var lastCompactAtKey = `${prefix2}lastCompactAt`;
-var lastBackupHashKey = `${prefix2}lastBackupHash`;
-var lastBackupDateKey = `${prefix2}lastBackupDate`;
-var cachedBackupsKey = `${prefix2}cachedBackups`;
-var lastErrorNoticeKey = `${prefix2}lastErrorNotice`;
-function normalizePullIntervalMinutes(value, fallback = DEFAULT_PULL_INTERVAL_MINUTES) {
-  const num = typeof value === "number" ? value : typeof value === "string" && value.trim() ? Number(value) : NaN;
-  if (!Number.isFinite(num) || num < 1) return Math.min(1440, Math.max(1, Math.round(fallback)));
-  return Math.min(1440, Math.max(1, Math.round(num)));
-}
-function getPullIntervalMinutes() {
-  const raw = GM_getValue(pullIntervalKey, null);
-  if (raw == null) return DEFAULT_PULL_INTERVAL_MINUTES;
-  return normalizePullIntervalMinutes(raw, DEFAULT_PULL_INTERVAL_MINUTES);
-}
-function setPullIntervalMinutes(minutes) {
-  const normalized = Number.isFinite(minutes) ? Math.min(1440, Math.max(1, Math.round(minutes))) : DEFAULT_PULL_INTERVAL_MINUTES;
-  GM_setValue(pullIntervalKey, normalized);
-  notify();
-  if (!paused() && getConfig()) scheduleNextCheck();
-  return normalized;
-}
-var authCache = {
-  read: () => GM_getValue(authCacheKey, null),
-  write: (auth) => {
-    if (auth) GM_setValue(authCacheKey, auth);
-    else if (typeof GM_deleteValue === "function") GM_deleteValue(authCacheKey);
-    else GM_setValue(authCacheKey, null);
-  }
-};
-function getUsage(now = /* @__PURE__ */ new Date()) {
-  const today = formatUtcDate(now);
-  const raw = GM_getValue(usageKey, null);
-  if (!raw || raw.date !== today) return { date: today, classA: 0, classB: 0, classC: 0 };
-  return {
-    date: today,
-    classA: typeof raw.classA === "number" ? raw.classA : 0,
-    classB: typeof raw.classB === "number" ? raw.classB : 0,
-    classC: typeof raw.classC === "number" ? raw.classC : 0
-  };
-}
-function recordUsage(cls) {
-  const current = getUsage();
-  if (cls === "A") current.classA++;
-  else if (cls === "B") current.classB++;
-  else current.classC++;
-  GM_setValue(usageKey, current);
-}
-function autoSyncBudgetExceeded(now = /* @__PURE__ */ new Date()) {
-  return getUsage(now).classC >= SYNC_POLICY.dailyAutoClassCLimit;
-}
-function createB2(config) {
-  return new B2(parseConfig(config), void 0, { authCache, onUsage: recordUsage });
-}
-var pushTimer = 0;
-var wakeTimer = 0;
-var pullTimer = 0;
-var leaseTimer = 0;
-var pushFirstQueuedAt = 0;
-var busy = false;
-var failures = 0;
-var retryAfter = 0;
-var lastInteractionAt = Date.now();
-var idlePaused = false;
-var lastNote = "";
-function clearErrorNotice() {
-  if (typeof GM_deleteValue === "function") GM_deleteValue(lastErrorNoticeKey);
-  else GM_setValue(lastErrorNoticeKey, null);
-}
-var syncAlertEvent = "atelier-sync-alert";
-function notifySyncAlert(message, tone = "warning") {
-  if (!message) return;
-  if (typeof document !== "undefined" && document.hidden) return;
-  const now = Date.now();
-  const prev = GM_getValue(lastErrorNoticeKey, null);
-  if (prev?.message === message && typeof prev.at === "number" && now - prev.at < SYNC_POLICY.errorNoticeDedupeMs) return;
-  GM_setValue(lastErrorNoticeKey, { message, at: now });
-  if (typeof CustomEvent === "function") {
-    window.dispatchEvent(new CustomEvent(syncAlertEvent, { detail: { message, tone } }));
-  }
-}
-function stopLeaseHeartbeat() {
-  window.clearTimeout(leaseTimer);
-  leaseTimer = 0;
-}
-function startLeaseHeartbeat() {
-  stopLeaseHeartbeat();
-  const beat = () => {
-    leaseTimer = 0;
-    if (!busy) return;
-    const current = GM_getValue(leaseKey, null);
-    if (current?.owner && current.owner !== tabId) return;
-    GM_setValue(leaseKey, { owner: tabId, until: Date.now() + SYNC_POLICY.leaseMs });
-    leaseTimer = window.setTimeout(beat, SYNC_POLICY.leaseHeartbeatMs);
-  };
-  leaseTimer = window.setTimeout(beat, SYNC_POLICY.leaseHeartbeatMs);
-}
-function acquireLease(now = Date.now()) {
-  const current = GM_getValue(leaseKey, null);
-  if (current && current.owner && current.owner !== tabId && typeof current.until === "number" && current.until > now) {
-    return false;
-  }
-  GM_setValue(leaseKey, { owner: tabId, until: now + SYNC_POLICY.leaseMs });
-  return true;
-}
-async function acquireLeaseForManual() {
-  if (acquireLease()) return true;
-  const deadline = Date.now() + SYNC_POLICY.manualLeaseWaitMs;
-  while (Date.now() < deadline) {
-    if (paused()) return false;
-    await new Promise((resolve) => window.setTimeout(resolve, 250));
-    if (acquireLease()) return true;
-  }
-  return false;
-}
-function releaseLease() {
-  stopLeaseHeartbeat();
-  const current = GM_getValue(leaseKey, null);
-  if (current?.owner === tabId) {
-    if (typeof GM_deleteValue === "function") GM_deleteValue(leaseKey);
-    else GM_setValue(leaseKey, null);
-  }
-}
-var getConfig = () => GM_getValue(`${prefix2}config`, null);
-var paused = () => GM_getValue(`${prefix2}paused`, true);
-function setPaused(value) {
-  GM_setValue(`${prefix2}paused`, value);
-  if (value) {
-    window.clearTimeout(pushTimer);
-    pushTimer = 0;
-    pushFirstQueuedAt = 0;
-    window.clearTimeout(wakeTimer);
-    wakeTimer = 0;
-    window.clearTimeout(pullTimer);
-    pullTimer = 0;
-  } else {
-    failures = 0;
-    retryAfter = 0;
-    lastNote = "";
-    lastInteractionAt = Date.now();
-    idlePaused = false;
-  }
-  notify();
-  if (!value) triggerWake(SYNC_POLICY.wakeDelayMs);
-}
-function saveConfig(value) {
-  if (busy) throw new Error("\u540C\u6B65\u6B63\u5728\u8FDB\u884C\uFF0C\u8BF7\u5B8C\u6210\u540E\u518D\u4FEE\u6539\u8FDE\u63A5\u914D\u7F6E");
-  const c = parseConfig(value), old = getConfig();
-  if (old && viewedJournalMerged() && (old.bucketId !== c.bucketId || old.prefix !== c.prefix)) throw new Error("\u5DF2\u6709\u540C\u6B65\u5386\u53F2\uFF0C\u4E0D\u80FD\u76F4\u63A5\u5207\u6362\u5B58\u50A8\u6876\u6216\u76EE\u5F55\uFF1B\u8BF7\u7EE7\u7EED\u4F7F\u7528\u539F\u540C\u6B65\u7A7A\u95F4");
-  GM_setValue(`${prefix2}config`, c);
-  authCache.write(null);
-  failures = 0;
-  retryAfter = 0;
-  lastNote = "";
-  clearErrorNotice();
-  notify();
-}
-function notify() {
-  window.dispatchEvent(new Event("atelier-sync-status"));
-}
-function status() {
-  const followingPending = localFollowJournal.pending();
-  const usage = getUsage();
-  const lastPullAt = Number(GM_getValue(lastPullAtKey, 0)) || 0;
-  const lastPushAt = Number(GM_getValue(lastPushAtKey, 0)) || 0;
-  return {
-    configured: !!getConfig(),
-    paused: paused(),
-    pending: viewedJournal.pending() + followingPending,
-    followingPending,
-    busy,
-    lastSuccess: GM_getValue(`${prefix2}success`, ""),
-    lastPullAt,
-    lastPushAt,
-    lastBackupDate: GM_getValue(lastBackupDateKey, ""),
-    error: GM_getValue(`${prefix2}error`, ""),
-    usage,
-    pullIntervalMinutes: getPullIntervalMinutes(),
-    wakePullCooldownSeconds: Math.round(SYNC_POLICY.wakePullCooldownMs / 1e3),
-    dailyAutoClassCLimit: SYNC_POLICY.dailyAutoClassCLimit,
-    budgetExceeded: usage.classC >= SYNC_POLICY.dailyAutoClassCLimit,
-    retryAfter,
-    idlePaused,
-    lastNote
-  };
-}
-function totalPending() {
-  return viewedJournal.pending() + localFollowJournal.pending();
-}
-function pullDue(now = Date.now(), reason = "periodic") {
-  if (!viewedJournalMerged()) return true;
-  const lastPullAt = Number(GM_getValue(lastPullAtKey, 0)) || 0;
-  const periodicMs = getPullIntervalMinutes() * 6e4;
-  const cooldownMs = reason === "wake" ? Math.min(SYNC_POLICY.wakePullCooldownMs, periodicMs) : periodicMs;
-  return now - lastPullAt >= cooldownMs;
-}
-function schedulePush() {
-  const now = Date.now();
-  if (!pushFirstQueuedAt) pushFirstQueuedAt = now;
-  const remainingMax = Math.max(0, SYNC_POLICY.pushMaxWaitMs - (now - pushFirstQueuedAt));
-  const delayMs = Math.min(SYNC_POLICY.pushDebounceMs, remainingMax);
-  window.clearTimeout(pushTimer);
-  pushTimer = window.setTimeout(() => {
-    pushTimer = 0;
-    pushFirstQueuedAt = 0;
-    if (paused() || !getConfig()) return;
-    if (!viewedJournalMerged()) void synchronize(false);
-    else void pushPending();
-  }, delayMs);
-}
-function scheduleNextCheck() {
-  window.clearTimeout(pullTimer);
-  pullTimer = 0;
-  if (document.hidden || paused() || !getConfig()) return;
-  const now = Date.now();
-  if (now - lastInteractionAt >= SYNC_POLICY.idlePauseMs) {
-    if (!idlePaused) {
-      idlePaused = true;
-      lastNote = "\u7A7A\u95F2\u5DF2\u6682\u505C\u5B9A\u671F\u8F6E\u8BE2";
-      notify();
-    }
-    return;
-  }
-  const lastPullAt = Number(GM_getValue(lastPullAtKey, 0)) || 0;
-  const periodicMs = getPullIntervalMinutes() * 6e4;
-  const pullAt = !viewedJournalMerged() ? now + SYNC_POLICY.wakeDelayMs : lastPullAt + periodicMs;
-  const pendingAt = totalPending() > 0 && viewedJournalMerged() && !pushTimer ? now + SYNC_POLICY.wakeDelayMs : Infinity;
-  const idleCheckAt = lastInteractionAt + SYNC_POLICY.idlePauseMs;
-  const nextWorkAt = Math.max(Math.min(pullAt, pendingAt), retryAfter);
-  const nextAt = Math.min(nextWorkAt, idleCheckAt);
-  const delayMs = Math.max(500, nextAt - now);
-  pullTimer = window.setTimeout(() => {
-    pullTimer = 0;
-    if (document.hidden || paused() || !getConfig()) return;
-    const current = Date.now();
-    if (current - lastInteractionAt >= SYNC_POLICY.idlePauseMs) {
-      idlePaused = true;
-      lastNote = "\u7A7A\u95F2\u5DF2\u6682\u505C\u5B9A\u671F\u8F6E\u8BE2";
-      notify();
-      return;
-    }
-    if (pullDue(current, "periodic")) void synchronize(false);
-    else if (totalPending() > 0 && viewedJournalMerged()) void pushPending();
-    else scheduleNextCheck();
-  }, delayMs);
-}
-function triggerWake(delayMs = SYNC_POLICY.wakeDelayMs) {
-  window.clearTimeout(wakeTimer);
-  wakeTimer = window.setTimeout(() => {
-    wakeTimer = 0;
-    if (document.hidden || paused() || !getConfig()) return;
-    if (pullDue(Date.now(), "wake")) void synchronize(false, { wake: true });
-    else if (totalPending() > 0 && viewedJournalMerged()) void pushPending();
-    else scheduleNextCheck();
-  }, delayMs);
-}
-function recordInteraction(fromWakeEvent = false) {
-  const now = Date.now();
-  const wasIdle = idlePaused || now - lastInteractionAt >= SYNC_POLICY.idlePauseMs;
-  if (!fromWakeEvent && !wasIdle && now - lastInteractionAt < 2e3) return;
-  lastInteractionAt = now;
-  if (wasIdle) {
-    idlePaused = false;
-    if (lastNote === "\u7A7A\u95F2\u5DF2\u6682\u505C\u5B9A\u671F\u8F6E\u8BE2") lastNote = "";
-    notify();
-    if (!fromWakeEvent && !document.hidden && !paused() && getConfig()) {
-      triggerWake(SYNC_POLICY.wakeDelayMs);
-    }
-  }
-}
-async function testConnection(config) {
-  const b2 = createB2(config);
-  await b2.authorize();
-  await b2.listPrefix();
-}
-function partitionPrefixEntries(entries, basePrefix) {
-  const byDir = /* @__PURE__ */ new Map([["ops", []], ["local-following-ops", []]]);
-  for (const entry of entries) {
-    if (!entry.fileName.startsWith(basePrefix)) continue;
-    const rest = entry.fileName.slice(basePrefix.length);
-    if (rest.startsWith("ops/")) byDir.get("ops").push(entry);
-    else if (rest.startsWith("local-following-ops/")) byDir.get("local-following-ops").push(entry);
-  }
-  return { byDir, backups: listRemoteBackups(entries, basePrefix) };
-}
-async function runDailyBackupIfNeeded(b2, config, existingBackups, force = false, kind = "daily") {
-  const now = /* @__PURE__ */ new Date();
-  const today = formatUtcDate(now);
-  const snapshot = await buildPcBackupSnapshot(kind, now);
-  const lastHash = GM_getValue(lastBackupHashKey, "");
-  const lastDate = GM_getValue(lastBackupDateKey, "");
-  if (!force && kind === "daily") {
-    if (lastHash === snapshot.contentHash && lastDate === today) return null;
-    if (lastHash === snapshot.contentHash && existingBackups.some((b) => b.platform === "pc" && b.kind === "daily")) return null;
-  }
-  const shortName = formatBackupFilename("pc", kind, now);
-  const fullName = `${config.prefix}backups/${shortName}`;
-  await b2.upload(fullName, snapshot);
-  if (kind === "daily") {
-    GM_setValue(lastBackupHashKey, snapshot.contentHash);
-    GM_setValue(lastBackupDateKey, today);
-  }
-  const updatedList = [
-    { platform: "pc", kind, stamp: kind === "daily" ? today : shortName.slice(shortName.indexOf(kind) + kind.length + 1, shortName.lastIndexOf("-")), fileName: fullName, fileId: "", shortName, size: 0, uploadTimestamp: now.getTime() },
-    ...existingBackups.filter((b) => b.fileName !== fullName)
-  ];
-  for (const expired of expiredBackupFileNames(updatedList, "pc")) {
-    if (paused()) break;
-    await b2.hideFile(expired);
-  }
-  GM_setValue(cachedBackupsKey, updatedList.filter((b) => !expiredBackupFileNames(updatedList, "pc").includes(b.fileName)));
-  return fullName;
-}
-async function pushPending() {
-  const config = getConfig();
-  if (!config || paused() || busy || !viewedJournalMerged() || totalPending() === 0) return "skipped";
-  if (Date.now() < retryAfter) {
-    lastNote = "\u9000\u907F\u91CD\u8BD5\u4E2D";
-    notify();
-    scheduleNextCheck();
-    return "skipped";
-  }
-  if (!acquireLease()) {
-    lastNote = "\u5176\u4ED6\u6807\u7B7E\u9875\u540C\u6B65\u4E2D";
-    notify();
-    scheduleNextCheck();
-    return "skipped";
-  }
-  window.clearTimeout(pushTimer);
-  pushTimer = 0;
-  pushFirstQueuedAt = 0;
-  busy = true;
-  lastNote = "";
-  startLeaseHeartbeat();
-  notify();
-  try {
-    const b2 = createB2(config);
-    await b2.ensureAuthorized(false);
-    for (const journal of journals) {
-      if (paused()) return "cancelled";
-      const remote = new RemoteDirectory(b2, config.prefix, journal.directory, messages[journal.directory]);
-      await journal.upload(remote, paused);
-    }
-    if (paused()) return "cancelled";
-    const now = Date.now();
-    GM_setValue(lastPushAtKey, now);
-    GM_setValue(`${prefix2}success`, new Date(now).toISOString());
-    GM_setValue(`${prefix2}error`, "");
-    clearErrorNotice();
-    failures = 0;
-    retryAfter = 0;
-    lastNote = "";
-    return "success";
-  } catch (e) {
-    const message = e instanceof Error ? e.message : "\u4E0A\u4F20\u540C\u6B65\u5931\u8D25";
-    GM_setValue(`${prefix2}error`, message);
-    retryAfter = Date.now() + Math.min(15 * 6e4, 3e4 * 2 ** Math.min(failures++, 5));
-    lastNote = "\u4E0A\u4F20\u5931\u8D25\uFF0C\u9000\u907F\u91CD\u8BD5\u4E2D";
-    notifySyncAlert(message, "warning");
-    return "error";
-  } finally {
-    busy = false;
-    releaseLease();
-    notify();
-    scheduleNextCheck();
-  }
-}
-async function synchronize(manual = false, options) {
-  const config = getConfig();
-  if (!config || paused() || busy) return "skipped";
-  if (!manual && Date.now() < retryAfter) {
-    lastNote = "\u9000\u907F\u91CD\u8BD5\u4E2D";
-    notify();
-    scheduleNextCheck();
-    return "skipped";
-  }
-  if (!manual && autoSyncBudgetExceeded()) {
-    const message = `\u4ECA\u65E5\u81EA\u52A8\u540C\u6B65\u5DF2\u6682\u505C\uFF1A\u672C\u673A B2 Class C \u8C03\u7528\u5DF2\u8FBE ${SYNC_POLICY.dailyAutoClassCLimit} \u6B21\u5B89\u5168\u4E0A\u9650\uFF0CUTC \u660E\u65E5\u81EA\u52A8\u6062\u590D\uFF08\u4ECD\u53EF\u624B\u52A8\u540C\u6B65\uFF09`;
-    GM_setValue(`${prefix2}error`, message);
-    lastNote = "\u5DF2\u89E6\u8FBE\u4ECA\u65E5\u81EA\u52A8\u62C9\u53D6\u4E0A\u9650";
-    notify();
-    notifySyncAlert(`\u4ECA\u65E5\u81EA\u52A8\u62C9\u53D6\u5DF2\u8FBE ${SYNC_POLICY.dailyAutoClassCLimit} \u6B21\u4E0A\u9650\uFF0C\u4ECD\u53EF\u624B\u52A8\u540C\u6B65`, "warning");
-    return "skipped";
-  }
-  const pullReason = options?.wake ? "wake" : "periodic";
-  if (!manual && !pullDue(Date.now(), pullReason)) {
-    if (totalPending() > 0 && viewedJournalMerged()) return pushPending();
-    lastNote = "\u51B7\u5374\u4E2D";
-    scheduleNextCheck();
-    return "skipped";
-  }
-  const leased = manual ? await acquireLeaseForManual() : acquireLease();
-  if (!leased) {
-    lastNote = "\u5176\u4ED6\u6807\u7B7E\u9875\u540C\u6B65\u4E2D";
-    notify();
-    scheduleNextCheck();
-    return "skipped";
-  }
-  window.clearTimeout(pushTimer);
-  pushTimer = 0;
-  pushFirstQueuedAt = 0;
-  busy = true;
-  lastNote = "";
-  startLeaseHeartbeat();
-  notify();
-  try {
-    const b2 = createB2(config);
-    await b2.ensureAuthorized(false);
-    const allEntries = await b2.listPrefix();
-    const { byDir, backups } = partitionPrefixEntries(allEntries, config.prefix);
-    GM_setValue(cachedBackupsKey, backups);
-    const remotes = journals.map((journal) => new RemoteDirectory(b2, config.prefix, journal.directory, messages[journal.directory], byDir.get(journal.directory) ?? []));
-    const pulled = [];
-    for (let i = 0; i < journals.length; i++) {
-      const result = await journals[i].pull(remotes[i], paused);
-      if (result === null) return "cancelled";
-      pulled.push(result);
-    }
-    if (paused()) return "cancelled";
-    journals.forEach((journal, index) => journal.apply(pulled[index]));
-    GM_setValue(lastPullAtKey, Date.now());
-    const hadPending = totalPending() > 0;
-    for (let i = 0; i < journals.length; i++) {
-      if (paused()) break;
-      await journals[i].upload(remotes[i], paused);
-    }
-    if (paused()) return "cancelled";
-    if (hadPending) GM_setValue(lastPushAtKey, Date.now());
-    const lastCompactAt = Number(GM_getValue(lastCompactAtKey, 0)) || 0;
-    if (Date.now() - lastCompactAt >= SYNC_POLICY.compactCooldownMs) {
-      try {
-        const compactOptions = {
-          threshold: SYNC_POLICY.compactThreshold,
-          maxBatchOps: SYNC_POLICY.compactMaxBatchOps,
-          maxFilesPerRound: SYNC_POLICY.compactMaxFilesPerRound
-        };
-        let hiddenTotal = 0;
-        let allBelowThreshold = true;
-        for (let i = 0; i < journals.length; i++) {
-          if (paused()) break;
-          const j = journals[i];
-          const active = remotes[i].activeIds();
-          const hidden = j.consolidate ? await j.consolidate(remotes[i], active, paused, compactOptions) : 0;
-          hiddenTotal += hidden;
-          if (active.length - hidden >= SYNC_POLICY.compactThreshold) allBelowThreshold = false;
-        }
-        if (hiddenTotal > 0 && allBelowThreshold) GM_setValue(lastCompactAtKey, Date.now());
-      } catch {
-      }
-    }
-    if (!paused()) {
-      try {
-        await runDailyBackupIfNeeded(b2, config, backups, false, "daily");
-      } catch {
-      }
-    }
-    if (paused()) return "cancelled";
-    GM_setValue(`${prefix2}success`, (/* @__PURE__ */ new Date()).toISOString());
-    GM_setValue(`${prefix2}error`, "");
-    clearErrorNotice();
-    failures = 0;
-    retryAfter = 0;
-    lastNote = "";
-    return "success";
-  } catch (e) {
-    const message = e instanceof Error ? e.message : "\u540C\u6B65\u5931\u8D25";
-    GM_setValue(`${prefix2}error`, message);
-    retryAfter = Date.now() + Math.min(15 * 6e4, 3e4 * 2 ** Math.min(failures++, 5));
-    lastNote = "\u540C\u6B65\u5931\u8D25\uFF0C\u9000\u907F\u91CD\u8BD5\u4E2D";
-    if (!manual) notifySyncAlert(message, "warning");
-    return "error";
-  } finally {
-    busy = false;
-    releaseLease();
-    notify();
-    scheduleNextCheck();
-  }
-}
-async function createCloudBackupNow() {
-  const config = getConfig();
-  if (!config) throw new Error("\u8BF7\u5148\u4FDD\u5B58 Backblaze B2 \u8FDE\u63A5\u8BBE\u7F6E");
-  if (busy) throw new Error("\u540C\u6B65\u6B63\u5728\u8FDB\u884C\uFF0C\u8BF7\u7A0D\u540E\u518D\u8BD5");
-  busy = true;
-  notify();
-  try {
-    const b2 = createB2(config);
-    await b2.ensureAuthorized(false);
-    const existing = listRemoteBackups(await b2.listPrefix("backups/"), config.prefix);
-    const uploaded = await runDailyBackupIfNeeded(b2, config, existing, true, "manual");
-    if (!uploaded) throw new Error("\u521B\u5EFA\u4E91\u7AEF\u5907\u4EFD\u5931\u8D25");
-    return uploaded;
-  } finally {
-    busy = false;
-    notify();
-  }
-}
-async function fetchCloudBackups(refresh = true) {
-  if (!refresh) {
-    const cached = GM_getValue(cachedBackupsKey, null);
-    if (Array.isArray(cached) && cached.length) return cached;
-  }
-  const config = getConfig();
-  if (!config) throw new Error("\u8BF7\u5148\u4FDD\u5B58 Backblaze B2 \u8FDE\u63A5\u8BBE\u7F6E");
-  const b2 = createB2(config);
-  const entries = await b2.listPrefix("backups/");
-  const backups = listRemoteBackups(entries, config.prefix);
-  GM_setValue(cachedBackupsKey, backups);
-  notify();
-  return backups;
-}
-async function downloadCloudBackup(fileId) {
-  const config = getConfig();
-  if (!config) throw new Error("\u8BF7\u5148\u4FDD\u5B58 Backblaze B2 \u8FDE\u63A5\u8BBE\u7F6E");
-  const b2 = createB2(config);
-  const raw = await b2.download(fileId);
-  return parseBackupSnapshot(raw);
-}
-async function restoreFromCloudBackup(fileId, mode = "sync-all") {
-  const config = getConfig();
-  if (!config) throw new Error("\u8BF7\u5148\u4FDD\u5B58 Backblaze B2 \u8FDE\u63A5\u8BBE\u7F6E");
-  if (busy) throw new Error("\u540C\u6B65\u6B63\u5728\u8FDB\u884C\uFF0C\u8BF7\u7A0D\u540E\u518D\u8BD5");
-  busy = true;
-  notify();
-  try {
-    const b2 = createB2(config);
-    await b2.ensureAuthorized(false);
-    const target = parseBackupSnapshot(await b2.download(fileId));
-    const preRestore = await buildPcBackupSnapshot("pre-restore");
-    GM_setValue(`${prefix2}preRestoreBackup`, preRestore);
-    try {
-      const existing = listRemoteBackups(GM_getValue(cachedBackupsKey, []) ?? [], config.prefix);
-      await runDailyBackupIfNeeded(b2, config, existing, true, "pre-restore");
-    } catch {
-    }
-    if (mode === "local-pause") {
-      GM_setValue(`${prefix2}paused`, true);
-    }
-    applyBackupSnapshotToPc(target);
-    pulseViewedJournal();
-    if (mode === "sync-all" && !paused()) {
-      for (const journal of journals) {
-        if (paused()) break;
-        const remote = new RemoteDirectory(b2, config.prefix, journal.directory, messages[journal.directory]);
-        await journal.upload(remote, paused);
-      }
-      const now = Date.now();
-      GM_setValue(lastPushAtKey, now);
-      GM_setValue(`${prefix2}success`, new Date(now).toISOString());
-      GM_setValue(`${prefix2}error`, "");
-      clearErrorNotice();
-    }
-    return target;
-  } finally {
-    busy = false;
-    notify();
-  }
-}
-function saveJson(value, name) {
-  const url = URL.createObjectURL(new Blob([JSON.stringify(value, null, 2)], { type: "application/json" }));
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1e3);
-}
-function downloadBackup() {
-  saveJson(viewedJournalBackup(), "atelier-before-sync.json");
-}
-function downloadLocalFollowBackup() {
-  const value = (0, import_chunk_ANJWU6BZ.localFollowBackup)();
-  if (value == null) throw new Error("\u672C\u5730\u5173\u6CE8\u5C1A\u672A\u9996\u6B21\u5408\u5E76\uFF0C\u5907\u4EFD\u5C06\u5728\u9996\u6B21\u5408\u5E76\u524D\u4FDD\u5B58");
-  saveJson(value, "atelier-local-following-before-sync.json");
-}
-async function downloadFullLocalBackup() {
-  const snapshot = await buildPcBackupSnapshot("manual");
-  saveJson(snapshot, `bili-atelier-backup-${formatUtcDate()}.json`);
-}
-function startSync() {
-  startViewedJournal(() => {
-    notify();
-    schedulePush();
-  });
-  (0, import_chunk_ANJWU6BZ.onLocalFollowMutation)(() => {
-    notify();
-    schedulePush();
-  });
-  if (typeof GM_addValueChangeListener === "function") {
-    GM_addValueChangeListener(viewedJournalPulseKey, (_, __, ___, remote) => {
-      if (remote) {
-        syncViewedJournalFromRemote(true);
-        notify();
-      }
-    });
-    for (const key of [pullIntervalKey, lastPullAtKey, `${prefix2}paused`]) {
-      GM_addValueChangeListener(key, (_, __, ___, remote) => {
-        if (remote) {
-          notify();
-          scheduleNextCheck();
-        }
-      });
-    }
-    for (const key of [lastPushAtKey, `${prefix2}success`, `${prefix2}error`, usageKey]) {
-      GM_addValueChangeListener(key, (_, __, ___, remote) => {
-        if (remote) notify();
-      });
-    }
-  }
-  const onActivity = () => recordInteraction(false);
-  if (typeof document.addEventListener === "function") {
-    for (const type of ["pointerdown", "keydown", "wheel", "scroll", "mousemove"]) {
-      document.addEventListener(type, onActivity, { passive: true, capture: true });
-    }
-  }
-  window.addEventListener("online", () => {
-    failures = 0;
-    retryAfter = 0;
-    if (lastNote === "\u9000\u907F\u91CD\u8BD5\u4E2D" || lastNote === "\u540C\u6B65\u5931\u8D25\uFF0C\u9000\u907F\u91CD\u8BD5\u4E2D" || lastNote === "\u4E0A\u4F20\u5931\u8D25\uFF0C\u9000\u907F\u91CD\u8BD5\u4E2D") lastNote = "";
-    notify();
-    triggerWake(SYNC_POLICY.wakeDelayMs);
-  });
-  window.addEventListener("pagehide", () => {
-    window.clearTimeout(pushTimer);
-    pushTimer = 0;
-    window.clearTimeout(wakeTimer);
-    wakeTimer = 0;
-    window.clearTimeout(pullTimer);
-    pullTimer = 0;
-    releaseLease();
-  });
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      window.clearTimeout(wakeTimer);
-      wakeTimer = 0;
-      window.clearTimeout(pullTimer);
-      pullTimer = 0;
-      if (!paused() && totalPending() > 0 && viewedJournalMerged()) {
-        window.clearTimeout(pushTimer);
-        pushTimer = 0;
-        pushFirstQueuedAt = 0;
-        void pushPending();
-      }
-    } else {
-      syncViewedJournalFromRemote();
-      recordInteraction(true);
-      triggerWake(SYNC_POLICY.wakeDelayMs);
-    }
-  });
-  window.addEventListener("focus", () => {
-    if (document.hidden) return;
-    syncViewedJournalFromRemote();
-    recordInteraction(true);
-    triggerWake(SYNC_POLICY.wakeDelayMs);
-  });
-  triggerWake(SYNC_POLICY.wakeDelayMs);
-}
+var notifyAtelierDataChanged = () => window.dispatchEvent(new Event("atelier-sync-applied"));
   },
   "./core-blocker-actions.js"(require, module, exports) {
 var __defProp = Object.defineProperty;
@@ -8032,9 +8150,10 @@ __export(stdin_exports, {
   ruleMenuItems: () => ruleMenuItems
 });
 module.exports = __toCommonJS(stdin_exports);
-var import_chunk_ANJWU6BZ = require("./core-blocker-content-editor.js");
-var import_chunk_GXQB555T = require("./core-core-config.js");
-var import_chunk_2DEKNVLQ = require("./core-core-bili-endpoints.js");
+var import_chunk_GUINEFIU = require("./core-blocker-content-editor.js");
+var import_chunk_ZFC6WNI5 = require("./core-core-config.js");
+var import_chunk_AKDU5LI7 = require("./core-core-bili-endpoints.js");
+var import_chunk_CMSEFQFQ = require("./core-core-info-log.js");
 var targets = /* @__PURE__ */ new WeakMap();
 function webLink(value) {
   if (!value) return "";
@@ -8054,9 +8173,9 @@ function linkMenuItems(value, label = "\u5728\u65B0\u6807\u7B7E\u9875\u4E2D\u625
     { label: "\u590D\u5236\u94FE\u63A5", disabled: !url, action: async () => {
       try {
         await navigator.clipboard.writeText(url);
-        (0, import_chunk_2DEKNVLQ.showInfoLog)("\u5DF2\u590D\u5236\u94FE\u63A5", "success");
+        (0, import_chunk_CMSEFQFQ.showInfoLog)("\u5DF2\u590D\u5236\u94FE\u63A5", "success");
       } catch {
-        (0, import_chunk_2DEKNVLQ.showInfoLog)("\u590D\u5236\u94FE\u63A5\u5931\u8D25", "error");
+        (0, import_chunk_CMSEFQFQ.showInfoLog)("\u590D\u5236\u94FE\u63A5\u5931\u8D25", "error");
       }
     } }
   ];
@@ -8065,16 +8184,16 @@ function ruleMenuItems(card, kind, seed) {
   const selection = window.getSelection();
   const selected = selection && card.contains(selection.anchorNode) && card.contains(selection.focusNode) ? selection.toString().trim() : "";
   return [
-    { label: "\u8BBE\u7F6E\u5C4F\u853D\u89C4\u5219", disabled: !import_chunk_GXQB555T.config.blocker.enabled, action: () => (0, import_chunk_ANJWU6BZ.editContentRule)(kind, selected || seed) },
-    { label: "\u7BA1\u7406\u6240\u6709\u5C4F\u853D\u89C4\u5219", disabled: !import_chunk_GXQB555T.config.blocker.enabled, action: () => (0, import_chunk_ANJWU6BZ.manageContentRules)(kind) }
+    { label: "\u8BBE\u7F6E\u5C4F\u853D\u89C4\u5219", disabled: !import_chunk_ZFC6WNI5.config.blocker.enabled, action: () => (0, import_chunk_GUINEFIU.editContentRule)(kind, selected || seed) },
+    { label: "\u7BA1\u7406\u6240\u6709\u5C4F\u853D\u89C4\u5219", disabled: !import_chunk_ZFC6WNI5.config.blocker.enabled, action: () => (0, import_chunk_GUINEFIU.manageContentRules)(kind) }
   ];
 }
 function videoActions(value) {
   const url = webLink(value);
   if (!url) return [];
   const path = new URL(url).pathname;
-  const id = (0, import_chunk_2DEKNVLQ.parseViewedId)(path.match(/\/video\/(BV[0-9A-Za-z]+)/i)?.[1] || path.match(/\/bangumi\/play\/((?:ss|ep)\d+)/)?.[1]);
-  return id ? [{ label: (0, import_chunk_GXQB555T.isViewedVideo)(id) ? "\u6807\u8BB0\u4E3A\u672A\u770B" : "\u6807\u8BB0\u4E3A\u5DF2\u770B", action: () => (0, import_chunk_GXQB555T.toggleViewedVideo)(id) }] : [];
+  const id = (0, import_chunk_AKDU5LI7.parseViewedId)(path.match(/\/video\/(BV[0-9A-Za-z]+)/i)?.[1] || path.match(/\/bangumi\/play\/((?:ss|ep)\d+)/)?.[1]);
+  return id ? [{ label: (0, import_chunk_ZFC6WNI5.isViewedVideo)(id) ? "\u6807\u8BB0\u4E3A\u672A\u770B" : "\u6807\u8BB0\u4E3A\u5DF2\u770B", action: () => (0, import_chunk_ZFC6WNI5.toggleViewedVideo)(id) }] : [];
 }
 function nativeDynamic(card) {
   const fromVue = (el) => el?.__vue__?.$props?.data ?? el?.__vueParentComponent?.props?.data;
@@ -8129,7 +8248,7 @@ function cardRuleMenu(card, kind, seed, url, uid) {
     }
     event.preventDefault();
     event.stopPropagation();
-    (0, import_chunk_GXQB555T.openMenu)(items, { x: event.clientX, y: event.clientY });
+    (0, import_chunk_ZFC6WNI5.openMenu)(items, { x: event.clientX, y: event.clientY });
   });
   targets.set(card, { kind, seed, url, uid });
 }
@@ -8179,10 +8298,10 @@ var checks = {
   ]
 };
 function readRuleSnapshotWithHistoryAliases() {
-  const rules = (0, import_chunk_ANJWU6BZ.readRuleSnapshot)();
+  const rules = (0, import_chunk_GUINEFIU.readRuleSnapshot)();
   const preciseNameAliases = new Set(rules.precise_name.map((item) => String(item)));
-  for (const entry of (0, import_chunk_2DEKNVLQ.readBlockHistory)()) {
-    if (entry.kind !== "comment" || entry.uid === void 0 || !entry.name || (0, import_chunk_ANJWU6BZ.exactMatch)(rules.precise_uid, entry.uid) === null) {
+  for (const entry of (0, import_chunk_AKDU5LI7.readBlockHistory)()) {
+    if (entry.kind !== "comment" || entry.uid === void 0 || !entry.name || (0, import_chunk_GUINEFIU.exactMatch)(rules.precise_uid, entry.uid) === null) {
       continue;
     }
     preciseNameAliases.add(entry.name);
@@ -8194,17 +8313,17 @@ function readRuleSnapshotWithHistoryAliases() {
 }
 function blockUser(uid, name, rules) {
   if (uid !== void 0) {
-    const uidMatch = (0, import_chunk_ANJWU6BZ.exactMatch)(rules.precise_uid, uid);
+    const uidMatch = (0, import_chunk_GUINEFIU.exactMatch)(rules.precise_uid, uid);
     if (uidMatch) {
       return { type: "\u7CBE\u786E UID", matching: uidMatch.matching, ruleKey: "precise_uid", ruleValue: uidMatch.matching };
     }
   }
-  const nameMatch = (0, import_chunk_ANJWU6BZ.blockExactFuzzyRegex)(name, {
+  const nameMatch = (0, import_chunk_GUINEFIU.blockExactFuzzyRegex)(name, {
     exactRules: rules.precise_name,
     fuzzyRules: rules.name,
     regexRules: rules.nameCanonical,
     options: { caseInsensitive: true },
-    onInvalidRegexRule: ({ rule, error }) => (0, import_chunk_GXQB555T.warnLog)(`\u7528\u6237\u540D\u6B63\u5219\u65E0\u6548\uFF1A${rule}`, error)
+    onInvalidRegexRule: ({ rule, error }) => (0, import_chunk_ZFC6WNI5.warnLog)(`\u7528\u6237\u540D\u6B63\u5219\u65E0\u6548\uFF1A${rule}`, error)
   });
   if (nameMatch) {
     const ruleKey = nameMatch.kind === "exact" ? "precise_name" : nameMatch.kind === "regex" ? "nameCanonical" : "name";
@@ -8215,21 +8334,21 @@ function blockUser(uid, name, rules) {
 function runCheck(check, item, rules) {
   const value = item[check.field];
   if ("exact" in check) {
-    const match2 = value ? (0, import_chunk_ANJWU6BZ.exactMatch)(rules[check.exact], value) : null;
+    const match2 = value ? (0, import_chunk_GUINEFIU.exactMatch)(rules[check.exact], value) : null;
     return match2 && { type: check.label, matching: match2.matching, ruleKey: check.exact, ruleValue: match2.matching };
   }
-  const match = (0, import_chunk_ANJWU6BZ.blockExactFuzzyRegex)(value, {
+  const match = (0, import_chunk_GUINEFIU.blockExactFuzzyRegex)(value, {
     fuzzyRules: rules[check.fuzzy],
     regexRules: rules[check.regex],
     options: { caseInsensitive: true },
-    onInvalidRegexRule: ({ rule, error }) => (0, import_chunk_GXQB555T.warnLog)(`${check.label}\u6B63\u5219\u65E0\u6548\uFF1A${rule}`, error)
+    onInvalidRegexRule: ({ rule, error }) => (0, import_chunk_ZFC6WNI5.warnLog)(`${check.label}\u6B63\u5219\u65E0\u6548\uFF1A${rule}`, error)
   });
   if (!match) return null;
   const ruleKey = match.kind === "regex" ? check.regex : check.fuzzy;
   return { type: `${check.label}${match.kind}`, matching: match.matching, ruleKey, ruleValue: match.matching };
 }
 function decideBlockableItem(item, rules) {
-  if (item.uid !== void 0 && (0, import_chunk_ANJWU6BZ.exactMatch)(rules.precise_uid_white, item.uid) !== null) {
+  if (item.uid !== void 0 && (0, import_chunk_GUINEFIU.exactMatch)(rules.precise_uid_white, item.uid) !== null) {
     return null;
   }
   const userDecision = blockUser(item.uid, item.name, rules);
@@ -8237,7 +8356,7 @@ function decideBlockableItem(item, rules) {
     return userDecision;
   }
   if (item.kind === "video" || item.kind === "dynamic") {
-    return (0, import_chunk_ANJWU6BZ.matchContent)(item.kind, item.parts ?? [{ title: item.title, video: true }, { body: item.content, video: item.kind === "video" }], rules);
+    return (0, import_chunk_GUINEFIU.matchContent)(item.kind, item.parts ?? [{ title: item.title, video: true }, { body: item.content, video: item.kind === "video" }], rules);
   }
   for (const check of checks[item.kind]) {
     const decision = runCheck(check, item, rules);
@@ -8316,7 +8435,7 @@ var actionsCss = `.${actionClass}{position:absolute;top:4px;right:4px;z-index:20
 .${homeVideoActionClass},.${homeLiveActionClass}{float:right;flex:0 0 auto;margin-left:auto}`;
 function styleCompactButton(button) {
   button.style.marginLeft = "8px";
-  (0, import_chunk_GXQB555T.styleAtelierAction)(button);
+  (0, import_chunk_ZFC6WNI5.styleAtelierAction)(button);
 }
 function actionButton(className, title = "") {
   const button = document.createElement("button");
@@ -8337,7 +8456,7 @@ function twoClicks(button, act, paint = (confirming) => {
     if (button.dataset.confirmBlock !== "true") {
       button.dataset.confirmBlock = "true";
       paint(true);
-      (0, import_chunk_2DEKNVLQ.sound)("select");
+      (0, import_chunk_CMSEFQFQ.sound)("select");
       timer = window.setTimeout(() => {
         if (button.dataset.confirmBlock === "true") {
           button.dataset.confirmBlock = "";
@@ -8352,14 +8471,14 @@ function twoClicks(button, act, paint = (confirming) => {
   });
 }
 function applyManualBlockChoices(item, rescan, choices, type = "\u624B\u52A8\u5C4F\u853D", options = {}) {
-  const feedback = options.feedback ?? (0, import_chunk_2DEKNVLQ.soundTask)();
+  const feedback = options.feedback ?? (0, import_chunk_CMSEFQFQ.soundTask)();
   const hideCurrent = options.hideCurrent !== false;
   const linkedRules = [];
   let firstError = "";
   let added = 0;
   let primaryChoice;
   for (const choice of choices) {
-    const result = (0, import_chunk_ANJWU6BZ.addRuleItem)(choice.key, choice.value);
+    const result = (0, import_chunk_GUINEFIU.addRuleItem)(choice.key, choice.value);
     if (result.status) added++;
     if (result.status || result.res === "\u5DF2\u5B58\u5728\u6B64\u5185\u5BB9") {
       const value = result.status && "value" in result ? result.value : choice.value;
@@ -8379,25 +8498,25 @@ function applyManualBlockChoices(item, rescan, choices, type = "\u624B\u52A8\u5C
       linkedRules
     };
     if (hideCurrent) {
-      (0, import_chunk_GXQB555T.hideElement)(item, manualDecision);
+      (0, import_chunk_ZFC6WNI5.hideElement)(item, manualDecision);
     } else {
-      (0, import_chunk_2DEKNVLQ.recordBlockHistory)(item, manualDecision);
+      (0, import_chunk_AKDU5LI7.recordBlockHistory)(item, manualDecision);
     }
-    (0, import_chunk_2DEKNVLQ.showInfoLog)(`${type}\uFF1A${(0, import_chunk_ANJWU6BZ.shortReadableText)((0, import_chunk_2DEKNVLQ.summarizeBlockedItem)(item), 36)}`, "success");
+    (0, import_chunk_CMSEFQFQ.showInfoLog)(`${type}\uFF1A${(0, import_chunk_GUINEFIU.shortReadableText)((0, import_chunk_AKDU5LI7.summarizeBlockedItem)(item), 36)}`, "success");
     rescan();
     if (hideCurrent) {
-      (0, import_chunk_GXQB555T.hideElement)(item, manualDecision);
+      (0, import_chunk_ZFC6WNI5.hideElement)(item, manualDecision);
     }
     feedback.finish(added > 0 ? "success" : "click");
     return true;
   }
-  void (0, import_chunk_2DEKNVLQ.atelierAlert)(firstError || "\u5F53\u524D\u5143\u7D20\u6CA1\u6709\u53EF\u63D0\u53D6\u7684\u5C4F\u853D\u5B57\u6BB5");
+  void (0, import_chunk_AKDU5LI7.atelierAlert)(firstError || "\u5F53\u524D\u5143\u7D20\u6CA1\u6709\u53EF\u63D0\u53D6\u7684\u5C4F\u853D\u5B57\u6BB5");
   feedback.finish("error");
   return false;
 }
 function alertManualFailure(message) {
-  const feedback = (0, import_chunk_2DEKNVLQ.soundTask)();
-  void (0, import_chunk_2DEKNVLQ.atelierAlert)(message);
+  const feedback = (0, import_chunk_CMSEFQFQ.soundTask)();
+  void (0, import_chunk_AKDU5LI7.atelierAlert)(message);
   feedback.finish("error");
 }
 function blockWith(item, rescan, choices, type, missing, options = {}) {
@@ -8413,8 +8532,8 @@ async function handleManualBlock(item, rescan) {
     alertManualFailure("\u5F53\u524D\u5143\u7D20\u6CA1\u6709\u53EF\u63D0\u53D6\u7684\u5C4F\u853D\u5B57\u6BB5");
     return;
   }
-  const feedback = (0, import_chunk_2DEKNVLQ.soundTask)();
-  const selected = await (0, import_chunk_2DEKNVLQ.atelierDialog)({ title: "\u9009\u62E9\u5C4F\u853D\u65B9\u5F0F", message: "\u9009\u62E9\u8981\u5C4F\u853D\u7684\u5B57\u6BB5", choices: choices.map((choice2, index) => ({ value: String(index), label: choice2.label })) });
+  const feedback = (0, import_chunk_CMSEFQFQ.soundTask)();
+  const selected = await (0, import_chunk_AKDU5LI7.atelierDialog)({ title: "\u9009\u62E9\u5C4F\u853D\u65B9\u5F0F", message: "\u9009\u62E9\u8981\u5C4F\u853D\u7684\u5B57\u6BB5", choices: choices.map((choice2, index) => ({ value: String(index), label: choice2.label })) });
   const choice = selected === null ? void 0 : choices[Number(selected)];
   if (!choice) {
     feedback.finish("cancel");
@@ -8425,7 +8544,7 @@ async function handleManualBlock(item, rescan) {
 function commentUserButton(item, rescan, className, options = {}) {
   const button = actionButton(className);
   twoClicks(button, () => blockWith(item, rescan, getUserBlockChoices(item), "\u624B\u52A8\u5C4F\u853D\u8BC4\u8BBA\u533A\u7528\u6237", "\u5F53\u524D\u8BC4\u8BBA\u6CA1\u6709\u53EF\u63D0\u53D6\u7684\u7528\u6237\u5B57\u6BB5", options));
-  (0, import_chunk_GXQB555T.styleAtelierAction)(button);
+  (0, import_chunk_ZFC6WNI5.styleAtelierAction)(button);
   return button;
 }
 function createCommentUserBlockButton(item, rescan, className) {
@@ -8445,7 +8564,7 @@ var placements = [
     create: (item, rescan) => {
       const button = actionButton(homeVideoActionClass, item.uid !== void 0 ? `\u5C4F\u853D UP ${item.uid}` : `\u5C4F\u853D UP ${item.name || ""}`);
       twoClicks(button, () => blockWith(item, rescan, getUserBlockChoices(item), "\u624B\u52A8\u5C4F\u853DUP", "\u5F53\u524D\u89C6\u9891\u5361\u7247\u6CA1\u6709\u53EF\u63D0\u53D6\u7684 UP \u5B57\u6BB5"));
-      (0, import_chunk_GXQB555T.styleAtelierAction)(button);
+      (0, import_chunk_ZFC6WNI5.styleAtelierAction)(button);
       return button;
     },
     place: (item, button) => insertAfterLinkOrAppend(firstIn(item, ".bili-video-card__info--bottom,.bili-video-card__info--owner,.video-card-info,.info,.meta") || item.insertionEl || item.el, button)
@@ -8456,7 +8575,7 @@ var placements = [
     create: (item, rescan) => {
       const button = actionButton(homeLiveActionClass, item.uid !== void 0 ? `\u5C4F\u853D\u76F4\u64AD\u4E3B\u64AD ${item.uid}` : item.name ? `\u5C4F\u853D\u76F4\u64AD\u4E3B\u64AD ${item.name}` : `\u5C4F\u853D\u76F4\u64AD\u95F4 ${item.roomId || ""}`);
       twoClicks(button, () => blockWith(item, rescan, getLiveOwnerBlockChoices(item), "\u624B\u52A8\u5C4F\u853D\u76F4\u64ADUP", "\u5F53\u524D\u76F4\u64AD\u5361\u7247\u6CA1\u6709\u53EF\u63D0\u53D6\u7684\u4E3B\u64AD\u6216\u76F4\u64AD\u95F4\u5B57\u6BB5"));
-      (0, import_chunk_GXQB555T.styleAtelierAction)(button);
+      (0, import_chunk_ZFC6WNI5.styleAtelierAction)(button);
       return button;
     },
     place: (item, button) => insertAfterLinkOrAppend(firstIn(item, ".bili-live-card__info--bottom,.bili-live-card__info,.bili-video-card__info--bottom,.bili-video-card__info--owner,.live-card__info,.room-card-info,.video-card-info,.info,.meta") || item.insertionEl || item.el, button)
@@ -8482,7 +8601,7 @@ var placements = [
         event.stopPropagation();
         void handleManualBlock(item, rescan);
       });
-      (0, import_chunk_GXQB555T.styleAtelierAction)(button);
+      (0, import_chunk_ZFC6WNI5.styleAtelierAction)(button);
       return button;
     },
     place: (item, button) => {
@@ -8499,7 +8618,7 @@ function hasManualActionButton(item) {
   );
 }
 function ensureActionButton(item, rescan) {
-  if ((0, import_chunk_GXQB555T.isHiddenElement)(item.el) || hasManualActionButton(item)) return;
+  if ((0, import_chunk_ZFC6WNI5.isHiddenElement)(item.el) || hasManualActionButton(item)) return;
   const placement = placements.find((candidate) => candidate.applies(item));
   if (!placement) return;
   placement.place(item, placement.create(item, rescan));
@@ -8551,16 +8670,16 @@ function handleOwnerBlock(user, target, rescan) {
 }
 var userKey = (user) => `${user.uid ?? ""}|${user.name ?? ""}`;
 function ownerBlockedRules(user) {
-  const rules = (0, import_chunk_ANJWU6BZ.readRuleSnapshot)();
+  const rules = (0, import_chunk_GUINEFIU.readRuleSnapshot)();
   const blockedRules = [];
   if (user.uid !== void 0) {
-    const uidMatch = (0, import_chunk_ANJWU6BZ.exactMatch)(rules.precise_uid, user.uid);
+    const uidMatch = (0, import_chunk_GUINEFIU.exactMatch)(rules.precise_uid, user.uid);
     if (uidMatch) {
       blockedRules.push({ key: "precise_uid", value: uidMatch.matching });
     }
   }
   if (user.name) {
-    const nameMatch = (0, import_chunk_ANJWU6BZ.exactMatch)(rules.precise_name, user.name);
+    const nameMatch = (0, import_chunk_GUINEFIU.exactMatch)(rules.precise_name, user.name);
     if (nameMatch) {
       blockedRules.push({ key: "precise_name", value: nameMatch.matching });
     }
@@ -8583,16 +8702,16 @@ function handleOwnerUnblock(user, rescan) {
   if (blockedRules.length === 0) {
     return false;
   }
-  const failures = blockedRules.map((rule) => (0, import_chunk_ANJWU6BZ.removeRuleItem)(rule.key, rule.value)).filter((result) => !result.status);
+  const failures = blockedRules.map((rule) => (0, import_chunk_GUINEFIU.removeRuleItem)(rule.key, rule.value)).filter((result) => !result.status);
   if (failures.length > 0) {
     alertManualFailure(String(failures[0].res));
     return false;
   }
-  (0, import_chunk_2DEKNVLQ.removeHistoryByRules)(blockedRules);
-  (0, import_chunk_2DEKNVLQ.notifyBlockHistoryChanged)();
-  (0, import_chunk_2DEKNVLQ.showInfoLog)(`\u5DF2\u89E3\u9664\u5C4F\u853D\uFF1A${user.name || user.uid || "\u5F53\u524DUP"}`, "success");
+  (0, import_chunk_AKDU5LI7.removeHistoryByRules)(blockedRules);
+  (0, import_chunk_AKDU5LI7.notifyBlockHistoryChanged)();
+  (0, import_chunk_CMSEFQFQ.showInfoLog)(`\u5DF2\u89E3\u9664\u5C4F\u853D\uFF1A${user.name || user.uid || "\u5F53\u524DUP"}`, "success");
   rescan();
-  (0, import_chunk_2DEKNVLQ.sound)("success");
+  (0, import_chunk_CMSEFQFQ.sound)("success");
   return true;
 }
 function createOwnerBlockToggle(user, target, rescan, className) {
@@ -8607,15 +8726,15 @@ function createOwnerBlockToggle(user, target, rescan, className) {
   }, paint);
   const follow = () => {
     if (!button.isConnected) {
-      document.removeEventListener(import_chunk_2DEKNVLQ.historyChangedEvent, follow);
+      document.removeEventListener(import_chunk_AKDU5LI7.historyChangedEvent, follow);
       window.removeEventListener("atelier-sync-applied", follow);
       return;
     }
     if (button.dataset.confirmBlock !== "true") paint();
   };
-  document.addEventListener(import_chunk_2DEKNVLQ.historyChangedEvent, follow);
+  document.addEventListener(import_chunk_AKDU5LI7.historyChangedEvent, follow);
   window.addEventListener("atelier-sync-applied", follow);
-  (0, import_chunk_GXQB555T.styleAtelierAction)(button);
+  (0, import_chunk_ZFC6WNI5.styleAtelierAction)(button);
   return button;
 }
 function ensureSpaceProfileBlockButton(rescan) {
@@ -8664,7 +8783,7 @@ function ensureProfileBlockButtons(rescan) {
     }
     const existing = searchRoot.querySelector(`.${profileActionClass}`);
     if (existing) {
-      (0, import_chunk_GXQB555T.placeVideoUpAction)(searchRoot, existing, "block");
+      (0, import_chunk_ZFC6WNI5.placeVideoUpAction)(searchRoot, existing, "block");
       continue;
     }
     const user = extractProfileUser(container);
@@ -8677,15 +8796,15 @@ function ensureProfileBlockButtons(rescan) {
     button.addEventListener("click", (event) => {
       event.preventDefault();
       event.stopPropagation();
-      const feedback = (0, import_chunk_2DEKNVLQ.soundTask)();
-      const result = user.uid !== void 0 ? (0, import_chunk_ANJWU6BZ.addRuleItem)("precise_uid", user.uid) : (0, import_chunk_ANJWU6BZ.addRuleItem)("precise_name", user.name);
-      void (0, import_chunk_2DEKNVLQ.atelierAlert)(String(result.res));
+      const feedback = (0, import_chunk_CMSEFQFQ.soundTask)();
+      const result = user.uid !== void 0 ? (0, import_chunk_GUINEFIU.addRuleItem)("precise_uid", user.uid) : (0, import_chunk_GUINEFIU.addRuleItem)("precise_name", user.name);
+      void (0, import_chunk_AKDU5LI7.atelierAlert)(String(result.res));
       feedback.finish(result.status ? "success" : result.res === "\u5DF2\u5B58\u5728\u6B64\u5185\u5BB9" ? "click" : "error");
       if (result.status) {
         rescan();
       }
     });
-    if ((0, import_chunk_GXQB555T.placeVideoUpAction)(searchRoot, button, "block")) continue;
+    if ((0, import_chunk_ZFC6WNI5.placeVideoUpAction)(searchRoot, button, "block")) continue;
     insertAfterLinkOrAppend(target, button);
   }
 }
@@ -8694,17 +8813,17 @@ function createUpBlockButton(user, rescan) {
   return button;
 }
 function localHiddenNote(hidden) {
-  return hidden > 0 && (0, import_chunk_2DEKNVLQ.readUiPreferences)().hiddenCount && !(0, import_chunk_GXQB555T.isShowingBlocked)() ? ` \xB7 \u672C\u5730\u9690\u85CF ${hidden}` : "";
+  return hidden > 0 && (0, import_chunk_CMSEFQFQ.readUiPreferences)().hiddenCount && !(0, import_chunk_ZFC6WNI5.isShowingBlocked)() ? ` \xB7 \u672C\u5730\u9690\u85CF ${hidden}` : "";
 }
 function onLocalHiddenNoteChange(paint, signal) {
-  window.addEventListener(import_chunk_2DEKNVLQ.appearanceChanged, paint, { signal });
-  window.addEventListener(import_chunk_GXQB555T.blockedVisibilityChangedEvent, paint, { signal });
+  window.addEventListener(import_chunk_CMSEFQFQ.appearanceChanged, paint, { signal });
+  window.addEventListener(import_chunk_ZFC6WNI5.blockedVisibilityChangedEvent, paint, { signal });
 }
 var commentTags = /* @__PURE__ */ new Set(["BILI-COMMENT-THREAD-RENDERER", "BILI-COMMENT-REPLY-RENDERER"]);
 var composedParent = (node) => node.parentNode instanceof ShadowRoot ? node.parentNode.host : node.parentNode;
 function hiddenComments(area) {
   let hidden = 0;
-  for (const element of (0, import_chunk_GXQB555T.concealedElements)()) {
+  for (const element of (0, import_chunk_ZFC6WNI5.concealedElements)()) {
     if (!element.isConnected || !commentTags.has(element.tagName)) continue;
     let inside = false, underHidden = false;
     for (let node = composedParent(element); node; node = composedParent(node)) {
@@ -8712,7 +8831,7 @@ function hiddenComments(area) {
         inside = true;
         break;
       }
-      if (node instanceof HTMLElement && commentTags.has(node.tagName) && (0, import_chunk_GXQB555T.isHiddenElement)(node)) underHidden = true;
+      if (node instanceof HTMLElement && commentTags.has(node.tagName) && (0, import_chunk_ZFC6WNI5.isHiddenElement)(node)) underHidden = true;
     }
     if (inside && !underHidden) hidden++;
   }
@@ -8821,7 +8940,8 @@ __export(stdin_exports, {
   writeRuleList: () => writeRuleList
 });
 module.exports = __toCommonJS(stdin_exports);
-var import_chunk_2DEKNVLQ = require("./core-core-bili-endpoints.js");
+var import_chunk_AKDU5LI7 = require("./core-core-bili-endpoints.js");
+var import_chunk_CMSEFQFQ = require("./core-core-info-log.js");
 var uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 var lexical = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 var validUuid = (value) => typeof value === "string" && value.length === 36 && uuidPattern.test(value);
@@ -9288,7 +9408,7 @@ function pruneHiddenLocalFollowKeys(hiddenIds) {
     }
   }
 }
-var localFollowApiUrl = (value) => (0, import_chunk_2DEKNVLQ.allowedRead)(import_chunk_2DEKNVLQ.endpoints.gm, value, "\u65E0\u6548\u7684\u672C\u5730\u5173\u6CE8\u53EA\u8BFB\u63A5\u53E3");
+var localFollowApiUrl = (value) => (0, import_chunk_AKDU5LI7.allowedRead)(import_chunk_AKDU5LI7.endpoints.gm, value, "\u65E0\u6548\u7684\u672C\u5730\u5173\u6CE8\u53EA\u8BFB\u63A5\u53E3");
 var localFollowGmRequest = (value, signal) => new Promise((resolve, reject) => {
   const url = localFollowApiUrl(value);
   let done = false, request;
@@ -9319,15 +9439,15 @@ var localFollowGmRequest = (value, signal) => new Promise((resolve, reject) => {
       onload: (response) => {
         try {
           if (response.finalUrl) localFollowApiUrl(response.finalUrl);
-          if (response.status < 200 || response.status >= 300) throw new import_chunk_2DEKNVLQ.BiliReadError(`\u8BFB\u53D6\u5931\u8D25\uFF1AHTTP ${response.status}`, response.status);
+          if (response.status < 200 || response.status >= 300) throw new import_chunk_AKDU5LI7.BiliReadError(`\u8BFB\u53D6\u5931\u8D25\uFF1AHTTP ${response.status}`, response.status);
           const raw = JSON.parse(response.responseText);
           finish(void 0, raw);
         } catch (error) {
           finish(error);
         }
       },
-      onerror: () => finish(new import_chunk_2DEKNVLQ.BiliReadError("\u7F51\u7EDC\u8BFB\u53D6\u5931\u8D25\uFF0C\u8BF7\u624B\u52A8\u91CD\u8BD5")),
-      ontimeout: () => finish(new import_chunk_2DEKNVLQ.BiliReadError("\u8BFB\u53D6\u8D85\u65F6\uFF0C\u8BF7\u624B\u52A8\u91CD\u8BD5")),
+      onerror: () => finish(new import_chunk_AKDU5LI7.BiliReadError("\u7F51\u7EDC\u8BFB\u53D6\u5931\u8D25\uFF0C\u8BF7\u624B\u52A8\u91CD\u8BD5")),
+      ontimeout: () => finish(new import_chunk_AKDU5LI7.BiliReadError("\u8BFB\u53D6\u8D85\u65F6\uFF0C\u8BF7\u624B\u52A8\u91CD\u8BD5")),
       onabort: cancel
     });
   } catch (error) {
@@ -9374,14 +9494,14 @@ function localFollowWbiQuery(params, key, now = Date.now()) {
 var beijingDay = (now = Date.now()) => new Date(now + 8 * 36e5).toISOString().slice(0, 10);
 var spaceDeviceReqJson = '{"platform":"web","device":"pc","spmid":"333.1387"}';
 function shouldInvalidateWbi(error, raw) {
-  const status = error instanceof import_chunk_2DEKNVLQ.BiliReadError ? error.status : 0;
+  const status = error instanceof import_chunk_AKDU5LI7.BiliReadError ? error.status : 0;
   const code = Number(raw?.code);
   return status === 412 || code === -352 || code === -403 || code === -412 || code === 412;
 }
 function successful(raw) {
   if (!raw || raw.code !== 0 || !raw.data || typeof raw.data !== "object") {
     const code = Number(raw?.code);
-    throw new import_chunk_2DEKNVLQ.BiliReadError(typeof raw?.message === "string" ? raw.message : "\u63A5\u53E3\u8FD4\u56DE\u65E0\u6548\u8D44\u6599", [412, 429].includes(Math.abs(code)) ? Math.abs(code) : 0);
+    throw new import_chunk_AKDU5LI7.BiliReadError(typeof raw?.message === "string" ? raw.message : "\u63A5\u53E3\u8FD4\u56DE\u65E0\u6548\u8D44\u6599", [412, 429].includes(Math.abs(code)) ? Math.abs(code) : 0);
   }
   return raw.data;
 }
@@ -9427,7 +9547,7 @@ var LocalFollowApi = class {
         return "";
       }
     }).join("");
-    if (!/^[0-9a-f]{64}$/i.test(pieces)) throw new import_chunk_2DEKNVLQ.BiliReadError("\u672A\u53D6\u5F97\u516C\u5F00\u7B7E\u540D\u4FE1\u606F", [412, 429].includes(Math.abs(Number(raw?.code))) ? Math.abs(Number(raw.code)) : 0);
+    if (!/^[0-9a-f]{64}$/i.test(pieces)) throw new import_chunk_AKDU5LI7.BiliReadError("\u672A\u53D6\u5F97\u516C\u5F00\u7B7E\u540D\u4FE1\u606F", [412, 429].includes(Math.abs(Number(raw?.code))) ? Math.abs(Number(raw.code)) : 0);
     this.key = mixin.map((index) => pieces[index]).join("");
     this.keyDay = day;
     return this.key;
@@ -9454,7 +9574,7 @@ var LocalFollowApi = class {
     }
     if (shouldInvalidateWbi(void 0, raw)) this.invalidateSigningKey();
     const data = successful(raw);
-    if (!Array.isArray(data.items)) throw new import_chunk_2DEKNVLQ.BiliReadError("\u52A8\u6001\u9875\u683C\u5F0F\u65E0\u6548\uFF0C\u4FDD\u7559\u5DF2\u6709\u8BB0\u5F55");
+    if (!Array.isArray(data.items)) throw new import_chunk_AKDU5LI7.BiliReadError("\u52A8\u6001\u9875\u683C\u5F0F\u65E0\u6548\uFF0C\u4FDD\u7559\u5DF2\u6709\u8BB0\u5F55");
     return data;
   }
   /** Reads an account-feed page with the page's own parameters. A changed
@@ -9478,7 +9598,7 @@ var LocalFollowApi = class {
     }
     if (signed && shouldInvalidateWbi(void 0, raw)) this.invalidateSigningKey();
     const data = successful(raw);
-    if (!Array.isArray(data.items)) throw new import_chunk_2DEKNVLQ.BiliReadError("\u52A8\u6001\u9875\u683C\u5F0F\u65E0\u6548");
+    if (!Array.isArray(data.items)) throw new import_chunk_AKDU5LI7.BiliReadError("\u52A8\u6001\u9875\u683C\u5F0F\u65E0\u6548");
     return data;
   }
 };
@@ -9681,10 +9801,10 @@ function readRuleList(key) {
   const integer = integerRuleKeys.has(key);
   return normalizeStoredRules(GM_getValue(key, []), integer);
 }
-var syncedRules = { precise_uid: { prefix: "u:", key: import_chunk_2DEKNVLQ.uidKey }, precise_name: { prefix: "n:", key: import_chunk_2DEKNVLQ.nameKey } };
+var syncedRules = { precise_uid: { prefix: "u:", key: import_chunk_AKDU5LI7.uidKey }, precise_name: { prefix: "n:", key: import_chunk_AKDU5LI7.nameKey } };
 var isSyncedRule = (key) => Object.prototype.hasOwnProperty.call(syncedRules, key);
 var journal;
-var keysOf = (key, values) => new Set(values.map(syncedRules[key].key).filter(import_chunk_2DEKNVLQ.validKey));
+var keysOf = (key, values) => new Set(values.map(syncedRules[key].key).filter(import_chunk_AKDU5LI7.validKey));
 function writeRuleList(key, values) {
   const integer = integerRuleKeys.has(key);
   const normalized = normalizeStoredRules(values, integer);
@@ -9696,10 +9816,10 @@ var blockedUserSyncStore = {
   keys: () => /* @__PURE__ */ new Set([...keysOf("precise_uid", readRuleList("precise_uid")), ...keysOf("precise_name", readRuleList("precise_name"))]),
   applySync(desired) {
     const mine = new Set([...desired].filter((key) => key.startsWith("u:") || key.startsWith("n:")));
-    if ((0, import_chunk_2DEKNVLQ.sameKeys)(mine, blockedUserSyncStore.keys())) return false;
+    if ((0, import_chunk_AKDU5LI7.sameKeys)(mine, blockedUserSyncStore.keys())) return false;
     for (const key of Object.keys(syncedRules)) {
       const { prefix: prefix2, key: toKey } = syncedRules[key];
-      const local = readRuleList(key).filter((value) => !(0, import_chunk_2DEKNVLQ.validKey)(toKey(value)));
+      const local = readRuleList(key).filter((value) => !(0, import_chunk_AKDU5LI7.validKey)(toKey(value)));
       const synced = [...mine].filter((entry) => entry.startsWith(prefix2)).map((entry) => entry.slice(prefix2.length));
       GM_setValue(key, normalizeStoredRules([...local, ...synced], integerRuleKeys.has(key)));
     }
@@ -9782,14 +9902,14 @@ function formatRuleText(values) {
   return values.join("\n");
 }
 function modal(title) {
-  (0, import_chunk_2DEKNVLQ.ensureLunaTheme)();
-  const dialog = (0, import_chunk_2DEKNVLQ.element)("dialog", "atelier-dialog xp-window");
+  (0, import_chunk_CMSEFQFQ.ensureLunaTheme)();
+  const dialog = (0, import_chunk_AKDU5LI7.element)("dialog", "atelier-dialog xp-window");
   dialog.setAttribute("data-bili-blocker-ui", "true");
   dialog.setAttribute("aria-label", title);
-  const header = (0, import_chunk_2DEKNVLQ.element)("header", "xp-caption");
-  header.append((0, import_chunk_2DEKNVLQ.element)("h2", "", title));
-  const body = (0, import_chunk_2DEKNVLQ.element)("div", "atelier-dialog-body");
-  const actions = (0, import_chunk_2DEKNVLQ.element)("div", "atelier-dialog-actions");
+  const header = (0, import_chunk_AKDU5LI7.element)("header", "xp-caption");
+  header.append((0, import_chunk_AKDU5LI7.element)("h2", "", title));
+  const body = (0, import_chunk_AKDU5LI7.element)("div", "atelier-dialog-body");
+  const actions = (0, import_chunk_AKDU5LI7.element)("div", "atelier-dialog-actions");
   dialog.append(header, body, actions);
   dialog.addEventListener("close", () => dialog.remove());
   const close = () => {
@@ -9807,13 +9927,13 @@ function modal(title) {
 }
 function editContentRule(scope, seed = "", original, changed) {
   const { body, actions, close } = modal(original ? "\u7F16\u8F91\u5185\u5BB9\u89C4\u5219" : "\u6DFB\u52A0\u5185\u5BB9\u89C4\u5219");
-  const value = (0, import_chunk_2DEKNVLQ.element)("input");
+  const value = (0, import_chunk_AKDU5LI7.element)("input");
   value.value = original?.value ?? seed;
-  const label = (0, import_chunk_2DEKNVLQ.element)("label", "", "\u5339\u914D\u5185\u5BB9 ");
+  const label = (0, import_chunk_AKDU5LI7.element)("label", "", "\u5339\u914D\u5185\u5BB9 ");
   label.append(value);
   body.append(label);
   function choice(title, choices, selected) {
-    const label2 = (0, import_chunk_2DEKNVLQ.element)("label", "", title + " "), select = (0, import_chunk_2DEKNVLQ.element)("select");
+    const label2 = (0, import_chunk_AKDU5LI7.element)("label", "", title + " "), select = (0, import_chunk_AKDU5LI7.element)("select");
     for (const [id, name] of Object.entries(choices)) select.add(new Option(String(name), id));
     select.value = selected;
     label2.append(select);
@@ -9825,7 +9945,7 @@ function editContentRule(scope, seed = "", original, changed) {
   const mode = choice("\u65B9\u5F0F", modeNames, original?.mode ?? "keyword");
   const range = choice("\u8303\u56F4", scopeNames, original?.scope ?? scope);
   const fields2 = choice("\u5B57\u6BB5", fieldNames, original?.fields ?? (scope === "dynamic" ? "text" : "title"));
-  const error = (0, import_chunk_2DEKNVLQ.element)("span");
+  const error = (0, import_chunk_AKDU5LI7.element)("span");
   error.setAttribute("role", "alert");
   body.append(error);
   function save() {
@@ -9852,12 +9972,12 @@ function editContentRule(scope, seed = "", original, changed) {
         return;
       }
       if (original) removeRuleItem(contentKey(original), original.value);
-      (0, import_chunk_2DEKNVLQ.notifyAtelierDataChanged)();
+      (0, import_chunk_CMSEFQFQ.notifyAtelierDataChanged)();
       changed?.();
     }
     close();
   }
-  actions.append((0, import_chunk_2DEKNVLQ.button)("\u4FDD\u5B58", save), (0, import_chunk_2DEKNVLQ.button)("\u53D6\u6D88", close));
+  actions.append((0, import_chunk_AKDU5LI7.button)("\u4FDD\u5B58", save), (0, import_chunk_AKDU5LI7.button)("\u53D6\u6D88", close));
   value.addEventListener("keydown", (event) => {
     if (event.key === "Enter" && !event.isComposing) save();
   });
@@ -9872,14 +9992,14 @@ function manageContentRules(scope) {
     body.replaceChildren();
     for (const group of contentGroups) for (const pattern of readRuleList(group.key)) {
       const rule = { ...group, value: String(pattern) };
-      const row = (0, import_chunk_2DEKNVLQ.element)("div", "luna-rule-row");
+      const row = (0, import_chunk_AKDU5LI7.element)("div", "luna-rule-row");
       row.append(
-        (0, import_chunk_2DEKNVLQ.element)("strong", "", rule.value),
-        (0, import_chunk_2DEKNVLQ.element)("div", "", [modeNames[rule.mode], scopeNames[rule.scope], fieldNames[rule.fields]].join(" \xB7 ")),
-        (0, import_chunk_2DEKNVLQ.button)("\u7F16\u8F91", () => editContentRule(scope, "", rule, draw)),
-        (0, import_chunk_2DEKNVLQ.button)("\u5220\u9664", () => {
+        (0, import_chunk_AKDU5LI7.element)("strong", "", rule.value),
+        (0, import_chunk_AKDU5LI7.element)("div", "", [modeNames[rule.mode], scopeNames[rule.scope], fieldNames[rule.fields]].join(" \xB7 ")),
+        (0, import_chunk_AKDU5LI7.button)("\u7F16\u8F91", () => editContentRule(scope, "", rule, draw)),
+        (0, import_chunk_AKDU5LI7.button)("\u5220\u9664", () => {
           removeRuleItem(group.key, rule.value);
-          (0, import_chunk_2DEKNVLQ.notifyAtelierDataChanged)();
+          (0, import_chunk_CMSEFQFQ.notifyAtelierDataChanged)();
           draw();
         })
       );
@@ -9888,7 +10008,7 @@ function manageContentRules(scope) {
     if (!body.childElementCount) body.textContent = "\u6682\u65E0\u5185\u5BB9\u89C4\u5219";
   }
   draw();
-  actions.append((0, import_chunk_2DEKNVLQ.button)("\u6DFB\u52A0\u89C4\u5219", () => editContentRule(scope, "", void 0, draw)), (0, import_chunk_2DEKNVLQ.button)("\u5173\u95ED", close));
+  actions.append((0, import_chunk_AKDU5LI7.button)("\u6DFB\u52A0\u89C4\u5219", () => editContentRule(scope, "", void 0, draw)), (0, import_chunk_AKDU5LI7.button)("\u5173\u95ED", close));
 }
 var userRuleKeys = /* @__PURE__ */ new Set(["precise_uid", "precise_name", "name", "nameCanonical"]);
 function formatHistoryTime(timestamp) {
@@ -10038,24 +10158,24 @@ function renderHistoryPanel(panel, rescan) {
   refreshButton.textContent = "\u5237\u65B0";
   refreshButton.addEventListener("click", () => {
     renderHistoryPanel(panel, rescan);
-    (0, import_chunk_2DEKNVLQ.sound)("click");
+    (0, import_chunk_CMSEFQFQ.sound)("click");
   });
   headerActions.appendChild(refreshButton);
   const clearButton = document.createElement("button");
   clearButton.type = "button";
   clearButton.textContent = "\u6E05\u7A7A";
   clearButton.addEventListener("click", () => {
-    const changed = (0, import_chunk_2DEKNVLQ.readBlockHistory)().length > 0;
-    (0, import_chunk_2DEKNVLQ.writeBlockHistory)([]);
+    const changed = (0, import_chunk_AKDU5LI7.readBlockHistory)().length > 0;
+    (0, import_chunk_AKDU5LI7.writeBlockHistory)([]);
     renderHistoryPanel(panel, rescan);
-    (0, import_chunk_2DEKNVLQ.sound)(changed ? "delete" : "click");
+    (0, import_chunk_CMSEFQFQ.sound)(changed ? "delete" : "click");
   });
   headerActions.appendChild(clearButton);
   header.appendChild(headerActions);
   panel.appendChild(header);
   const body = document.createElement("div");
   body.className = "bili-blocker-history-body";
-  const history = (0, import_chunk_2DEKNVLQ.readBlockHistory)();
+  const history = (0, import_chunk_AKDU5LI7.readBlockHistory)();
   if (history.length === 0) {
     appendText(body, "div", "bili-blocker-history-empty", "\u8FD8\u6CA1\u6709\u5C4F\u853D\u8BB0\u5F55");
     panel.appendChild(body);
@@ -10076,22 +10196,22 @@ function renderHistoryPanel(panel, rescan) {
     footer.className = "bili-blocker-history-footer";
     const unblockButton = document.createElement("button");
     unblockButton.type = "button";
-    const removableRules = (0, import_chunk_2DEKNVLQ.entryRuleReferences)(entry);
+    const removableRules = (0, import_chunk_AKDU5LI7.entryRuleReferences)(entry);
     if (removableRules.length > 0) {
       unblockButton.textContent = "\u89E3\u9664";
       unblockButton.addEventListener("click", () => {
-        const feedback = (0, import_chunk_2DEKNVLQ.soundTask)(void 0, () => panel.isConnected && !panel.hidden);
+        const feedback = (0, import_chunk_CMSEFQFQ.soundTask)(void 0, () => panel.isConnected && !panel.hidden);
         const results = removableRules.map((rule) => removeRuleItem(rule.key, rule.value));
         const failures = results.filter((result) => !result.status && result.res !== "\u89C4\u5219\u4E0D\u5B58\u5728");
         if (failures.length === 0) {
-          (0, import_chunk_2DEKNVLQ.removeHistoryByRules)(removableRules);
-          (0, import_chunk_2DEKNVLQ.showInfoLog)(`\u5DF2\u89E3\u9664\u5C4F\u853D\uFF1A${historyEntrySummary(entry)}`, "success");
+          (0, import_chunk_AKDU5LI7.removeHistoryByRules)(removableRules);
+          (0, import_chunk_CMSEFQFQ.showInfoLog)(`\u5DF2\u89E3\u9664\u5C4F\u853D\uFF1A${historyEntrySummary(entry)}`, "success");
           rescan();
           renderHistoryPanel(panel, rescan);
           feedback.finish(results.some((result) => result.status) ? "success" : "click");
           return;
         }
-        void (0, import_chunk_2DEKNVLQ.atelierAlert)(String(failures[0].res));
+        void (0, import_chunk_AKDU5LI7.atelierAlert)(String(failures[0].res));
         feedback.finish("error");
       });
     } else {
@@ -10103,6 +10223,600 @@ function renderHistoryPanel(panel, rescan) {
     body.appendChild(item);
   }
   panel.appendChild(body);
+}
+  },
+  "./core-cast-protocol.js"(require, module, exports) {
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+var stdin_exports = {};
+__export(stdin_exports, {
+  CAST_BRIDGE_SCHEMA: () => CAST_BRIDGE_SCHEMA,
+  CAST_BRIDGE_VERSION: () => CAST_BRIDGE_VERSION,
+  DEFAULT_CAST_BRIDGE_URL: () => DEFAULT_CAST_BRIDGE_URL,
+  castConfigChanged: () => castConfigChanged,
+  checkBridgeHealth: () => checkBridgeHealth,
+  clearBridgeConfig: () => clearBridgeConfig,
+  extractLiveRoomIdFromLocation: () => extractLiveRoomIdFromLocation,
+  formatCastClock: () => formatCastClock,
+  getBridgeConfig: () => getBridgeConfig,
+  getCastPrefs: () => getCastPrefs,
+  getCastStatus: () => getCastStatus,
+  listBridgeDevices: () => listBridgeDevices,
+  parseCastBridgeConfig: () => parseCastBridgeConfig,
+  probeBridgeDevice: () => probeBridgeDevice,
+  saveBridgeConfig: () => saveBridgeConfig,
+  saveCastPrefs: () => saveCastPrefs,
+  scanBridgeDevices: () => scanBridgeDevices,
+  sendCastControl: () => sendCastControl,
+  startBridgeCast: () => startBridgeCast,
+  startCastStorageRelay: () => startCastStorageRelay
+});
+module.exports = __toCommonJS(stdin_exports);
+var import_chunk_CMSEFQFQ = require("./core-core-info-log.js");
+var CAST_BRIDGE_SCHEMA = "bili-atelier-cast-bridge";
+var CAST_BRIDGE_VERSION = 1;
+var CAST_BRIDGE_DEFAULT_PORT = 49321;
+var DEFAULT_CAST_BRIDGE_HOST = "192.168.42.151";
+var DEFAULT_CAST_BRIDGE_URL = `http://${DEFAULT_CAST_BRIDGE_HOST}:${CAST_BRIDGE_DEFAULT_PORT}`;
+var TOKEN_RE = /^[A-Za-z0-9_-]{16,128}$/;
+var LAN_DOMAIN_RE = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/;
+var IPV4_RE = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/;
+var MEDIA_KINDS = /* @__PURE__ */ new Set(["ugc", "pgc", "live"]);
+var PROTOCOL_PREFS = /* @__PURE__ */ new Set(["auto", "nva", "dlna"]);
+var CONTROL_ACTIONS = /* @__PURE__ */ new Set([
+  "play",
+  "pause",
+  "resume",
+  "stop",
+  "seek",
+  "volume",
+  "danmaku",
+  "speed",
+  "quality",
+  "switchPart"
+]);
+function isAllowedLanIpv4(host) {
+  const m = IPV4_RE.exec(host);
+  if (!m) return false;
+  const a = Number(m[1]), b = Number(m[2]), c = Number(m[3]), d = Number(m[4]);
+  if (a > 255 || b > 255 || c > 255 || d > 255) return false;
+  if (a === 127) return true;
+  if (a === 10) return true;
+  if (a === 172 && b >= 16 && b <= 31) return true;
+  if (a === 192 && b === 168) return true;
+  if (a === 169 && b === 254) return true;
+  return false;
+}
+function isAllowedLanHost(rawHost) {
+  const host = String(rawHost || "").trim().toLowerCase();
+  if (!host || host.includes(":")) return false;
+  if (host === "localhost") return true;
+  if (IPV4_RE.test(host)) return isAllowedLanIpv4(host);
+  if (!LAN_DOMAIN_RE.test(host)) return false;
+  return host.endsWith(".lan") || host.endsWith(".local");
+}
+function validateCastBridgeUrl(raw) {
+  if (typeof raw !== "string") throw new Error("\u6295\u5C4F\u6865\u63A5\u5730\u5740\u5FC5\u987B\u662F\u5B57\u7B26\u4E32");
+  const trimmed = raw.trim();
+  if (!trimmed) throw new Error("\u6295\u5C4F\u6865\u63A5\u5730\u5740\u4E0D\u80FD\u4E3A\u7A7A");
+  if (trimmed.includes("[")) throw new Error("\u6682\u4E0D\u652F\u6301 IPv6 \u6865\u63A5\u5730\u5740\uFF0C\u8BF7\u4F7F\u7528\u5C40\u57DF\u7F51 IPv4 \u6216 .lan/.local \u57DF\u540D");
+  let url;
+  try {
+    url = new URL(trimmed);
+  } catch {
+    throw new Error(`\u65E0\u6548\u7684\u6295\u5C4F\u6865\u63A5\u5730\u5740: ${trimmed}`);
+  }
+  const scheme = url.protocol.toLowerCase();
+  if (scheme !== "http:" && scheme !== "https:") {
+    throw new Error(`\u6295\u5C4F\u6865\u63A5\u5730\u5740\u4EC5\u652F\u6301 http \u6216 https: ${trimmed}`);
+  }
+  if (url.username || url.password) {
+    throw new Error("\u6295\u5C4F\u6865\u63A5\u5730\u5740\u4E0D\u80FD\u5305\u542B\u7528\u6237\u540D\u6216\u5BC6\u7801");
+  }
+  if (url.search || url.hash) {
+    throw new Error("\u6295\u5C4F\u6865\u63A5\u5730\u5740\u4E0D\u80FD\u5305\u542B\u67E5\u8BE2\u53C2\u6570\u6216\u951A\u70B9");
+  }
+  if (url.pathname && url.pathname !== "/") {
+    throw new Error("\u6295\u5C4F\u6865\u63A5\u5730\u5740\u4E0D\u80FD\u5305\u542B\u5B50\u8DEF\u5F84");
+  }
+  const host = url.hostname.toLowerCase();
+  if (!isAllowedLanHost(host)) {
+    throw new Error(`\u4EC5\u5141\u8BB8\u5C40\u57DF\u7F51 IP\u3001localhost\u3001*.lan \u6216 *.local \u5730\u5740: ${host}`);
+  }
+  if (url.port) {
+    const portNum = Number(url.port);
+    if (!Number.isInteger(portNum) || portNum < 1 || portNum > 65535) {
+      throw new Error(`\u7AEF\u53E3\u8D85\u51FA\u8303\u56F4: ${url.port}`);
+    }
+  }
+  const portPart = url.port ? `:${url.port}` : "";
+  return `${scheme}//${host}${portPart}`;
+}
+function validateCastBridgeToken(raw) {
+  if (typeof raw !== "string") throw new Error("\u6865\u63A5\u5BC6\u94A5\u5FC5\u987B\u662F\u5B57\u7B26\u4E32");
+  const trimmed = raw.trim();
+  if (!TOKEN_RE.test(trimmed)) {
+    throw new Error("\u6865\u63A5\u5BC6\u94A5\u9700\u4E3A 16-128 \u4F4D\u5B57\u6BCD\u3001\u6570\u5B57\u3001\u4E0B\u5212\u7EBF\u6216\u77ED\u6A2A\u7EBF");
+  }
+  return trimmed;
+}
+function parseCastBridgeConfig(input) {
+  if (typeof input === "string") {
+    const trimmed = input.trim();
+    if (trimmed.startsWith("atelier-cast://")) {
+      return parseCastBridgeUri(trimmed);
+    }
+    let decoded;
+    try {
+      decoded = JSON.parse(trimmed);
+    } catch {
+      throw new Error("\u914D\u5BF9\u914D\u7F6E\u4E0D\u662F\u6709\u6548\u7684 JSON \u6216 atelier-cast:// \u94FE\u63A5");
+    }
+    return parseCastBridgeConfig(decoded);
+  }
+  if (!input || typeof input !== "object" || Array.isArray(input)) {
+    throw new Error("\u914D\u5BF9\u914D\u7F6E\u5FC5\u987B\u662F JSON \u5BF9\u8C61\u6216 atelier-cast:// \u94FE\u63A5");
+  }
+  const obj = input;
+  if (obj.schema !== CAST_BRIDGE_SCHEMA) {
+    throw new Error(`\u914D\u5BF9\u914D\u7F6E schema \u4E0D\u5339\u914D: ${String(obj.schema)}`);
+  }
+  if (typeof obj.version !== "number" || !Number.isInteger(obj.version) || obj.version !== CAST_BRIDGE_VERSION) {
+    throw new Error(`\u914D\u5BF9\u914D\u7F6E\u7248\u672C\u4E0D\u53D7\u652F\u6301: ${String(obj.version)}`);
+  }
+  const url = validateCastBridgeUrl(obj.url);
+  const token = validateCastBridgeToken(obj.token);
+  const result = {
+    schema: CAST_BRIDGE_SCHEMA,
+    version: CAST_BRIDGE_VERSION,
+    url,
+    token
+  };
+  if (typeof obj.deviceName === "string") {
+    const cleaned = obj.deviceName.trim();
+    if (cleaned) result.deviceName = cleaned.slice(0, 64);
+  }
+  return result;
+}
+function parseCastBridgeUri(rawUri) {
+  let uri;
+  try {
+    uri = new URL(rawUri.trim());
+  } catch {
+    throw new Error("\u65E0\u6548\u7684 atelier-cast:// \u914D\u5BF9\u94FE\u63A5");
+  }
+  if (uri.protocol.toLowerCase() !== "atelier-cast:" || uri.hostname.toLowerCase() !== "pair") {
+    throw new Error("\u65E0\u6548\u7684 atelier-cast:// \u914D\u5BF9\u94FE\u63A5");
+  }
+  const url = validateCastBridgeUrl(uri.searchParams.get("url"));
+  const token = validateCastBridgeToken(uri.searchParams.get("token"));
+  const name = (uri.searchParams.get("name") || "").trim();
+  const result = {
+    schema: CAST_BRIDGE_SCHEMA,
+    version: CAST_BRIDGE_VERSION,
+    url,
+    token
+  };
+  if (name) result.deviceName = name.slice(0, 64);
+  return result;
+}
+function positiveInt(raw) {
+  if (typeof raw === "number" && Number.isFinite(raw) && Number.isInteger(raw) && raw > 0) {
+    return raw;
+  }
+  return void 0;
+}
+function nonNegativeInt(raw) {
+  if (typeof raw === "number" && Number.isFinite(raw) && Number.isInteger(raw) && raw >= 0) {
+    return raw;
+  }
+  return void 0;
+}
+function trimmedNonEmpty(raw) {
+  if (typeof raw !== "string") return void 0;
+  const s = raw.trim();
+  return s ? s : void 0;
+}
+function normalizeCastPlayRequest(input) {
+  if (!input || typeof input !== "object" || Array.isArray(input)) {
+    throw new Error("\u64AD\u653E\u8BF7\u6C42\u5FC5\u987B\u662F JSON \u5BF9\u8C61");
+  }
+  const obj = input;
+  const kind = obj.kind;
+  if (!MEDIA_KINDS.has(kind)) {
+    throw new Error(`\u4E0D\u652F\u6301\u7684\u6295\u5C4F\u5A92\u4F53\u7C7B\u578B: ${String(obj.kind)}`);
+  }
+  const rawProto = obj.protocol === void 0 || obj.protocol === null ? "auto" : obj.protocol;
+  if (typeof rawProto !== "string" || !PROTOCOL_PREFS.has(rawProto)) {
+    throw new Error(`\u4E0D\u652F\u6301\u7684\u6295\u5C4F\u534F\u8BAE\u504F\u597D: ${String(obj.protocol)}`);
+  }
+  const protocol = rawProto;
+  const deviceId = trimmedNonEmpty(obj.deviceId);
+  const bvid = trimmedNonEmpty(obj.bvid);
+  const aid = positiveInt(obj.aid);
+  const cid = positiveInt(obj.cid);
+  const epId = positiveInt(obj.epId);
+  const seasonId = positiveInt(obj.seasonId);
+  const roomId = positiveInt(obj.roomId);
+  const title = trimmedNonEmpty(obj.title);
+  const qn = positiveInt(obj.qn);
+  const partIndex = nonNegativeInt(obj.partIndex);
+  let positionSec = 0;
+  if (typeof obj.positionSec === "number" && Number.isFinite(obj.positionSec)) {
+    positionSec = obj.positionSec < 0 ? 0 : Math.floor(obj.positionSec);
+  }
+  const parts = [];
+  if (Array.isArray(obj.parts)) {
+    for (const item of obj.parts) {
+      if (!item || typeof item !== "object" || Array.isArray(item)) continue;
+      const p = item;
+      const pCid = positiveInt(p.cid);
+      if (!pCid) continue;
+      const part = { cid: pCid };
+      const pAid = positiveInt(p.aid);
+      const pEpId = positiveInt(p.epId);
+      const pPage = positiveInt(p.page);
+      const pTitle = trimmedNonEmpty(p.title);
+      if (pAid) part.aid = pAid;
+      if (pEpId) part.epId = pEpId;
+      if (pPage) part.page = pPage;
+      if (pTitle) part.title = pTitle;
+      parts.push(part);
+    }
+  }
+  if (kind === "ugc" && !aid && !bvid) {
+    throw new Error("UGC \u6295\u5C4F\u5FC5\u987B\u63D0\u4F9B aid \u6216 bvid");
+  }
+  if (kind === "pgc" && !epId && !cid) {
+    throw new Error("\u756A\u5267/\u5F71\u89C6\u6295\u5C4F\u5FC5\u987B\u63D0\u4F9B epId \u6216 cid");
+  }
+  if (kind === "live" && !roomId) {
+    throw new Error("\u76F4\u64AD\u6295\u5C4F\u5FC5\u987B\u63D0\u4F9B roomId");
+  }
+  const out = { kind, protocol, positionSec };
+  if (deviceId) out.deviceId = deviceId;
+  if (bvid) out.bvid = bvid;
+  if (aid) out.aid = aid;
+  if (cid) out.cid = cid;
+  if (epId) out.epId = epId;
+  if (seasonId) out.seasonId = seasonId;
+  if (roomId) out.roomId = roomId;
+  if (title) out.title = title;
+  if (qn) out.qn = qn;
+  if (partIndex !== void 0) out.partIndex = partIndex;
+  if (parts.length) out.parts = parts;
+  return out;
+}
+function normalizeCastControlRequest(input) {
+  if (!input || typeof input !== "object" || Array.isArray(input)) {
+    throw new Error("\u63A7\u5236\u8BF7\u6C42\u5FC5\u987B\u662F JSON \u5BF9\u8C61");
+  }
+  const obj = input;
+  const action = obj.action;
+  if (!CONTROL_ACTIONS.has(action)) {
+    throw new Error(`\u4E0D\u652F\u6301\u7684\u6295\u5C4F\u63A7\u5236\u6307\u4EE4: ${String(obj.action)}`);
+  }
+  switch (action) {
+    case "play":
+    case "pause":
+    case "resume":
+    case "stop":
+      return { action };
+    case "seek": {
+      if (typeof obj.positionSec !== "number" || !Number.isFinite(obj.positionSec) || obj.positionSec < 0) {
+        throw new Error("seek \u5FC5\u987B\u63D0\u4F9B\u975E\u8D1F positionSec");
+      }
+      return { action, positionSec: Math.floor(obj.positionSec) };
+    }
+    case "volume": {
+      if (typeof obj.volume !== "number" || !Number.isFinite(obj.volume)) {
+        throw new Error("volume \u5FC5\u987B\u63D0\u4F9B 0-100 \u6574\u6570");
+      }
+      const vol = Math.round(obj.volume);
+      if (vol < 0 || vol > 100) throw new Error("volume \u5FC5\u987B\u5728 0-100 \u4E4B\u95F4");
+      return { action, volume: vol };
+    }
+    case "danmaku": {
+      if (typeof obj.enabled !== "boolean") {
+        throw new Error("danmaku \u5FC5\u987B\u63D0\u4F9B\u5E03\u5C14\u503C enabled");
+      }
+      return { action, enabled: obj.enabled };
+    }
+    case "speed": {
+      if (typeof obj.speed !== "number" || !Number.isFinite(obj.speed)) {
+        throw new Error("speed \u5FC5\u987B\u63D0\u4F9B\u500D\u901F\u6570\u503C");
+      }
+      if (obj.speed < 0.5 || obj.speed > 2) {
+        throw new Error("speed \u5FC5\u987B\u5728 0.5 \u5230 2.0 \u4E4B\u95F4");
+      }
+      return { action, speed: obj.speed };
+    }
+    case "quality": {
+      const qn = positiveInt(obj.qn);
+      if (!qn) throw new Error("quality \u5FC5\u987B\u63D0\u4F9B\u6B63\u6574\u6570 qn");
+      return { action, qn };
+    }
+    case "switchPart": {
+      const partIndex = nonNegativeInt(obj.partIndex);
+      const cid = positiveInt(obj.cid);
+      const epId = positiveInt(obj.epId);
+      if (partIndex === void 0 && !cid && !epId) {
+        throw new Error("switchPart \u5FC5\u987B\u63D0\u4F9B partIndex\u3001cid \u6216 epId");
+      }
+      const out = { action };
+      if (partIndex !== void 0) out.partIndex = partIndex;
+      if (cid) out.cid = cid;
+      if (epId) out.epId = epId;
+      return out;
+    }
+  }
+}
+function extractLiveRoomIdFromLocation(loc) {
+  if (loc.hostname.toLowerCase() !== "live.bilibili.com") return null;
+  const match = /^\/(?:(?:blanc|h5)\/)?(\d+)(?:\/|$)/.exec(loc.pathname);
+  if (!match) return null;
+  const id = Number(match[1]);
+  return Number.isSafeInteger(id) && id > 0 ? id : null;
+}
+function formatCastClock(seconds) {
+  const safe = Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds) : 0;
+  const h = Math.floor(safe / 3600);
+  const m = Math.floor(safe % 3600 / 60);
+  const s = safe % 60;
+  const pad = (n) => String(n).padStart(2, "0");
+  return h > 0 ? `${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+}
+var CAST_BRIDGE_STORAGE_KEY = "BiliAtelier_CastBridge";
+var CAST_PREFS_STORAGE_KEY = "BiliAtelier_CastPrefs";
+var castConfigChanged = "atelier-cast-config-changed";
+var customTransport = null;
+var relayed = false;
+function startCastStorageRelay() {
+  if (relayed) return;
+  relayed = true;
+  (0, import_chunk_CMSEFQFQ.relayRemoteChanges)(CAST_BRIDGE_STORAGE_KEY, castConfigChanged);
+  (0, import_chunk_CMSEFQFQ.relayRemoteChanges)(CAST_PREFS_STORAGE_KEY, castConfigChanged);
+}
+function gmGet(key) {
+  if (typeof GM_getValue === "function") return GM_getValue(key, null);
+  return null;
+}
+function gmSet(key, value) {
+  if (typeof GM_setValue === "function") GM_setValue(key, value);
+}
+function gmDelete(key) {
+  if (typeof GM_deleteValue === "function") GM_deleteValue(key);
+}
+function emitConfigChanged() {
+  if (typeof window !== "undefined" && typeof CustomEvent === "function") {
+    window.dispatchEvent(new CustomEvent(castConfigChanged));
+  }
+}
+function getBridgeConfig() {
+  try {
+    const raw = gmGet(CAST_BRIDGE_STORAGE_KEY);
+    if (!raw) return null;
+    return parseCastBridgeConfig(raw);
+  } catch {
+    return null;
+  }
+}
+function saveBridgeConfig(input) {
+  const parsed = parseCastBridgeConfig(input);
+  gmSet(CAST_BRIDGE_STORAGE_KEY, JSON.stringify(parsed));
+  emitConfigChanged();
+  return parsed;
+}
+function clearBridgeConfig() {
+  gmDelete(CAST_BRIDGE_STORAGE_KEY);
+  emitConfigChanged();
+}
+function getCastPrefs() {
+  try {
+    const raw = gmGet(CAST_PREFS_STORAGE_KEY);
+    const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
+    const pref = parsed?.preferredProtocol;
+    const preferredProtocol = pref === "nva" || pref === "dlna" || pref === "auto" ? pref : "auto";
+    const lastDeviceId = typeof parsed?.lastDeviceId === "string" && parsed.lastDeviceId.trim() ? parsed.lastDeviceId.trim() : void 0;
+    return { preferredProtocol, ...lastDeviceId ? { lastDeviceId } : {} };
+  } catch {
+    return { preferredProtocol: "auto" };
+  }
+}
+function saveCastPrefs(partial) {
+  const next = { ...getCastPrefs(), ...partial };
+  gmSet(CAST_PREFS_STORAGE_KEY, JSON.stringify(next));
+  emitConfigChanged();
+  return next;
+}
+function defaultGmTransport(req) {
+  return new Promise((resolve, reject) => {
+    if (typeof GM_xmlhttpRequest !== "function") {
+      reject(new Error("\u5F53\u524D\u73AF\u5883\u4E0D\u652F\u6301 GM_xmlhttpRequest\uFF0C\u65E0\u6CD5\u8FDE\u63A5\u5C40\u57DF\u7F51\u6295\u5C4F\u6865\u63A5"));
+      return;
+    }
+    let hostLabel = req.url;
+    try {
+      hostLabel = new URL(req.url).hostname;
+    } catch {
+    }
+    GM_xmlhttpRequest({
+      method: req.method,
+      url: req.url,
+      headers: req.headers,
+      data: req.data,
+      timeout: req.timeout,
+      anonymous: true,
+      onload: (res) => resolve({
+        status: Number(res?.status || 0),
+        responseText: String(res?.responseText ?? "")
+      }),
+      ontimeout: () => reject(
+        new Error(
+          "\u8FDE\u63A5\u624B\u673A\u6295\u5C4F\u6865\u63A5\u8D85\u65F6\uFF1A\u8BF7\u786E\u8BA4\u624B\u673A\u4E0E\u7535\u8111\u5728\u540C\u4E00\u5C40\u57DF\u7F51\uFF0C\u4E14 PiliPlus \u5728\u524D\u53F0\u5E76\u5DF2\u5F00\u542F\u300C\u7F51\u9875\u7AEF\u6295\u5C4F\u6865\u63A5\u300D"
+        )
+      ),
+      onerror: (err) => {
+        const detail = String(err?.error || err?.statusText || "").trim();
+        const suffix = detail ? ` [${detail}]` : "";
+        if (/ERR_CONNECTION_REFUSED|ECONNREFUSED/i.test(detail)) {
+          reject(
+            new Error(
+              `\u624B\u673A\u6865\u63A5\u7AEF\u53E3\u672A\u76D1\u542C\uFF1A\u8BF7\u786E\u8BA4\u624B\u673A PiliPlus \u4FDD\u6301\u5728\u524D\u53F0\u4E14\u5DF2\u5F00\u542F\u300C\u7F51\u9875\u7AEF\u6295\u5C4F\u6865\u63A5\u300D\uFF0C\u5E76\u6838\u5BF9\u5730\u5740\u4E0E\u7AEF\u53E3${suffix}`
+            )
+          );
+          return;
+        }
+        if (/ERR_BLOCKED_BY_CLIENT|PRIVATE_NETWORK|LOCAL_NETWORK/i.test(detail)) {
+          reject(
+            new Error(
+              `\u6D4F\u89C8\u5668\u62E6\u622A\u4E86\u5C40\u57DF\u7F51\u8BBF\u95EE\uFF1A\u8BF7\u68C0\u67E5\u6D4F\u89C8\u5668\u300C\u672C\u5730\u7F51\u7EDC\u8BBF\u95EE\u300D\u6743\u9650\u6216\u5E7F\u544A\u62E6\u622A\u5668\u89C4\u5219${suffix}`
+            )
+          );
+          return;
+        }
+        if (/not_whitelisted|not whitelisted|not permitted|not allowed|refused to connect|denied|strict mode|domain/i.test(detail)) {
+          reject(
+            new Error(
+              `\u6CB9\u7334\u62E6\u622A\u4E86\u5C40\u57DF\u7F51\u5730\u5740 ${hostLabel}\uFF1A\u8BF7\u5728\u6CB9\u7334\u5F39\u7A97\u70B9\u300C\u59CB\u7EC8\u5141\u8BB8\u57DF\u540D\u300D\uFF1B\u82E5\u672A\u5F39\u7A97\uFF0C\u8BF7\u6253\u5F00\u300C\u6CB9\u7334\u7BA1\u7406\u9762\u677F \u203A Bili Atelier \u203A \u8BBE\u7F6E \u203A XHR \u5B89\u5168 \u203A \u7528\u6237\u57DF\u540D\u767D\u540D\u5355\u300D\u6DFB\u52A0 ${hostLabel}\uFF08\u5E76\u786E\u8BA4\u672A\u5728\u9ED1\u540D\u5355\u4E2D\uFF09${suffix}`
+            )
+          );
+          return;
+        }
+        reject(
+          new Error(
+            `\u65E0\u6CD5\u8FDE\u63A5\u624B\u673A\u6295\u5C4F\u6865\u63A5\uFF08${hostLabel}\uFF09\uFF1A\u8BF7\u786E\u8BA4\u624B\u673A PiliPlus \u5728\u524D\u53F0\u5E76\u5DF2\u5F00\u542F\u300C\u7F51\u9875\u7AEF\u6295\u5C4F\u6865\u63A5\u300D\uFF1B\u82E5\u88AB\u6CB9\u7334\u62E6\u622A\uFF0C\u8BF7\u5728\u300C\u6CB9\u7334 \u203A Bili Atelier \u203A \u8BBE\u7F6E \u203A XHR \u5B89\u5168 \u203A \u7528\u6237\u57DF\u540D\u767D\u540D\u5355\u300D\u6DFB\u52A0 ${hostLabel}${suffix}`
+          )
+        );
+      },
+      onabort: () => reject(
+        new Error(
+          `\u6CB9\u7334\u53D6\u6D88\u4E86\u5BF9 ${hostLabel} \u7684\u8BF7\u6C42\uFF1A\u8BF7\u5728\u300C\u6CB9\u7334\u7BA1\u7406\u9762\u677F \u203A Bili Atelier \u203A \u8BBE\u7F6E \u203A XHR \u5B89\u5168\u300D\u628A ${hostLabel} \u52A0\u5165\u7528\u6237\u57DF\u540D\u767D\u540D\u5355\uFF08\u5E76\u4ECE\u9ED1\u540D\u5355\u79FB\u9664\uFF09`
+        )
+      )
+    });
+  });
+}
+async function bridgeRequest(method, path, options = {}) {
+  const cfg = options.config ? parseCastBridgeConfig(options.config) : getBridgeConfig();
+  if (!cfg) {
+    throw new Error("\u5C1A\u672A\u914D\u5BF9\u624B\u673A\u6295\u5C4F\u6865\u63A5\uFF0C\u8BF7\u5148\u5728 Atelier \u6295\u5C4F\u8BBE\u7F6E\u4E2D\u7C98\u8D34\u624B\u673A\u7AEF\u914D\u5BF9\u914D\u7F6E");
+  }
+  const safeBase = validateCastBridgeUrl(cfg.url);
+  const headers = {
+    Authorization: `Bearer ${cfg.token}`,
+    Accept: "application/json"
+  };
+  let data;
+  if (options.body !== void 0) {
+    headers["Content-Type"] = "application/json";
+    data = JSON.stringify(options.body);
+  }
+  const transport = customTransport ?? defaultGmTransport;
+  const res = await transport({
+    method,
+    url: `${safeBase}${path}`,
+    headers,
+    data,
+    timeout: options.timeoutMs ?? 6e3
+  });
+  let parsed = null;
+  if (res.responseText) {
+    try {
+      parsed = JSON.parse(res.responseText);
+    } catch {
+      parsed = null;
+    }
+  }
+  if (res.status === 401) {
+    throw new Error(parsed?.error || "\u6865\u63A5\u5BC6\u94A5\u9A8C\u8BC1\u5931\u8D25\uFF0C\u8BF7\u5728\u624B\u673A\u7AEF\u91CD\u65B0\u590D\u5236\u914D\u5BF9\u914D\u7F6E");
+  }
+  if (res.status === 403) {
+    throw new Error(parsed?.error || "\u624B\u673A\u7AEF\u62D2\u7EDD\u4E86\u6B64\u6B21\u5C40\u57DF\u7F51\u8BF7\u6C42\uFF08\u8BF7\u786E\u8BA4\u4F7F\u7528\u624B\u673A\u771F\u5B9E\u5C40\u57DF\u7F51 IP \u6216 .lan \u57DF\u540D\uFF09");
+  }
+  if (res.status < 200 || res.status >= 300) {
+    throw new Error(parsed?.error || `\u6295\u5C4F\u6865\u63A5\u8FD4\u56DE\u5F02\u5E38 (HTTP ${res.status})`);
+  }
+  if (parsed && parsed.ok === false) {
+    throw new Error(parsed.error || "\u6295\u5C4F\u64CD\u4F5C\u5931\u8D25");
+  }
+  return parsed;
+}
+async function checkBridgeHealth(overrideConfig) {
+  return bridgeRequest("GET", "/api/v1/health", {
+    timeoutMs: 4e3,
+    config: overrideConfig
+  });
+}
+async function listBridgeDevices() {
+  const res = await bridgeRequest("GET", "/api/v1/devices", { timeoutMs: 5e3 });
+  return {
+    devices: Array.isArray(res.devices) ? res.devices : [],
+    scanning: Boolean(res.scanning),
+    lastDeviceId: res.lastDeviceId || void 0
+  };
+}
+async function scanBridgeDevices(durationMs = 3500) {
+  const res = await bridgeRequest("POST", "/api/v1/devices/scan", {
+    body: { durationMs },
+    timeoutMs: Math.max(8e3, durationMs + 5e3)
+  });
+  return {
+    devices: Array.isArray(res.devices) ? res.devices : [],
+    lastDeviceId: res.lastDeviceId || void 0
+  };
+}
+async function probeBridgeDevice(target) {
+  const trimmed = target.trim();
+  if (!trimmed) throw new Error("\u8BF7\u8F93\u5165\u7535\u89C6\u5C40\u57DF\u7F51 IP\uFF08\u5982 192.168.42.155\uFF09");
+  const res = await bridgeRequest("POST", "/api/v1/devices/probe", {
+    body: { target: trimmed },
+    timeoutMs: 9e3
+  });
+  return {
+    found: Array.isArray(res.found) ? res.found : [],
+    devices: Array.isArray(res.devices) ? res.devices : []
+  };
+}
+async function getCastStatus() {
+  const res = await bridgeRequest("GET", "/api/v1/cast/status", {
+    timeoutMs: 5e3
+  });
+  return res.status;
+}
+async function startBridgeCast(request) {
+  const normalized = normalizeCastPlayRequest(request);
+  const res = await bridgeRequest("POST", "/api/v1/cast/play", {
+    body: normalized,
+    timeoutMs: 14e3
+  });
+  if (normalized.deviceId) {
+    saveCastPrefs({ lastDeviceId: normalized.deviceId });
+  }
+  return res.status;
+}
+async function sendCastControl(request) {
+  const normalized = normalizeCastControlRequest(request);
+  const res = await bridgeRequest("POST", "/api/v1/cast/control", {
+    body: normalized,
+    timeoutMs: 8e3
+  });
+  return res.status;
 }
   },
   "./core-local-following-concurrent.js"(require, module, exports) {
@@ -10133,8 +10847,8 @@ __export(stdin_exports, {
   sortLocalFollows: () => sortLocalFollows
 });
 module.exports = __toCommonJS(stdin_exports);
-var import_chunk_ANJWU6BZ = require("./core-blocker-content-editor.js");
-var import_chunk_2DEKNVLQ = require("./core-core-bili-endpoints.js");
+var import_chunk_GUINEFIU = require("./core-blocker-content-editor.js");
+var import_chunk_AKDU5LI7 = require("./core-core-bili-endpoints.js");
 var localReadLimit = 32;
 var localReadTimeout = 8e3;
 var LocalReadTimeout = class extends Error {
@@ -10197,17 +10911,17 @@ var kinds = {
 function observeLocalFollowDynamics(raw, onlyUid) {
   const data = raw;
   if (!data || !Array.isArray(data.items)) return;
-  const followed = new Set((0, import_chunk_ANJWU6BZ.localFollowSnapshot)().accounts.map((account) => account.uid));
+  const followed = new Set((0, import_chunk_GUINEFIU.localFollowSnapshot)().accounts.map((account) => account.uid));
   const updates = /* @__PURE__ */ new Map();
   for (const item of data.items) {
     const kind = kinds[item?.type], author = item?.modules?.module_author;
-    const uid = (0, import_chunk_ANJWU6BZ.normalizeLocalUid)(author?.mid), seconds = Number(author?.pub_ts);
+    const uid = (0, import_chunk_GUINEFIU.normalizeLocalUid)(author?.mid), seconds = Number(author?.pub_ts);
     if (!kind || !uid || onlyUid && uid !== onlyUid || !followed.has(uid) || !Number.isSafeInteger(seconds) || seconds <= 0 || !Number.isSafeInteger(seconds * 1e3)) continue;
     const record = updates.get(uid) ?? {};
     record[kind] = Math.max(record[kind] ?? 0, seconds * 1e3);
     updates.set(uid, record);
   }
-  for (const [uid, record] of updates) (0, import_chunk_ANJWU6BZ.writeLocalFollowCache)(uid, { updates: record });
+  for (const [uid, record] of updates) (0, import_chunk_GUINEFIU.writeLocalFollowCache)(uid, { updates: record });
 }
 function latestLocalFollowUpdate(cache, types) {
   const times = types.map((kind) => cache.updates?.[kind]).filter((value) => Number.isSafeInteger(value) && value > 0);
@@ -10215,7 +10929,7 @@ function latestLocalFollowUpdate(cache, types) {
 }
 var names = new Intl.Collator("zh-CN-u-co-pinyin", { sensitivity: "base", numeric: true });
 function sortLocalFollows(accounts, sort, ascending, types, query = "") {
-  const caches = new Map(accounts.map((account) => [account.uid, (0, import_chunk_ANJWU6BZ.readLocalFollowCache)(account.uid)]));
+  const caches = new Map(accounts.map((account) => [account.uid, (0, import_chunk_GUINEFIU.readLocalFollowCache)(account.uid)]));
   const term = query.trim().toLocaleLowerCase();
   const name = (account) => caches.get(account.uid)?.name || account.name;
   const value = (account) => sort === "added" ? account.addedAt : sort === "viewed" ? caches.get(account.uid)?.viewedAt : latestLocalFollowUpdate(caches.get(account.uid), types);
@@ -10230,7 +10944,7 @@ function sortLocalFollows(accounts, sort, ascending, types, query = "") {
   });
 }
 var LocalFollowChecker = class {
-  constructor(api = new import_chunk_ANJWU6BZ.LocalFollowApi(), changed = () => {
+  constructor(api = new import_chunk_GUINEFIU.LocalFollowApi(), changed = () => {
   }, limits = {}) {
     this.api = api;
     this.changed = changed;
@@ -10243,7 +10957,7 @@ var LocalFollowChecker = class {
   async check(uids) {
     if (this.state.running) return "skipped";
     const abort = this.abort = new AbortController();
-    const queue = [...new Set(uids)].filter((uid) => (0, import_chunk_ANJWU6BZ.normalizeLocalUid)(uid));
+    const queue = [...new Set(uids)].filter((uid) => (0, import_chunk_GUINEFIU.normalizeLocalUid)(uid));
     this.state = { running: true, total: queue.length, completed: 0, failed: 0, message: "\u6B63\u5728\u540C\u65F6\u8BFB\u53D6\u5404\u8D26\u53F7\u539F\u59CB\u52A8\u6001\u7B2C\u4E00\u9875" };
     this.changed(this.state);
     try {
@@ -10252,20 +10966,20 @@ var LocalFollowChecker = class {
         keys: queue,
         batch: abort.signal,
         // Removed accounts need no request; no implicit re-add.
-        read: async (uid, signal) => (0, import_chunk_ANJWU6BZ.localFollowSnapshot)().accounts.some((account) => account.uid === uid) ? await this.api.dynamic(uid, signal) : null,
+        read: async (uid, signal) => (0, import_chunk_GUINEFIU.localFollowSnapshot)().accounts.some((account) => account.uid === uid) ? await this.api.dynamic(uid, signal) : null,
         onValue: (uid, raw) => {
           if (!raw) return;
           observeLocalFollowDynamics(raw, uid);
-          (0, import_chunk_ANJWU6BZ.writeLocalFollowCache)(uid, { checkedAt: Date.now(), checkError: "" });
+          (0, import_chunk_GUINEFIU.writeLocalFollowCache)(uid, { checkedAt: Date.now(), checkError: "" });
           this.state.completed++;
           this.changed(this.state);
         },
         onError: (uid, error) => {
           this.state.failed++;
           const message = error instanceof Error ? error.message : "\u8BFB\u53D6\u5931\u8D25";
-          (0, import_chunk_ANJWU6BZ.writeLocalFollowCache)(uid, { checkError: message });
+          (0, import_chunk_GUINEFIU.writeLocalFollowCache)(uid, { checkError: message });
           this.changed(this.state);
-          if (error instanceof import_chunk_2DEKNVLQ.BiliReadError && error.stopsBatch) {
+          if (error instanceof import_chunk_AKDU5LI7.BiliReadError && error.stopsBatch) {
             this.state.message = `${message}\uFF1B\u5DF2\u505C\u6B62\u6574\u6279\uFF0C\u8BF7\u7A0D\u540E\u624B\u52A8\u68C0\u67E5`;
             return true;
           }
@@ -10323,7 +11037,8 @@ __export(stdin_exports, {
   writeUploadViewMode: () => writeUploadViewMode
 });
 module.exports = __toCommonJS(stdin_exports);
-var import_chunk_2DEKNVLQ = require("./core-core-bili-endpoints.js");
+var import_chunk_AKDU5LI7 = require("./core-core-bili-endpoints.js");
+var import_chunk_CMSEFQFQ = require("./core-core-info-log.js");
 var spaceLunaKey = "BiliAtelier_SpaceLuna";
 var spaceAttribute = "data-atelier-space";
 var spaceFoldKey = "BiliAtelier_SpaceWindows";
@@ -10359,7 +11074,7 @@ var hideCss = `html[${spaceAttribute}=drawn] #app{display:none!important}`;
 function prepareSpaceLuna() {
   if (typeof GM_getValue !== "function" || !spaceRoute() || !spaceLunaEnabled()) return false;
   document.documentElement.setAttribute(spaceAttribute, "drawn");
-  (0, import_chunk_2DEKNVLQ.prepareLunaHeader)();
+  (0, import_chunk_AKDU5LI7.prepareLunaHeader)();
   if (!document.getElementById("atelier-space-hide")) {
     const style = document.createElement("style");
     style.id = "atelier-space-hide";
@@ -10374,12 +11089,12 @@ function showNativeSpace() {
   document.getElementById("atelier-space")?.remove();
 }
 function readSpaceFolded(name, fallback = false) {
-  const stored = typeof GM_getValue === "function" ? GM_getValue((0, import_chunk_2DEKNVLQ.skinStorageKey)(spaceFoldKey), {}) : {};
+  const stored = typeof GM_getValue === "function" ? GM_getValue((0, import_chunk_CMSEFQFQ.skinStorageKey)(spaceFoldKey), {}) : {};
   return typeof stored?.[name] === "boolean" ? stored[name] : fallback;
 }
 function writeSpaceFolded(name, folded) {
   if (typeof GM_setValue !== "function") return;
-  const key = (0, import_chunk_2DEKNVLQ.skinStorageKey)(spaceFoldKey);
+  const key = (0, import_chunk_CMSEFQFQ.skinStorageKey)(spaceFoldKey);
   GM_setValue(key, { ...GM_getValue(key, {}) ?? {}, [name]: folded });
 }
 function readUploadViewMode() {
@@ -10402,7 +11117,7 @@ function writeSpaceMaxCols(cols) {
 }
 function registerSpacePageMode() {
   if (!spaceRoute()) return;
-  (0, import_chunk_2DEKNVLQ.registerPageMode)({
+  (0, import_chunk_AKDU5LI7.registerPageMode)({
     native: () => document.documentElement.getAttribute(spaceAttribute) !== "drawn",
     setNative: (native) => {
       setSpaceLunaEnabled(!native);
@@ -10460,7 +11175,8 @@ __export(stdin_exports, {
   videoLunaKey: () => videoLunaKey
 });
 module.exports = __toCommonJS(stdin_exports);
-var import_chunk_2DEKNVLQ = require("./core-core-bili-endpoints.js");
+var import_chunk_AKDU5LI7 = require("./core-core-bili-endpoints.js");
+var import_chunk_CMSEFQFQ = require("./core-core-info-log.js");
 var videoLunaKey = "BiliAtelier_VideoLuna";
 var key = videoLunaKey;
 function videoLunaEnabled() {
@@ -10514,7 +11230,7 @@ function showNativeArea(area) {
 var on = `html[${videoAttribute}=luna]`;
 var unless = (area) => `${on}:not([${nativeAttribute}~=${area}])`;
 function wallpaperCss(brightness, resource) {
-  const url = (0, import_chunk_2DEKNVLQ.readCachedResourceUrl)(resource);
+  const url = (0, import_chunk_CMSEFQFQ.readCachedResourceUrl)(resource);
   if (!url) return "";
   const desktop = `${on}:not([data-atelier-skin=aero])[data-atelier-brightness=${brightness}]:not([data-atelier-screen=web],[data-atelier-screen=full])`;
   return `
@@ -10524,8 +11240,8 @@ ${desktop} #__next .home-container>.main-container{background:transparent!import
 }
 function aeroWallpaperCss() {
   const desktop = (brightness) => `${on}[data-atelier-skin=aero][data-atelier-brightness=${brightness}]:not([data-atelier-screen=web],[data-atelier-screen=full])`;
-  const lightUrl = (0, import_chunk_2DEKNVLQ.readCachedResourceUrl)("atelier_harmony_jpg");
-  const darkUrl = (0, import_chunk_2DEKNVLQ.readCachedResourceUrl)("atelier_harmony_night_jpg");
+  const lightUrl = (0, import_chunk_CMSEFQFQ.readCachedResourceUrl)("atelier_harmony_jpg");
+  const darkUrl = (0, import_chunk_CMSEFQFQ.readCachedResourceUrl)("atelier_harmony_night_jpg");
   const lightBg = lightUrl ? `url("${lightUrl}") center / cover no-repeat fixed` : "radial-gradient(ellipse 90% 75% at 22% 85%,#1b6ed6 0%,#2d96ec 34%,#7ecbf7 68%,#dcf2fe 100%) fixed";
   const darkBg = darkUrl ? `url("${darkUrl}") center / cover no-repeat fixed` : "radial-gradient(ellipse 90% 75% at 24% 85%,#0c3259 0%,#12466e 34%,#182940 70%,#0c111a 100%) fixed";
   return `
@@ -10548,7 +11264,7 @@ ${on} :is(.left-container>.ad-report,.video-pod-above-modules__inner>:not(#danmu
 function prepareVideoLuna() {
   if (typeof GM_getValue !== "function" || !isLunaVideoLocation() || !videoLunaEnabled()) return false;
   document.documentElement.setAttribute(videoAttribute, "luna");
-  (0, import_chunk_2DEKNVLQ.prepareLunaHeader)();
+  (0, import_chunk_AKDU5LI7.prepareLunaHeader)();
   if (!document.getElementById("atelier-video-hide")) {
     const style = document.createElement("style");
     style.id = "atelier-video-hide";
@@ -10572,7 +11288,7 @@ function setPbpShown(shown) {
 }
 function registerVideoPageMode(mount) {
   if (!isLunaVideoLocation()) return;
-  (0, import_chunk_2DEKNVLQ.registerPageMode)({
+  (0, import_chunk_AKDU5LI7.registerPageMode)({
     native: () => document.documentElement.getAttribute(videoAttribute) !== "luna",
     setNative: (native) => {
       setVideoLunaEnabled(!native);
@@ -10583,7 +11299,7 @@ function registerVideoPageMode(mount) {
       prepareVideoLuna();
       if (mount) {
         mount();
-        (0, import_chunk_2DEKNVLQ.notifyPageModeChanged)();
+        (0, import_chunk_AKDU5LI7.notifyPageModeChanged)();
       } else location.reload();
     }
   });
@@ -10613,9 +11329,10 @@ __export(stdin_exports, {
   startViewedMarker: () => startViewedMarker
 });
 module.exports = __toCommonJS(stdin_exports);
-var import_chunk_GXQB555T = require("./core-core-config.js");
-var import_chunk_2DEKNVLQ = require("./core-core-bili-endpoints.js");
-var firstLink = (host) => (0, import_chunk_2DEKNVLQ.viewedIdFromHref)(host.querySelector("a[href]")?.getAttribute("href"));
+var import_chunk_ZFC6WNI5 = require("./core-core-config.js");
+var import_chunk_AKDU5LI7 = require("./core-core-bili-endpoints.js");
+var import_chunk_CMSEFQFQ = require("./core-core-info-log.js");
+var firstLink = (host) => (0, import_chunk_AKDU5LI7.viewedIdFromHref)(host.querySelector("a[href]")?.getAttribute("href"));
 var firstImage = (host) => host.querySelector("img");
 var card = (hosts, outermost = false) => ({ hosts, outermost, id: firstLink, cover: firstImage });
 var beforeTitle = (title) => (host, button) => {
@@ -10628,20 +11345,20 @@ var pageState = () => (typeof unsafeWindow !== "undefined" ? unsafeWindow : wind
 var pathBvid = () => /^\/video\/(BV1[0-9A-Za-z]{9})/i.exec(location.pathname)?.[1] ?? "";
 var playingBvid = () => {
   const bvid = pageState()?.bvid;
-  return (0, import_chunk_2DEKNVLQ.isBvid)(bvid) ? bvid : pathBvid();
+  return (0, import_chunk_AKDU5LI7.isBvid)(bvid) ? bvid : pathBvid();
 };
 function playingId() {
   const state = pageState();
-  if (!(0, import_chunk_2DEKNVLQ.isBvid)(state?.bvid)) return (0, import_chunk_2DEKNVLQ.viewedIdFromBvid)(pathBvid());
-  return (0, import_chunk_2DEKNVLQ.viewedIdFromBvid)(state.bvid, Number(state.videoData?.videos) > 1 ? Number(state.p) || 1 : void 0);
+  if (!(0, import_chunk_AKDU5LI7.isBvid)(state?.bvid)) return (0, import_chunk_AKDU5LI7.viewedIdFromBvid)(pathBvid());
+  return (0, import_chunk_AKDU5LI7.viewedIdFromBvid)(state.bvid, Number(state.videoData?.videos) > 1 ? Number(state.p) || 1 : void 0);
 }
 function partId(bvid, row, list, rows) {
   const index = list ? [...list.querySelectorAll(rows)].indexOf(row) : -1;
-  return bvid && index >= 0 ? (0, import_chunk_2DEKNVLQ.viewedIdFromBvid)(bvid, index + 1) : "";
+  return bvid && index >= 0 ? (0, import_chunk_AKDU5LI7.viewedIdFromBvid)(bvid, index + 1) : "";
 }
 function collectionBvid(item) {
   const key = item?.getAttribute("data-key");
-  if ((0, import_chunk_2DEKNVLQ.isBvid)(key)) return key;
+  if ((0, import_chunk_AKDU5LI7.isBvid)(key)) return key;
   return /\/video\/(BV1[0-9A-Za-z]{9})/i.exec(item?.querySelector('a[href*="/video/BV"]')?.getAttribute("href") ?? "")?.[1] ?? "";
 }
 var mainVideo = {
@@ -10654,8 +11371,8 @@ var mainVideo = {
 };
 var recommendations = card(".card-box .pic-box");
 var collection = [
-  { hosts: ".pod-item .cover", id: (host) => (0, import_chunk_2DEKNVLQ.viewedIdFromBvid)(collectionBvid(host.closest(".pod-item"))), cover: firstImage },
-  { hosts: ".pod-item", id: (host) => host.querySelector(".cover") ? "" : (0, import_chunk_2DEKNVLQ.viewedIdFromBvid)(collectionBvid(host)), inline: beforeTitle(".title") },
+  { hosts: ".pod-item .cover", id: (host) => (0, import_chunk_AKDU5LI7.viewedIdFromBvid)(collectionBvid(host.closest(".pod-item"))), cover: firstImage },
+  { hosts: ".pod-item", id: (host) => host.querySelector(".cover") ? "" : (0, import_chunk_AKDU5LI7.viewedIdFromBvid)(collectionBvid(host)), inline: beforeTitle(".title") },
   { hosts: ".pod-item .page-item", id: (host) => partId(collectionBvid(host.closest(".pod-item")), host, host.parentElement, ":scope > .page-item"), inline: beforeTitle(".title") },
   {
     hosts: ".multip .video-pod__item, .multip.grid .page",
@@ -10676,7 +11393,7 @@ var endScreen = {
   id: (host) => {
     const items = [...host.parentElement?.querySelectorAll(":scope > .bpx-player-ending-related-item") ?? []];
     const related = pageState()?.related, bvid = Array.isArray(related) ? related[items.indexOf(host)]?.bvid : "";
-    return (0, import_chunk_2DEKNVLQ.isBvid)(bvid) ? (0, import_chunk_2DEKNVLQ.viewedIdFromBvid)(bvid) : "";
+    return (0, import_chunk_AKDU5LI7.isBvid)(bvid) ? (0, import_chunk_AKDU5LI7.viewedIdFromBvid)(bvid) : "";
   },
   cover: (host) => host.querySelector(".bpx-player-ending-related-item-img")
 };
@@ -10684,7 +11401,7 @@ var cards = card(".bili-video-card, .video-card", true);
 var dynamicVideo = card(".bili-dyn-content__orig__major");
 var feedVideo = {
   hosts: ".adc-video[data-bvid]",
-  id: (host) => (0, import_chunk_2DEKNVLQ.isBvid)(host.dataset.bvid) ? (0, import_chunk_2DEKNVLQ.viewedIdFromBvid)(host.dataset.bvid) : "",
+  id: (host) => (0, import_chunk_AKDU5LI7.isBvid)(host.dataset.bvid) ? (0, import_chunk_AKDU5LI7.viewedIdFromBvid)(host.dataset.bvid) : "",
   cover: (host) => host.querySelector(".adc-cover")
 };
 var coverList = (bulk) => ({
@@ -10746,7 +11463,7 @@ function repaintAll(event) {
       return;
     }
   }
-  const viewed = (0, import_chunk_GXQB555T.viewedLookup)();
+  const viewed = (0, import_chunk_ZFC6WNI5.viewedLookup)();
   for (const button of document.querySelectorAll("button.btnView[data-av]")) paint(button, viewed(button.dataset.av));
 }
 function makeButton() {
@@ -10757,9 +11474,9 @@ function makeButton() {
   button.addEventListener("click", (event) => {
     event.preventDefault();
     event.stopPropagation();
-    if (button.dataset.av) (0, import_chunk_GXQB555T.toggleViewedVideo)(button.dataset.av);
+    if (button.dataset.av) (0, import_chunk_ZFC6WNI5.toggleViewedVideo)(button.dataset.av);
   });
-  (0, import_chunk_GXQB555T.styleAtelierAction)(button);
+  (0, import_chunk_ZFC6WNI5.styleAtelierAction)(button);
   return button;
 }
 function setCover(button, cover) {
@@ -10804,19 +11521,19 @@ function mark(spot, host, viewed) {
   setCover(button, cover);
 }
 async function markAllViewed() {
-  const feedback = (0, import_chunk_2DEKNVLQ.soundTask)();
+  const feedback = (0, import_chunk_CMSEFQFQ.soundTask)();
   const ids = [...new Set([...document.querySelectorAll("button.btnView.btnNotView[data-av]")].map((button) => button.dataset.av))];
   if (!ids.length) {
-    (0, import_chunk_2DEKNVLQ.showInfoLog)("\u672C\u9875\u5DF2\u52A0\u8F7D\u7684\u89C6\u9891\u90FD\u5DF2\u6807\u4E3A\u5DF2\u770B");
+    (0, import_chunk_CMSEFQFQ.showInfoLog)("\u672C\u9875\u5DF2\u52A0\u8F7D\u7684\u89C6\u9891\u90FD\u5DF2\u6807\u4E3A\u5DF2\u770B");
     feedback.finish("click");
     return;
   }
-  if (!await (0, import_chunk_2DEKNVLQ.atelierConfirm)(`\u628A\u672C\u9875\u5DF2\u52A0\u8F7D\u7684 ${ids.length} \u4E2A\u672A\u770B\u89C6\u9891\u90FD\u6807\u4E3A\u5DF2\u770B\uFF1F\u6B64\u64CD\u4F5C\u4E0D\u80FD\u64A4\u9500\u3002`)) {
+  if (!await (0, import_chunk_AKDU5LI7.atelierConfirm)(`\u628A\u672C\u9875\u5DF2\u52A0\u8F7D\u7684 ${ids.length} \u4E2A\u672A\u770B\u89C6\u9891\u90FD\u6807\u4E3A\u5DF2\u770B\uFF1F\u6B64\u64CD\u4F5C\u4E0D\u80FD\u64A4\u9500\u3002`)) {
     feedback.finish("cancel");
     return;
   }
-  const changed = (0, import_chunk_GXQB555T.setViewedVideos)(ids, true);
-  (0, import_chunk_2DEKNVLQ.showInfoLog)("\u4E00\u952E\u5DF2\u770B\uFF1A" + changed + " \u4E2A\u89C6\u9891", "success");
+  const changed = (0, import_chunk_ZFC6WNI5.setViewedVideos)(ids, true);
+  (0, import_chunk_CMSEFQFQ.showInfoLog)("\u4E00\u952E\u5DF2\u770B\uFF1A" + changed + " \u4E2A\u89C6\u9891", "success");
   feedback.finish(changed ? "success" : "click");
 }
 function ensureBulk(page) {
@@ -10830,7 +11547,7 @@ function ensureBulk(page) {
   button.addEventListener("click", () => {
     void markAllViewed();
   });
-  (0, import_chunk_GXQB555T.styleAtelierAction)(button);
+  (0, import_chunk_ZFC6WNI5.styleAtelierAction)(button);
   place.prepend(button);
 }
 function startViewedMarker() {
@@ -10844,7 +11561,7 @@ function startViewedMarker() {
 ${page.css ?? ""}`;
   document.head.append(style);
   const scanHosts = (roots) => {
-    const viewed = (0, import_chunk_GXQB555T.viewedLookup)();
+    const viewed = (0, import_chunk_ZFC6WNI5.viewedLookup)();
     for (const spot of page.spots) {
       const seen = /* @__PURE__ */ new Set();
       for (const root of roots) {
@@ -10907,7 +11624,7 @@ ${page.css ?? ""}`;
     for (const record of records) collectRecord(record);
     if (!timer && (dirtyRoots.size || checkBulk)) timer = window.setTimeout(flush, 80);
   }).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["href", "data-key", "data-bvid", "class"] });
-  window.addEventListener(import_chunk_GXQB555T.viewedMarksChanged, repaintAll);
+  window.addEventListener(import_chunk_ZFC6WNI5.viewedMarksChanged, repaintAll);
   window.addEventListener("atelier-sync-applied", () => repaintAll());
   scan();
 }
@@ -10942,7 +11659,7 @@ __export(stdin_exports, {
   showNativeHistory: () => showNativeHistory
 });
 module.exports = __toCommonJS(stdin_exports);
-var import_chunk_2DEKNVLQ = require("./core-core-bili-endpoints.js");
+var import_chunk_AKDU5LI7 = require("./core-core-bili-endpoints.js");
 var historyLunaKey = "BiliAtelier_HistoryLuna";
 var key = historyLunaKey;
 var historyAttribute = "data-atelier-history";
@@ -10958,7 +11675,7 @@ var hideCss = `html[${historyAttribute}=drawn] #app{display:none!important}`;
 function prepareWatchHistory() {
   if (typeof GM_getValue !== "function" || !isHistoryLocation() || !historyLunaEnabled()) return false;
   document.documentElement.setAttribute(historyAttribute, "drawn");
-  (0, import_chunk_2DEKNVLQ.prepareLunaHeader)();
+  (0, import_chunk_AKDU5LI7.prepareLunaHeader)();
   if (!document.getElementById("atelier-history-hide")) {
     const style = document.createElement("style");
     style.id = "atelier-history-hide";
@@ -10974,7 +11691,7 @@ function showNativeHistory() {
 }
 function registerWatchHistoryMode() {
   if (!isHistoryLocation()) return;
-  (0, import_chunk_2DEKNVLQ.registerPageMode)({
+  (0, import_chunk_AKDU5LI7.registerPageMode)({
     native: () => document.documentElement.getAttribute(historyAttribute) !== "drawn",
     setNative: (native) => {
       setHistoryLunaEnabled(!native);
@@ -10992,11 +11709,13 @@ function registerWatchHistoryMode() {
   "./page-history.js": "atelier_mod_page_history",
   "./page-space.js": "atelier_mod_page_space",
   "./page-video.js": "atelier_mod_page_video",
+  "./shared-cast.js": "atelier_mod_shared_cast",
   "./shared-dynamic-list.js": "atelier_mod_shared_dynamic_list",
   "./shared-groups.js": "atelier_mod_shared_groups",
   "./shared-ip-location.js": "atelier_mod_shared_ip_location",
   "./shared-layout.js": "atelier_mod_shared_layout",
-  "./shared-shell-icon.js": "atelier_mod_shared_shell_icon"
+  "./shared-shell-icon.js": "atelier_mod_shared_shell_icon",
+  "./shared-ui-window-drag.js": "atelier_mod_shared_ui_window_drag"
 };
   const __atelierGmNames = ["unsafeWindow","GM_getValue","GM_setValue","GM_deleteValue","GM_listValues","GM_xmlhttpRequest","GM_addValueChangeListener","GM_registerMenuCommand","GM_getResourceURL","GM_getResourceText"];
   const __atelierGmValues = () => [typeof unsafeWindow !== "undefined" ? unsafeWindow : void 0, typeof GM_getValue !== "undefined" ? GM_getValue : void 0, typeof GM_setValue !== "undefined" ? GM_setValue : void 0, typeof GM_deleteValue !== "undefined" ? GM_deleteValue : void 0, typeof GM_listValues !== "undefined" ? GM_listValues : void 0, typeof GM_xmlhttpRequest !== "undefined" ? GM_xmlhttpRequest : void 0, typeof GM_addValueChangeListener !== "undefined" ? GM_addValueChangeListener : void 0, typeof GM_registerMenuCommand !== "undefined" ? GM_registerMenuCommand : void 0, typeof GM_getResourceURL !== "undefined" ? GM_getResourceURL : void 0, typeof GM_getResourceText !== "undefined" ? GM_getResourceText : void 0];
